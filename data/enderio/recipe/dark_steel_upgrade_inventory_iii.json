@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:dark_steel_upgrade_blank",
+  "#c:chests/wooden",
+  "#c:gears/vibrant"
+ ],
+ "result": {
+  "id": "enderio:dark_steel_upgrade_inventory_3"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel",
+  "B": "enderio:simple_stirling_generator",
+  "C": "#c:gears/dark_bimetal",
+  "D": "enderio:machine_chassis"
+ },
+ "result": {
+  "id": "enderio:stirling_generator"
+ }
+}

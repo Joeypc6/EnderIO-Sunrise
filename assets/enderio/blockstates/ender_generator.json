@@ -1,0 +1,14 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/ender_generator"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/ender_generator_1"
+   }
+  }
+ ]
+}

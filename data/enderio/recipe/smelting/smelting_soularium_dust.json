@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smelting",
+ "ingredient": "#c:dusts/soularium",
+ "result": {
+  "id": "enderio:soularium_ingot"
+ },
+ "experience": 0.0,
+ "cookingtime": 200
+}

@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "EFE"
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "minecraft:furnace",
+  "C": "minecraft:stone_bricks",
+  "D": "enderio:simple_machine_chassis",
+  "E": "#c:gears/stone",
+  "F": "minecraft:bucket"
+ },
+ "result": {
+  "id": "enderio:simple_powered_furnace"
+ }
+}

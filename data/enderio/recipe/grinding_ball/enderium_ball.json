@@ -1,0 +1,8 @@
+{
+ "type": "enderio:grinding_ball",
+ "item": "enderio:enderium_grinding_ball",
+ "grinding": 1.65,
+ "chance": 1.45,
+ "power": 1.25,
+ "durability": 120000
+}

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:bowl",
+  "minecraft:milk_bucket",
+  "#c:crops/wheat",
+  "#c:nuggets/ender_pearl"
+ ],
+ "result": {
+  "id": "enderio:enderios"
+ }
+}

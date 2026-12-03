@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BBB",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:conduit_binder",
+  "B": "#c:ingots/redstone_alloy"
+ },
+ "result": {
+  "id": "enderio:redstone_conduit",
+  "count": 8
+ }
+}

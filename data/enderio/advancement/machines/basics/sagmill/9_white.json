@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.sagmill.9_white.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.sagmill.9_white.name"
+  },
+  "icon": {
+   "id": "minecraft:quartz"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_material": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#c:dusts/quartz"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:machines/basics/sagmill/8_blue",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_material"
+  ]
+ ]
+}

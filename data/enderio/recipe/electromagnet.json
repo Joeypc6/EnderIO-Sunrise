@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "A A",
+  "C C"
+ ],
+ "key": {
+  "A": "#c:ingots/conductive_iron",
+  "B": "enderio:vibrant_crystal",
+  "C": "#c:ingots/electrical_steel"
+ },
+ "result": {
+  "id": "enderio:electromagnet"
+ }
+}

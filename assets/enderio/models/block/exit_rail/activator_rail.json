@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/activator_rail",
+ "textures": {
+  "rail": "enderio:block/block_exit_rail"
+ }
+}

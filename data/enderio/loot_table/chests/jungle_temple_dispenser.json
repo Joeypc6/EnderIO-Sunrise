@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1.0,
+    "max": 3.0
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "enderio:fire_water_bucket",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.05
+     }
+    }
+   ]
+  }
+ ]
+}

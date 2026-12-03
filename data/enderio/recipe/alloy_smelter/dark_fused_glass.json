@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2500,
+ "experience": 0.2,
+ "inputs": [
+  {
+   "ingredient": "minecraft:glass",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:dyes/black",
+   "count": 2
+  }
+ ],
+ "output": {
+  "id": "enderio:dark_fused_glass",
+  "count": 1
+ }
+}

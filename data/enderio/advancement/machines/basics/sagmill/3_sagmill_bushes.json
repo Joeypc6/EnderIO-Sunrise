@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.sagmill.3_sagmill_bushes.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.sagmill.3_sagmill_bushes.name"
+  },
+  "icon": {
+   "id": "enderio:plant_matter_brown"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_material": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:plant_matter_brown"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:machines/basics/sagmill/2_sagmill_flowers",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_material"
+  ]
+ ]
+}

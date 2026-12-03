@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDE",
+  "AFA"
+ ],
+ "key": {
+  "A": "#c:ingots/soularium",
+  "B": "enderio:enderman_head",
+  "C": "minecraft:creeper_head",
+  "D": "enderio:soul_machine_chassis",
+  "E": "minecraft:zombie_head",
+  "F": "minecraft:skeleton_skull"
+ },
+ "result": {
+  "id": "enderio:soul_binder"
+ }
+}

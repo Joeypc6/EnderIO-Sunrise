@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/soularium",
+  "#c:ingots/soularium",
+  "#c:ingots/soularium",
+  "#c:ingots/soularium",
+  "#c:ingots/soularium",
+  "#c:ingots/soularium",
+  "#c:ingots/soularium",
+  "#c:ingots/soularium",
+  "#c:ingots/soularium"
+ ],
+ "result": {
+  "id": "enderio:soularium_block"
+ }
+}

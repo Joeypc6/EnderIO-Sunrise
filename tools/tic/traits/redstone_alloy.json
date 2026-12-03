@@ -1,0 +1,28 @@
+{
+  "default": [
+    {
+      "name": "enderio:crude",
+      "level": 1
+    }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      {
+        "name": "enderio:shocking",
+        "level": 1
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "name": "tconstruct:writable",
+        "level": 1
+      }
+    ],
+    "tconstruct:grip": [
+      {
+        "name": "tconstruct:writable",
+        "level": 1
+      }
+    ]
+  }
+}

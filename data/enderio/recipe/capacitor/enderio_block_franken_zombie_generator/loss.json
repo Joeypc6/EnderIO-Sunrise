@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_franken_zombie_generator/loss",
+ "base": 0,
+ "scaler": "CENT"
+}

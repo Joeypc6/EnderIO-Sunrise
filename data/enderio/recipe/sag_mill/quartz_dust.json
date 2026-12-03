@@ -1,0 +1,18 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2400,
+ "bonus": "chance_only",
+ "input": "#c:gems/quartz",
+ "outputs": [
+  {
+   "item": "enderio:powdered_quartz",
+   "count": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "enderio:powdered_quartz",
+   "count": 1,
+   "chance": 0.1
+  }
+ ]
+}

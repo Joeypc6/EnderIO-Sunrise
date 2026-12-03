@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "enderio:end_steel_bars",
+  "B": "#c:ingots/end_steel",
+  "C": "#c:dusts/bedrock"
+ },
+ "result": {
+  "id": "enderio:end_steel_machine_chassis"
+ }
+}

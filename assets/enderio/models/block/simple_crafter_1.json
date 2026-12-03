@@ -1,0 +1,13 @@
+{
+ "parent": "enderio:block/crafter_front",
+ "textures": {
+  "particle": "enderio:block/block_simple_machine_bottom",
+  "top": "enderio:block/block_crafter_simple_top",
+  "bottom": "enderio:block/block_machine_bottom",
+  "side": "enderio:block/block_crafter_simple_side",
+  "back": "enderio:block/block_simple_machine_back",
+  "frontframe": "enderio:block/simple_crafter",
+  "front": "enderio:block/simple_crafter",
+  "fronton": "enderio:block/simple_crafter"
+ }
+}

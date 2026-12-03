@@ -1,0 +1,18 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2400,
+ "bonus": "chance_only",
+ "input": "#c:glowstone",
+ "outputs": [
+  {
+   "tag": "c:dusts/glowstone",
+   "count": 3,
+   "chance": 1.0
+  },
+  {
+   "tag": "c:dusts/glowstone",
+   "count": 1,
+   "chance": 0.8
+  }
+ ]
+}

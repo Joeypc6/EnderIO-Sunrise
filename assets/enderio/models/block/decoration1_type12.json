@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/sided_cube",
+ "textures": {
+  "particle": "enderio:block/block_soul_machine_bottom",
+  "bottom": "enderio:block/block_soul_machine_bottom",
+  "top": "enderio:block/block_soul_machine_top",
+  "side": "enderio:block/block_soul_machine_back"
+ }
+}

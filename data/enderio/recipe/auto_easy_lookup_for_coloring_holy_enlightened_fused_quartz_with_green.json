@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:holy_enlightened_fused_quartz",
+  "B": "#c:dyes/green"
+ },
+ "result": {
+  "id": "enderio:holy_enlightened_fused_quartz_green",
+  "count": 8
+ }
+}

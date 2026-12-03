@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:holy_fused_quartz",
+  "B": "#c:dyes/magenta"
+ },
+ "result": {
+  "id": "enderio:holy_fused_quartz_magenta",
+  "count": 8
+ }
+}

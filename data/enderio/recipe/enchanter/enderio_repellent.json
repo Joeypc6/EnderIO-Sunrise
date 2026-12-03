@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:ender_pearl",
+ "count": 4,
+ "enchantment": "enderio:repellent",
+ "cost_multiplier": 2.0
+}

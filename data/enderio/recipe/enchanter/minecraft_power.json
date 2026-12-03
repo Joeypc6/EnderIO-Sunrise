@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:flint",
+ "count": 12,
+ "enchantment": "minecraft:power",
+ "cost_multiplier": 1.0
+}

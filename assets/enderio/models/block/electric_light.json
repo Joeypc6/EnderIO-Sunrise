@@ -1,0 +1,6 @@
+{
+ "parent": "enderio:block/light",
+ "textures": {
+  "face": "enderio:block/block_electric_light_face_off"
+ }
+}

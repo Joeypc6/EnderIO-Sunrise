@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_farm_station/stacksize_limit",
+ "base": 16,
+ "scaler": "QUADRATIC"
+}

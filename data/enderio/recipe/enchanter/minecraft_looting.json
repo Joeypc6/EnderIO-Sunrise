@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "#minecraft:skulls",
+ "count": 1,
+ "enchantment": "minecraft:looting",
+ "cost_multiplier": 1.0
+}

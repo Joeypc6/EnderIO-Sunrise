@@ -1,0 +1,19 @@
+{
+ "template": "minecraft:iron_block",
+ "properties": {
+  "hardness": 2.0,
+  "explosion_resistance": 2.0,
+  "sounds": "minecraft:glass",
+  "requires_tool": false,
+  "light": 0,
+  "occludes": false
+ },
+ "state_properties": {
+  "active": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "active": "false"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "enderio:block/chipped_dark_paper_anvil/chipped_anvil",
+   "y": 270
+  },
+  "facing=north": {
+   "model": "enderio:block/chipped_dark_paper_anvil/chipped_anvil",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "enderio:block/chipped_dark_paper_anvil/chipped_anvil"
+  },
+  "facing=west": {
+   "model": "enderio:block/chipped_dark_paper_anvil/chipped_anvil",
+   "y": 90
+  }
+ }
+}

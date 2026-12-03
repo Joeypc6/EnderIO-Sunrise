@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/crystalline_alloy",
+  "#c:ingots/crystalline_alloy",
+  "#c:ingots/crystalline_alloy",
+  "#c:ingots/crystalline_alloy",
+  "#c:ingots/crystalline_alloy",
+  "#c:ingots/crystalline_alloy",
+  "#c:ingots/crystalline_alloy",
+  "#c:ingots/crystalline_alloy",
+  "#c:ingots/crystalline_alloy"
+ ],
+ "result": {
+  "id": "enderio:crystalline_alloy_block"
+ }
+}

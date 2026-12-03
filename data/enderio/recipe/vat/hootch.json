@@ -1,0 +1,59 @@
+{
+ "type": "enderio:fermenting",
+ "energy": 10000,
+ "input_groups": [
+  [
+   {
+    "ingredient": "minecraft:poisonous_potato",
+    "multiplier": 8.0
+   },
+   {
+    "ingredient": "minecraft:potato",
+    "multiplier": 4.0
+   },
+   {
+    "ingredient": "minecraft:apple",
+    "multiplier": 3.5
+   },
+   {
+    "ingredient": "minecraft:wheat",
+    "multiplier": 3.0
+   },
+   {
+    "ingredient": "#c:dusts/wheat",
+    "multiplier": 3.0
+   },
+   {
+    "ingredient": "minecraft:wheat_seeds",
+    "multiplier": 2.0
+   },
+   {
+    "ingredient": "minecraft:pumpkin_seeds",
+    "multiplier": 1.6
+   },
+   {
+    "ingredient": "minecraft:melon_seeds",
+    "multiplier": 1.6
+   },
+   {
+    "ingredient": "minecraft:beetroot_seeds",
+    "multiplier": 1.4
+   }
+  ],
+  [
+   {
+    "ingredient": "minecraft:sugar",
+    "multiplier": 1.0
+   },
+   {
+    "ingredient": "minecraft:melon_slice",
+    "multiplier": 0.2
+   }
+  ]
+ ],
+ "input_fluid": {
+  "fluid": "minecraft:water",
+  "multiplier": 0.25
+ },
+ "output_fluid": "enderio:hootch"
+}

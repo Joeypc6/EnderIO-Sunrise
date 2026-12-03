@@ -1,0 +1,341 @@
+{
+ "type": "enderio:spawner_entity",
+ "entities": [
+  {
+   "entity": "*",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "*boss*",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": false
+  },
+  {
+   "entity": "minecraft:bat",
+   "cost_multiplier": 0.5,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:blaze",
+   "cost_multiplier": 5.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:cave_spider",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:chicken",
+   "cost_multiplier": 0.5,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:cow",
+   "cost_multiplier": 0.5,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:creeper",
+   "cost_multiplier": 1.5,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:donkey",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:elder_guardian",
+   "cost_multiplier": 10.0,
+   "disabled": true,
+   "clone": false,
+   "soul_vial": false
+  },
+  {
+   "entity": "minecraft:enderman",
+   "cost_multiplier": 10.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:endermite",
+   "cost_multiplier": 0.3,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:evoker",
+   "cost_multiplier": 25.0,
+   "disabled": true,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:ghast",
+   "cost_multiplier": 10.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:giant",
+   "cost_multiplier": 100.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:guardian",
+   "cost_multiplier": 5.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:horse",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:husk",
+   "cost_multiplier": 2.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:llama",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:magma_cube",
+   "cost_multiplier": 2.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:mooshroom",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:mule",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:ocelot",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:pig",
+   "cost_multiplier": 0.5,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:polar_bear",
+   "cost_multiplier": 2.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:rabbit",
+   "cost_multiplier": 0.1,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:sheep",
+   "cost_multiplier": 0.5,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:shulker",
+   "cost_multiplier": 10.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:silverfish",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:skeleton",
+   "cost_multiplier": 2.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:skeleton_horse",
+   "cost_multiplier": 2.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:slime",
+   "cost_multiplier": 5.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:snow_golem",
+   "cost_multiplier": 1.0,
+   "disabled": true,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:spider",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:squid",
+   "cost_multiplier": 0.5,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:stray",
+   "cost_multiplier": 3.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:vex",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:villager",
+   "cost_multiplier": 1.0,
+   "disabled": true,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:iron_golem",
+   "cost_multiplier": 10.0,
+   "disabled": true,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:vindicator",
+   "cost_multiplier": 15.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:witch",
+   "cost_multiplier": 5.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:wither",
+   "cost_multiplier": 50.0,
+   "disabled": true,
+   "clone": false,
+   "soul_vial": false
+  },
+  {
+   "entity": "minecraft:wither_skeleton",
+   "cost_multiplier": 20.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:wolf",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:zombie",
+   "cost_multiplier": 1.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:zombie_horse",
+   "cost_multiplier": 2.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:zombified_piglin",
+   "cost_multiplier": 5.0,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  },
+  {
+   "entity": "minecraft:zombie_villager",
+   "cost_multiplier": 2.5,
+   "disabled": false,
+   "clone": false,
+   "soul_vial": true
+  }
+ ]
+}

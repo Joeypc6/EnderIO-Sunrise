@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:nuggets/electrical_steel",
+  "#c:nuggets/electrical_steel",
+  "#c:nuggets/electrical_steel",
+  "#c:nuggets/electrical_steel",
+  "#c:nuggets/electrical_steel",
+  "#c:nuggets/electrical_steel",
+  "#c:nuggets/electrical_steel",
+  "#c:nuggets/electrical_steel",
+  "#c:nuggets/electrical_steel"
+ ],
+ "result": {
+  "id": "enderio:electrical_steel_ingot"
+ }
+}

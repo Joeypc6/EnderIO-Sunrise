@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_inventory_panel_sensor/use",
+ "base": 2,
+ "scaler": "FIXED"
+}

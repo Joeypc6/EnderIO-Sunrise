@@ -1,0 +1,44 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/reinforced_obsidian_block"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reinforced_obsidian_block_1"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reinforced_obsidian_block_1",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reinforced_obsidian_block_1",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reinforced_obsidian_block_1",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reinforced_obsidian_block_5",
+    "x": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reinforced_obsidian_block_5",
+    "x": 270
+   }
+  }
+ ]
+}

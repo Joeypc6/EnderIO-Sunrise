@@ -1,0 +1,28 @@
+{
+ "title": "Ender IO",
+ "start": "index.md",
+ "recipe_types": [
+  "enderio:alloy_smelting",
+  "enderio:sag_milling"
+ ],
+ "recipe_layouts": {
+  "enderio:alloy_smelting": {
+   "machine": "enderio:alloy_smelter",
+   "inputs": [
+    "inputs"
+   ],
+   "outputs": [
+    "output"
+   ]
+  },
+  "enderio:sag_milling": {
+   "machine": "enderio:sag_mill",
+   "inputs": [
+    "input"
+   ],
+   "outputs": [
+    "outputs"
+   ]
+  }
+ }
+}

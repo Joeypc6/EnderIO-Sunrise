@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:prismarine",
+ "count": 1,
+ "enchantment": "minecraft:depth_strider",
+ "cost_multiplier": 1.0
+}

@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 10000,
+ "experience": 0.0,
+ "inputs": [
+  {
+   "ingredient": "enderio:unfired_death_urn",
+   "count": 1
+  },
+  {
+   "ingredient": "minecraft:bone_meal",
+   "count": 7
+  }
+ ],
+ "output": {
+  "id": "enderio:death_urn",
+  "count": 1
+ }
+}

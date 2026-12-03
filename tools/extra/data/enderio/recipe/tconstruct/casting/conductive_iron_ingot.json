@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_table",
+ "cast": {
+  "tag": "tconstruct:casts/multi_use/ingot"
+ },
+ "cooling_time": 69,
+ "fluid": {
+  "fluid": "enderio:conductive_iron",
+  "amount": 90
+ },
+ "result": "enderio:conductive_iron_ingot"
+}

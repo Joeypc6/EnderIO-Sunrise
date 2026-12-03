@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A",
+  "A",
+  "B"
+ ],
+ "key": {
+  "A": "#c:ingots/end_steel",
+  "B": "enderio:infinity_rod"
+ },
+ "result": {
+  "id": "enderio:end_steel_sword"
+ }
+}

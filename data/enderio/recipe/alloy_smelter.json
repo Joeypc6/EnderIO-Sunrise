@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "DED"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel",
+  "B": "minecraft:furnace",
+  "C": "enderio:machine_chassis",
+  "D": "#c:gears/dark_bimetal",
+  "E": "minecraft:cauldron"
+ },
+ "result": {
+  "id": "enderio:alloy_smelter"
+ }
+}

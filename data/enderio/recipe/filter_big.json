@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:dusts/obsidian",
+  "B": [
+   "minecraft:paper",
+   "enderio:black_paper"
+  ],
+  "C": "enderio:skeletal_contractor"
+ },
+ "result": {
+  "id": "enderio:big_item_filter"
+ }
+}

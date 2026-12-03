@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "enderio:item/item_cold_fire_igniter"
+ }
+}

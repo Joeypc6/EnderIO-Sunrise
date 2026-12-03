@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.conduits.energy_conduit.enhanced.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.conduits.energy_conduit.enhanced.name"
+  },
+  "icon": {
+   "id": "enderio:enhanced_energy_conduit"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:power_conduit_enhanced": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:enhanced_energy_conduit"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 20
+ },
+ "parent": "enderio:conduits/energy/1_energy_conduit",
+ "requirements": [
+  [
+   "inv_changed-enderio:power_conduit_enhanced"
+  ]
+ ]
+}

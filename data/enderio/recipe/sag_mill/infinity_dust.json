@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 30000,
+ "bonus": "chance_only",
+ "input": "#c:dusts/bedrock",
+ "outputs": [
+  {
+   "item": "enderio:infinity_fog",
+   "count": 1,
+   "chance": 1.0
+  }
+ ]
+}

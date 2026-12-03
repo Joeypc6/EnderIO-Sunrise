@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_dialing_device/use_paper",
+ "base": 1000,
+ "scaler": "FIXED"
+}

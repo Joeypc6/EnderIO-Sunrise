@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_impulse_hopper/intake",
+ "base": 120,
+ "scaler": "POWER"
+}

@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:pulsating_iron_ingot"
+ ],
+ "result": {
+  "id": "enderio:pulsating_iron_nugget",
+  "count": 9
+ }
+}

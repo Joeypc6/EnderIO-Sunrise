@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:inventory_panel",
+  "#c:dyes/yellow"
+ ],
+ "result": {
+  "id": "enderio:inventory_panel"
+ }
+}

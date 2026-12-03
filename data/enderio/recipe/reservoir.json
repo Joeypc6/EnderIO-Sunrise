@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ACA",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:glass_blocks/hardened",
+  "B": "#enderio:fused_quartz",
+  "C": "minecraft:cauldron"
+ },
+ "result": {
+  "id": "enderio:reservoir",
+  "count": 4
+ }
+}

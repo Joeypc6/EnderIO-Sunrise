@@ -1,0 +1,27 @@
+id = "enderio"
+name = "Ender IO"
+version = "5.3.73"
+description = "Machines, conduits, capacitor banks, filters and facades. A port of Ender IO 5.3.72 (CrazyPants, the Ender IO team; CC0) to Sunrise's mod API."
+authors = ["Sunrise port: Joeypc6", "CrazyPants", "tterrag", "HenryLoenwind", "MatthiasM", "CyanideX", "EpicSquid"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+license = "CC0-1.0 AND CC-BY-3.0 AND CC-BY-NC-3.0"
+license_url = "https://github.com/Joeypc6/EnderIO-Sunrise/blob/main/NOTICE"
+credits = "Sunrise port by Joeypc6, based on Ender IO 5.3.72 by the Ender IO team (CrazyPants, tterrag, HenryLoenwind, MatthiasM, CyanideX, EpicSquid and contributors; CC0). Sounds from freesound.org under CC BY 3.0 / CC BY-NC 3.0, see NOTICE."
+homepage = "https://github.com/Joeypc6/EnderIO-Sunrise"
+issues = "https://github.com/Joeypc6/EnderIO-Sunrise/issues"
+
+[dependencies]
+# GuideME reads the W guide from assets/enderio/ae2guide.
+guideme = { version = "^0.1", optional = true }
+jei = { version = "^26.3", optional = true }
+jade = { version = "^26", optional = true }
+# The ME conduit joins AE2 networks through ae2::api (src/conduits/me_ae2.rs).
+ae2 = { version = "^15.4.15", optional = true }
+
+[native]
+game = "26.3"
+# Pinned to Sunrise Dev 2026-12-02 (814d486).
+sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

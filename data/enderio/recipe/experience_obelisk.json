@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "BCB",
+  "DED"
+ ],
+ "key": {
+  "A": "enderio:experience_rod",
+  "B": "#c:ingots/energetic_alloy",
+  "C": "enderio:fluid_tank",
+  "D": "#c:ingots/soularium",
+  "E": "enderio:soul_machine_chassis"
+ },
+ "result": {
+  "id": "enderio:xp_obelisk"
+ }
+}

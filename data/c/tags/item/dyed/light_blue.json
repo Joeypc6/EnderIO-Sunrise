@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "enderio:fused_glass_light_blue",
+  "minecraft:light_blue_stained_glass"
+ ]
+}

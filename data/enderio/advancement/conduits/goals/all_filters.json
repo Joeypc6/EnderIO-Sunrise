@@ -1,0 +1,130 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.conduits.all_filters.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.conduits.all_filters.name"
+  },
+  "icon": {
+   "id": "enderio:mod_item_filter"
+  },
+  "hidden": true,
+  "frame": "goal"
+ },
+ "criteria": {
+  "inv_changed-enderio:item_basic_item_filter2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:basic_item_filter"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:item_advanced_item_filter2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:advanced_item_filter"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:item_limited_item_filter2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:limited_item_filter"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:item_big_item_filter2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:big_item_filter"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:item_big_advanced_item_filter2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:big_advanced_item_filter"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:item_existing_item_filter2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:existing_item_filter"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:item_mod_item_filter2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:mod_item_filter"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:item_powered_item_filter2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:power_item_filter"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "loot": [
+   "enderio:reward"
+  ],
+  "experience": 30
+ },
+ "parent": "enderio:conduits/item/1_item_conduit",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_basic_item_filter2"
+  ],
+  [
+   "inv_changed-enderio:item_advanced_item_filter2"
+  ],
+  [
+   "inv_changed-enderio:item_limited_item_filter2"
+  ],
+  [
+   "inv_changed-enderio:item_big_item_filter2"
+  ],
+  [
+   "inv_changed-enderio:item_big_advanced_item_filter2"
+  ],
+  [
+   "inv_changed-enderio:item_existing_item_filter2"
+  ],
+  [
+   "inv_changed-enderio:item_mod_item_filter2"
+  ],
+  [
+   "inv_changed-enderio:item_powered_item_filter2"
+  ]
+ ]
+}

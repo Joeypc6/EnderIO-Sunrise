@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:anvil",
+ "properties": {
+  "hardness": 5.0,
+  "explosion_resistance": 1200.0,
+  "sounds": "minecraft:anvil",
+  "requires_tool": true,
+  "light": 0
+ }
+}

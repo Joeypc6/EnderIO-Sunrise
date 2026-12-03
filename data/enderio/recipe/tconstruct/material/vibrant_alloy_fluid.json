@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material_fluid",
+ "fluid": {
+  "fluid": "enderio:vibrant_alloy",
+  "amount": 90
+ },
+ "output": "enderio:vibrant_alloy",
+ "temperature": 613
+}

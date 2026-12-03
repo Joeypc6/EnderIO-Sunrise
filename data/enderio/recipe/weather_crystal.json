@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "BCB",
+  " A "
+ ],
+ "key": {
+  "A": "enderio:pulsating_crystal",
+  "B": "enderio:vibrant_crystal",
+  "C": "enderio:ender_crystal"
+ },
+ "result": {
+  "id": "enderio:weather_crystal"
+ }
+}

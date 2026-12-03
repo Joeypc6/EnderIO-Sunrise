@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#c:nuggets/vibrant_alloy",
+  "B": "#c:gems/emerald"
+ },
+ "result": {
+  "id": "enderio:vibrant_crystal"
+ }
+}

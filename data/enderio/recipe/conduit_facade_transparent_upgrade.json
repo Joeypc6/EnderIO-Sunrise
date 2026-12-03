@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:conduit_facade",
+  "#enderio:fused_glass"
+ ],
+ "result": {
+  "id": "enderio:transparent_conduit_facade"
+ }
+}

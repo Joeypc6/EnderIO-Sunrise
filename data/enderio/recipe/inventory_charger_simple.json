@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:nuggets/dark_steel",
+  "B": "#c:ingots/conductive_iron",
+  "C": "enderio:basic_capacitor"
+ },
+ "result": {
+  "id": "enderio:simple_inventory_charger"
+ }
+}

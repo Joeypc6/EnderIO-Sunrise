@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:item_dark_steel_shears/energy_buffer",
+ "base": 100000,
+ "scaler": "idx(1)0:1:1.5:2.5:10:25"
+}

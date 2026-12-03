@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": [
+   "enderio:enlightened_fused_glass",
+   "enderio:enlightened_fused_glass_orange",
+   "enderio:enlightened_fused_glass_purple",
+   "enderio:enlightened_fused_glass_blue",
+   "enderio:enlightened_fused_glass_brown",
+   "enderio:enlightened_fused_glass_green",
+   "enderio:enlightened_fused_glass_red",
+   "enderio:enlightened_fused_glass_black",
+   "enderio:enlightened_fused_glass_magenta",
+   "enderio:enlightened_fused_glass_light_blue",
+   "enderio:enlightened_fused_glass_yellow",
+   "enderio:enlightened_fused_glass_lime",
+   "enderio:enlightened_fused_glass_pink",
+   "enderio:enlightened_fused_glass_gray",
+   "enderio:enlightened_fused_glass_light_gray",
+   "enderio:enlightened_fused_glass_cyan"
+  ],
+  "B": "enderio:animal_token"
+ },
+ "result": {
+  "id": "enderio:pasture_enlightened_fused_glass",
+  "count": 8
+ }
+}

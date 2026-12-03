@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  A",
+  " AB",
+  "ABB"
+ ],
+ "key": {
+  "A": "#c:nuggets/dark_steel",
+  "B": "minecraft:leather"
+ },
+ "result": {
+  "id": "enderio:glider_wing"
+ }
+}

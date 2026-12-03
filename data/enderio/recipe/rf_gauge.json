@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A A",
+  "BCB",
+  "A A"
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "#c:ingots/electrical_steel",
+  "C": "enderio:conduit_probe"
+ },
+ "result": {
+  "id": "enderio:energy_gauge"
+ }
+}

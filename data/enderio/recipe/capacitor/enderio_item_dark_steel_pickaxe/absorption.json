@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:item_dark_steel_pickaxe/absorption",
+ "base": 1,
+ "scaler": "idx(1)0:0.5:0.6:0.7:0.85:0.95"
+}

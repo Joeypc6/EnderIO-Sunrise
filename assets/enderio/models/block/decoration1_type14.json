@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/hollow_cube",
+ "textures": {
+  "particle": "enderio:item/item_broken_spawner",
+  "bottom": "enderio:item/item_broken_spawner",
+  "top": "enderio:item/item_broken_spawner",
+  "side": "enderio:item/item_broken_spawner"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "B B",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:rods/wooden",
+  "B": "#c:cobblestones"
+ },
+ "result": {
+  "id": "enderio:stone_gear"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_power_monitor/buffer",
+ "base": 1000,
+ "scaler": "FIXED"
+}

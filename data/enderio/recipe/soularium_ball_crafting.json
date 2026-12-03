@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "AAA",
+  " A "
+ ],
+ "key": {
+  "A": "#c:ingots/soularium"
+ },
+ "result": {
+  "id": "enderio:soularium_grinding_ball",
+  "count": 24
+ }
+}

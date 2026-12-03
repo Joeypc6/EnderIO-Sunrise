@@ -1,0 +1,12 @@
+{
+ "type": "enderio:enchanting",
+ "input": [
+  "minecraft:cod",
+  "minecraft:salmon",
+  "minecraft:tropical_fish",
+  "minecraft:pufferfish"
+ ],
+ "count": 1,
+ "enchantment": "minecraft:lure",
+ "cost_multiplier": 1.0
+}

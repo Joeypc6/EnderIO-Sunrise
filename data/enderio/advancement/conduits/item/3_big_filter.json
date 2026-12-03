@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.conduits.big_filter.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.conduits.big_filter.name"
+  },
+  "icon": {
+   "id": "enderio:big_item_filter"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_big_item_filter": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:big_item_filter"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 20
+ },
+ "parent": "enderio:conduits/item/2_basic_filter",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_big_item_filter"
+  ]
+ ]
+}

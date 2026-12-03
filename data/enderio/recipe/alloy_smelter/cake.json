@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2000,
+ "experience": 0.0,
+ "inputs": [
+  {
+   "ingredient": "#c:dusts/wheat",
+   "count": 3
+  },
+  {
+   "ingredient": "#c:eggs",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:cake_base",
+  "count": 2
+ }
+}

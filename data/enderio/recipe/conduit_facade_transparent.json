@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:conduit_binder",
+  "B": "#enderio:fused_glass"
+ },
+ "result": {
+  "id": "enderio:transparent_conduit_facade"
+ }
+}

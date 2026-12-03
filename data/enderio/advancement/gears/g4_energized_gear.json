@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.gear.g4_energized_gear.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.gear.g4_energized_gear.name"
+  },
+  "icon": {
+   "id": "enderio:energized_gear"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_material": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#c:gears/energized"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 30
+ },
+ "parent": "enderio:gears/g3_iron_gear",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_material"
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "type": "enderio:fermenting",
+ "energy": 15000,
+ "input_groups": [
+  [
+   {
+    "ingredient": "enderio:pulsating_powder",
+    "multiplier": 2.0
+   }
+  ],
+  [
+   {
+    "ingredient": "enderio:ender_crystal_powder",
+    "multiplier": 2.0
+   }
+  ]
+ ],
+ "input_fluid": {
+  "fluid": "enderio:nutrient_distillation",
+  "multiplier": 0.25
+ },
+ "output_fluid": "enderio:ender_distillation"
+}

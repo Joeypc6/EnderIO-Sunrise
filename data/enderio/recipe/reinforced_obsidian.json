@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:dusts/bedrock",
+  "B": "enderio:dark_steel_bars",
+  "C": "#c:obsidians"
+ },
+ "result": {
+  "id": "enderio:reinforced_obsidian_block"
+ }
+}

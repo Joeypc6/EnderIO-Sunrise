@@ -1,0 +1,28 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2400,
+ "bonus": "multiply_output",
+ "input": "#c:cobblestones",
+ "outputs": [
+  {
+   "tag": "c:gravels",
+   "count": 1,
+   "chance": 0.7
+  },
+  {
+   "tag": "c:gravels",
+   "count": 1,
+   "chance": 0.3
+  },
+  {
+   "tag": "c:sands",
+   "count": 1,
+   "chance": 0.1
+  },
+  {
+   "item": "minecraft:flint",
+   "count": 1,
+   "chance": 0.05
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:item_dark_steel_sword/head_empowered_chance_wither",
+ "base": 5,
+ "scaler": "idx(1)1:2:3:4:5:6"
+}

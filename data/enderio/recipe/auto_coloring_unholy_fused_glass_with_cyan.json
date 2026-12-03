@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#enderio:unholy_fused_glass",
+  "B": "#c:dyes/cyan"
+ },
+ "result": {
+  "id": "enderio:unholy_fused_glass_cyan",
+  "count": 8
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/stone_pressure_plate",
+ "textures": {
+  "texture": "enderio:block/block_soularium_pressure_plate"
+ }
+}

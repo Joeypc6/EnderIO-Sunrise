@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/anvil",
+ "textures": {
+  "top": "enderio:block/anvil/0",
+  "particle": "enderio:block/anvil/base",
+  "body": "enderio:block/anvil/base"
+ }
+}

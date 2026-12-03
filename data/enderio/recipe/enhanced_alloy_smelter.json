@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "DED"
+ ],
+ "key": {
+  "A": "#c:ingots/end_steel",
+  "B": "minecraft:furnace",
+  "C": "enderio:enhanced_machine_chassis",
+  "D": "#c:gears/vibrant",
+  "E": "minecraft:cauldron"
+ },
+ "result": {
+  "id": "enderio:enhanced_alloy_smelter"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "enderio:block/block_wired_charger",
+ "textures": {
+  "particle": "enderio:block/block_simple_wired_charger",
+  "front": "enderio:block/block_simple_wired_charger",
+  "fronton": "enderio:block/block_simple_wired_charger"
+ }
+}

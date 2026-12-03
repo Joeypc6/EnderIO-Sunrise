@@ -1,0 +1,14 @@
+{
+ "parent": "enderio:block/inv_panel_off",
+ "textures": {
+  "particle": "enderio:block/block_machine_bottom",
+  "down": "enderio:block/inv_panel_top",
+  "up": "enderio:block/inv_panel_top",
+  "north": "enderio:block/block_machine_bottom",
+  "south": "enderio:block/inv_panel_front_on",
+  "west": "enderio:block/inv_panel_side",
+  "east": "enderio:block/inv_panel_side",
+  "invPanelFrontOff": "enderio:block/inv_panel_front_off",
+  "conduitConnector": "enderio:block/conduit_connector"
+ }
+}

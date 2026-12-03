@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2000,
+ "experience": 0.0,
+ "inputs": [
+  {
+   "ingredient": "#c:dusts/wheat",
+   "count": 1
+  },
+  {
+   "ingredient": "minecraft:cocoa_beans",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "minecraft:cookie",
+  "count": 8
+ }
+}

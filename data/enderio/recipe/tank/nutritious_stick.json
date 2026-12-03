@@ -1,0 +1,14 @@
+{
+ "type": "enderio:tanking",
+ "mode": "fill",
+ "logic": "none",
+ "input": "#c:rods/wooden",
+ "fluid": {
+  "fluid": "enderio:nutrient_distillation",
+  "amount": 1000
+ },
+ "output": {
+  "id": "enderio:nutritious_stick",
+  "count": 1
+ }
+}

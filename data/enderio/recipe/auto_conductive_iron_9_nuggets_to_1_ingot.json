@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:nuggets/conductive_iron",
+  "#c:nuggets/conductive_iron",
+  "#c:nuggets/conductive_iron",
+  "#c:nuggets/conductive_iron",
+  "#c:nuggets/conductive_iron",
+  "#c:nuggets/conductive_iron",
+  "#c:nuggets/conductive_iron",
+  "#c:nuggets/conductive_iron",
+  "#c:nuggets/conductive_iron"
+ ],
+ "result": {
+  "id": "enderio:conductive_iron_ingot"
+ }
+}

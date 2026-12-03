@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:tipped_arrow",
+ "count": 8,
+ "enchantment": "enderio:witherarrow",
+ "cost_multiplier": 1.0
+}

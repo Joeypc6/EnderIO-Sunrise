@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  A",
+  "  B",
+  "CDB"
+ ],
+ "key": {
+  "A": "#c:storage_blocks/dark_steel",
+  "B": "#c:rods/wooden",
+  "C": "enderio:dark_steel_upgrade_blank",
+  "D": [
+   "enderio:dark_steel_anvil",
+   "enderio:chipped_dark_steel_anvil",
+   "enderio:damaged_dark_steel_anvil"
+  ]
+ },
+ "result": {
+  "id": "enderio:dark_steel_upgrade_anvil_3"
+ }
+}

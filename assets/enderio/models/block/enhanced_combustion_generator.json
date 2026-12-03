@@ -1,0 +1,14 @@
+{
+ "parent": "enderio:block/block_enhanced_combustion_generator",
+ "textures": {
+  "particle": "enderio:block/enhanced_combustion_gen_front",
+  "frontonoff": "enderio:block/enhanced_combustion_gen_front",
+  "front": "enderio:block/enhanced_combustion_gen_front",
+  "side": "enderio:block/block_enhanced_machine_side",
+  "back": "enderio:block/block_enhanced_machine_back",
+  "bottom": "enderio:block/block_enhanced_machine_bottom",
+  "top": "enderio:block/enhanced_combustion_gen_top",
+  "uppertop": "enderio:block/block_enhanced_machine_top",
+  "extensionbars": "enderio:block/enhanced_extension_bars"
+ }
+}

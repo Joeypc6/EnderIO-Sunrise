@@ -1,0 +1,11 @@
+{
+ "sprite": "enderio:block/fluid_molten_still",
+ "tint": 4290168944,
+ "temperature": 913,
+ "density": 9000,
+ "viscosity": 3000,
+ "world": {
+  "tick_delay": 15,
+  "bucket": true
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "EFE"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel",
+  "B": "#c:ingots/electrical_steel",
+  "C": "enderio:fluid_tank",
+  "D": "enderio:machine_chassis",
+  "E": "#c:gears/dark_bimetal",
+  "F": "minecraft:piston"
+ },
+ "result": {
+  "id": "enderio:combustion_generator"
+ }
+}

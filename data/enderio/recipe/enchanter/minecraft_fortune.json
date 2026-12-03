@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "#c:gems/emerald",
+ "count": 1,
+ "enchantment": "minecraft:fortune",
+ "cost_multiplier": 1.0
+}

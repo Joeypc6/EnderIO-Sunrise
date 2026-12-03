@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/zombie_jar",
+ "textures": {
+  "particle": "enderio:block/zombie_gen_body",
+  "body": "enderio:block/zombie_gen_body",
+  "lid": "enderio:block/zombie_gen_lid",
+  "glass": "enderio:block/telepad/glass"
+ }
+}

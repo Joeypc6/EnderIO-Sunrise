@@ -1,0 +1,16 @@
+{
+ "type": "enderio:soul_binding",
+ "energy": 2500000,
+ "levels": 8,
+ "logic": "apply",
+ "souls_mode": "spawnable",
+ "souls": [],
+ "input": {
+  "ingredient": "enderio:broken_spawner",
+  "count": 1
+ },
+ "output": {
+  "id": "enderio:broken_spawner",
+  "count": 1
+ }
+}

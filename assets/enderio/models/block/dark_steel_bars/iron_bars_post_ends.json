@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/iron_bars_post_ends",
+ "textures": {
+  "bars": "enderio:block/block_dark_iron_bars",
+  "edge": "enderio:block/block_dark_iron_bars"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "AEA"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "enderio:ender_resonator",
+  "C": "#enderio:fused_quartz",
+  "D": "enderio:ender_crystal",
+  "E": "enderio:octadic_capacitor"
+ },
+ "result": {
+  "id": "enderio:dimensional_transceiver"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "BDB"
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "#c:ingots/electrical_steel",
+  "C": "minecraft:piston",
+  "D": "minecraft:redstone_torch"
+ },
+ "result": {
+  "id": "enderio:extract_speed_upgrade"
+ }
+}

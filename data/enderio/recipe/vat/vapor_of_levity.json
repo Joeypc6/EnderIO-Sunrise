@@ -1,0 +1,23 @@
+{
+ "type": "enderio:fermenting",
+ "energy": 20000,
+ "input_groups": [
+  [
+   {
+    "ingredient": "enderio:pulsating_powder",
+    "multiplier": 1.0
+   }
+  ],
+  [
+   {
+    "ingredient": "enderio:prescient_powder",
+    "multiplier": 1.0
+   }
+  ]
+ ],
+ "input_fluid": {
+  "fluid": "enderio:ender_distillation",
+  "multiplier": 1.0
+ },
+ "output_fluid": "enderio:vapor_of_levity"
+}

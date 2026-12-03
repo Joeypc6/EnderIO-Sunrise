@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:gunpowder",
+ "count": 16,
+ "enchantment": "minecraft:blast_protection",
+ "cost_multiplier": 1.0
+}

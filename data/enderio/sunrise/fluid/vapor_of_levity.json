@@ -1,0 +1,7 @@
+{
+ "sprite": "enderio:block/fluid_vapor_of_levity_still",
+ "world": {
+  "tick_delay": 1,
+  "bucket": true
+ }
+}

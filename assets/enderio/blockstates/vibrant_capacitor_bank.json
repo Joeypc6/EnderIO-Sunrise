@@ -1,0 +1,136 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank",
+    "x": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_3"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_3",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_3",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_3",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_7"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_7",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_7",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_7",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_11"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_11",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_11",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_11",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_15"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_15",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_15",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_15",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_19"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_19",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_19",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vibrant_capacitor_bank_19",
+    "y": 270
+   }
+  }
+ ]
+}

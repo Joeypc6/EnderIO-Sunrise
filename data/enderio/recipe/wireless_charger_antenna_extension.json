@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "ABA",
+  " A "
+ ],
+ "key": {
+  "A": "enderio:wireless_dish",
+  "B": "#c:ingots/end_steel"
+ },
+ "result": {
+  "id": "enderio:wireless_charger_antenna_extension"
+ }
+}

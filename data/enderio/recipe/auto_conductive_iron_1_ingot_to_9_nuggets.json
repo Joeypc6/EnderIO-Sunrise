@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:conductive_iron_ingot"
+ ],
+ "result": {
+  "id": "enderio:conductive_iron_nugget",
+  "count": 9
+ }
+}

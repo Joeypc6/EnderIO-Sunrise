@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_enhanced_wired_charger/charge",
+ "base": 1,
+ "scaler": "CHARGE"
+}

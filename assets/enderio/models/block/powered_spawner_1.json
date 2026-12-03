@@ -1,0 +1,8 @@
+{
+ "parent": "enderio:block/powered_spawner",
+ "textures": {
+  "particle": "enderio:block/block_soul_machine_bottom",
+  "0": "enderio:block/block_soul_machine_bottom",
+  "1": "enderio:block/block_powered_spawner"
+ }
+}

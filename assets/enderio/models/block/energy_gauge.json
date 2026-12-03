@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/hollow_cube",
+ "textures": {
+  "particle": "enderio:block/capacitor_bank",
+  "bottom": "enderio:block/block_gauge",
+  "top": "enderio:block/block_gauge",
+  "side": "enderio:block/block_gauge"
+ }
+}

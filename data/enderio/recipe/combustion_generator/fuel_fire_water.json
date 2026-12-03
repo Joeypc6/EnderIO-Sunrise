@@ -1,0 +1,6 @@
+{
+ "type": "enderio:combustion_fuel",
+ "fluid": "enderio:fire_water",
+ "power_per_tick": 80,
+ "ticks": 15000
+}

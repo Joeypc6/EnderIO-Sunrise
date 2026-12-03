@@ -1,0 +1,23 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2000,
+ "experience": 0.25,
+ "inputs": [
+  {
+   "ingredient": "minecraft:brown_dye",
+   "count": 2
+  },
+  {
+   "ingredient": "#c:slime_balls",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:dusts/coal",
+   "count": 2
+  }
+ ],
+ "output": {
+  "id": "enderio:organic_brown_dye",
+  "count": 2
+ }
+}

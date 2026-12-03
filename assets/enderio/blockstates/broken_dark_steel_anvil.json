@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "enderio:block/block_broken_anvil",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "enderio:block/block_broken_anvil"
+  },
+  "facing=west": {
+   "model": "enderio:block/block_broken_anvil",
+   "y": 90
+  },
+  "facing=east": {
+   "model": "enderio:block/block_broken_anvil",
+   "y": 270
+  }
+ }
+}

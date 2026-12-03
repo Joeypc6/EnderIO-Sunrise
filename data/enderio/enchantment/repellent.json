@@ -1,0 +1,22 @@
+{
+ "description": {
+  "translate": "enchantment.enderio.repellent"
+ },
+ "supported_items": "#minecraft:enchantable/armor",
+ "weight": 1,
+ "max_level": 4,
+ "min_cost": {
+  "base": 15,
+  "per_level_above_first": 5
+ },
+ "max_cost": {
+  "base": 20,
+  "per_level_above_first": 10
+ },
+ "anvil_cost": 8,
+ "slots": [
+  "chest",
+  "legs",
+  "feet"
+ ]
+}

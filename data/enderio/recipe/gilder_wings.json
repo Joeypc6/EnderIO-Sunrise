@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "BAB"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel",
+  "B": "enderio:glider_wing"
+ },
+ "result": {
+  "id": "enderio:glider_wings"
+ }
+}

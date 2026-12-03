@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:soularium_ingot"
+ ],
+ "result": {
+  "id": "enderio:soularium_nugget",
+  "count": 9
+ }
+}

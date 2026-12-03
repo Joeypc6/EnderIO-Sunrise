@@ -1,0 +1,18 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 1200,
+ "bonus": "chance_only",
+ "input": "#minecraft:wool",
+ "outputs": [
+  {
+   "item": "minecraft:string",
+   "count": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:string",
+   "count": 1,
+   "chance": 0.1
+  }
+ ]
+}

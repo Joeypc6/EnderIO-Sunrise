@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material_fluid",
+ "fluid": {
+  "fluid": "enderio:redstone_alloy",
+  "amount": 90
+ },
+ "output": "enderio:redstone_alloy",
+ "temperature": 1057
+}

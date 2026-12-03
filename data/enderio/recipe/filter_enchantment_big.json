@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:big_item_filter",
+  "minecraft:enchanted_book"
+ ],
+ "result": {
+  "id": "enderio:big_enchantment_filter"
+ }
+}

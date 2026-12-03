@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.gear.g5_vibrant_gear.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.gear.g5_vibrant_gear.name"
+  },
+  "icon": {
+   "id": "enderio:vibrant_gear"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_material": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#c:gears/vibrant"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 40
+ },
+ "parent": "enderio:gears/g4_energized_gear",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_material"
+  ]
+ ]
+}

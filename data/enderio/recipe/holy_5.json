@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": [
+   "enderio:dark_fused_glass",
+   "enderio:dark_fused_glass_orange",
+   "enderio:dark_fused_glass_purple",
+   "enderio:dark_fused_glass_blue",
+   "enderio:dark_fused_glass_brown",
+   "enderio:dark_fused_glass_green",
+   "enderio:dark_fused_glass_red",
+   "enderio:dark_fused_glass_black",
+   "enderio:dark_fused_glass_magenta",
+   "enderio:dark_fused_glass_light_blue",
+   "enderio:dark_fused_glass_yellow",
+   "enderio:dark_fused_glass_lime",
+   "enderio:dark_fused_glass_pink",
+   "enderio:dark_fused_glass_gray",
+   "enderio:dark_fused_glass_light_gray",
+   "enderio:dark_fused_glass_cyan"
+  ],
+  "B": "enderio:player_token"
+ },
+ "result": {
+  "id": "enderio:holy_dark_fused_glass",
+  "count": 8
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 0.5,
+  "explosion_resistance": 0.5,
+  "sounds": "minecraft:iron_block",
+  "requires_tool": false,
+  "light": 0,
+  "occludes": false,
+  "render_shape": "INVISIBLE"
+ },
+ "state_properties": {
+  "rotation": {
+   "type": "enum",
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ]
+  }
+ },
+ "default_state": {
+  "rotation": "0"
+ },
+ "shapes": {
+  "default": [
+   [
+    0.25,
+    0.0,
+    0.25,
+    0.75,
+    0.5,
+    0.75
+   ]
+  ]
+ }
+}

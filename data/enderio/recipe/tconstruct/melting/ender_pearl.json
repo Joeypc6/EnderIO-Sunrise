@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:melting",
+ "ingredient": {
+  "item": "minecraft:ender_pearl"
+ },
+ "result": {
+  "fluid": "enderio:ender",
+  "amount": 250
+ },
+ "temperature": 973,
+ "time": 109
+}

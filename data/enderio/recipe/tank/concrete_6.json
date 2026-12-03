@@ -1,0 +1,14 @@
+{
+ "type": "enderio:tanking",
+ "mode": "fill",
+ "logic": "none",
+ "input": "minecraft:pink_concrete_powder",
+ "fluid": {
+  "fluid": "minecraft:water",
+  "amount": 1000
+ },
+ "output": {
+  "id": "minecraft:pink_concrete",
+  "count": 1
+ }
+}

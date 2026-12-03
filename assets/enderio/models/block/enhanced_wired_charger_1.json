@@ -1,0 +1,14 @@
+{
+ "parent": "enderio:block/block_enhanced_wired_charger",
+ "textures": {
+  "particle": "enderio:block/block_enhanced_wired_charger",
+  "fronton": "enderio:block/block_enhanced_wired_charger",
+  "front": "enderio:block/block_enhanced_wired_charger",
+  "side": "enderio:block/block_enhanced_machine_bottom",
+  "top": "enderio:block/block_enhanced_machine_top",
+  "uppertop": "enderio:block/block_enhanced_machine_top",
+  "extensionbars": "enderio:block/enhanced_extension_bars",
+  "chargetop": "enderio:block/block_enhanced_wired_charger_top",
+  "frontonoff": "#front"
+ }
+}

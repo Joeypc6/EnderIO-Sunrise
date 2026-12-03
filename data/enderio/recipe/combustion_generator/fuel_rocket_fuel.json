@@ -1,0 +1,6 @@
+{
+ "type": "enderio:combustion_fuel",
+ "fluid": "enderio:rocket_fuel",
+ "power_per_tick": 160,
+ "ticks": 7000
+}

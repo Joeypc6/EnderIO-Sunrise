@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:nuggets/end_steel",
+  "#c:nuggets/end_steel",
+  "#c:nuggets/end_steel",
+  "#c:nuggets/end_steel",
+  "#c:nuggets/end_steel",
+  "#c:nuggets/end_steel",
+  "#c:nuggets/end_steel",
+  "#c:nuggets/end_steel",
+  "#c:nuggets/end_steel"
+ ],
+ "result": {
+  "id": "enderio:end_steel_ingot"
+ }
+}

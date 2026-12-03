@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  A",
+  "ABA",
+  "ACA"
+ ],
+ "key": {
+  "A": "enderio:painted_dark_steel_pressure_plate",
+  "B": "enderio:inventory_panel_remote",
+  "C": "enderio:staff_of_travelling"
+ },
+ "result": {
+  "id": "enderio:advanced_inventory_panel_remote"
+ }
+}

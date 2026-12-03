@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  " B ",
+  " C "
+ ],
+ "key": {
+  "A": "enderio:wireless_charger_antenna",
+  "B": "enderio:enhanced_machine_chassis",
+  "C": "enderio:octadic_capacitor"
+ },
+ "result": {
+  "id": "enderio:wireless_charger_antenna_advanced"
+ }
+}

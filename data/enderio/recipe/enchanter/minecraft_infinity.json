@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "#c:dusts/bedrock",
+ "count": 4,
+ "enchantment": "minecraft:infinity",
+ "cost_multiplier": 1.0
+}

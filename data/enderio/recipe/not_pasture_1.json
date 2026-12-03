@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": [
+   "enderio:pasture_fused_glass",
+   "enderio:pasture_fused_glass_orange",
+   "enderio:pasture_fused_glass_purple",
+   "enderio:pasture_fused_glass_blue",
+   "enderio:pasture_fused_glass_brown",
+   "enderio:pasture_fused_glass_green",
+   "enderio:pasture_fused_glass_red",
+   "enderio:pasture_fused_glass_black",
+   "enderio:pasture_fused_glass_magenta",
+   "enderio:pasture_fused_glass_light_blue",
+   "enderio:pasture_fused_glass_yellow",
+   "enderio:pasture_fused_glass_lime",
+   "enderio:pasture_fused_glass_pink",
+   "enderio:pasture_fused_glass_gray",
+   "enderio:pasture_fused_glass_light_gray",
+   "enderio:pasture_fused_glass_cyan"
+  ],
+  "B": "minecraft:redstone_torch"
+ },
+ "result": {
+  "id": "enderio:not_pasture_fused_glass",
+  "count": 8
+ }
+}

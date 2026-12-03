@@ -1,0 +1,7 @@
+{
+ "sprite": "enderio:block/fluid_ender_distillation_still",
+ "world": {
+  "tick_delay": 15,
+  "bucket": true
+ }
+}

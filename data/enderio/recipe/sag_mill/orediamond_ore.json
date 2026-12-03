@@ -1,0 +1,28 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 3600,
+ "bonus": "multiply_output",
+ "input": "#c:ores/diamond",
+ "outputs": [
+  {
+   "tag": "c:gems/diamond",
+   "count": 2,
+   "chance": 1.0
+  },
+  {
+   "tag": "c:gems/diamond",
+   "count": 1,
+   "chance": 0.25
+  },
+  {
+   "item": "enderio:powdered_coal",
+   "count": 1,
+   "chance": 0.05
+  },
+  {
+   "tag": "c:cobblestones",
+   "count": 1,
+   "chance": 0.15
+  }
+ ]
+}

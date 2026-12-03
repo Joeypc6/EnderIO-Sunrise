@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:melting",
+ "ingredient": {
+  "item": "minecraft:redstone"
+ },
+ "result": {
+  "fluid": "enderio:redstone",
+  "amount": 100
+ },
+ "temperature": 1673,
+ "time": 91
+}

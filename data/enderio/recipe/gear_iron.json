@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:nuggets/iron",
+  "B": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "C": "#c:dusts/bedrock"
+ },
+ "result": {
+  "id": "enderio:iron_gear"
+ }
+}

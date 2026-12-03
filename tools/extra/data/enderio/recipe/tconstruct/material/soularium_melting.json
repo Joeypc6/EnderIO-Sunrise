@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material_melting",
+ "input": "enderio:soularium",
+ "result": {
+  "fluid": "enderio:soularium",
+  "amount": 90
+ },
+ "temperature": 336
+}

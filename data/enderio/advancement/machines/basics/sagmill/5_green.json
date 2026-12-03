@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.sagmill.5_green.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.sagmill.5_green.name"
+  },
+  "icon": {
+   "id": "enderio:organic_green_dye"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_material": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:organic_green_dye"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:machines/basics/sagmill/2_sagmill_flowers",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_material"
+  ]
+ ]
+}

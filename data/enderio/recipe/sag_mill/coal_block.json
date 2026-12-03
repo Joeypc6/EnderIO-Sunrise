@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2400,
+ "bonus": "multiply_output",
+ "input": "#c:storage_blocks/coal",
+ "outputs": [
+  {
+   "item": "enderio:powdered_coal",
+   "count": 9,
+   "chance": 1.0
+  }
+ ]
+}

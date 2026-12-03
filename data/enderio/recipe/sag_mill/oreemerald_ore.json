@@ -1,0 +1,23 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 3600,
+ "bonus": "multiply_output",
+ "input": "#c:ores/emerald",
+ "outputs": [
+  {
+   "tag": "c:gems/emerald",
+   "count": 2,
+   "chance": 1.0
+  },
+  {
+   "tag": "c:gems/emerald",
+   "count": 1,
+   "chance": 0.25
+  },
+  {
+   "tag": "c:cobblestones",
+   "count": 1,
+   "chance": 0.15
+  }
+ ]
+}

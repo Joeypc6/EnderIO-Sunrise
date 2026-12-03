@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "enderio:machine_chassis"
+ },
+ "result": {
+  "id": "enderio:wired_charger"
+ }
+}

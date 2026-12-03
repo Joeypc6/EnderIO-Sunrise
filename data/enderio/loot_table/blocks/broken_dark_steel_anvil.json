@@ -1,0 +1,5 @@
+{
+ "type": "minecraft:block",
+ "pools": [],
+ "random_sequence": "enderio:blocks/broken_dark_steel_anvil"
+}

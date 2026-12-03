@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:electrical_steel_ingot"
+ ],
+ "result": {
+  "id": "enderio:electrical_steel_nugget",
+  "count": 9
+ }
+}

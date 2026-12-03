@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.gear.g2_stone_gear.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.gear.g2_stone_gear.name"
+  },
+  "icon": {
+   "id": "enderio:stone_gear"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_material": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#c:gears/stone"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:gears/g1_wooden_gear",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_material"
+  ]
+ ]
+}

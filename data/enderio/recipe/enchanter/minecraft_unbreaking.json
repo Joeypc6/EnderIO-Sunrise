@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:obsidian",
+ "count": 1,
+ "enchantment": "minecraft:unbreaking",
+ "cost_multiplier": 1.0
+}

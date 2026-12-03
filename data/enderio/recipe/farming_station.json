@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "EFE"
+ ],
+ "key": {
+  "A": "enderio:vibrant_crystal",
+  "B": "enderio:z_logic_controller",
+  "C": "#c:ingots/soularium",
+  "D": "enderio:soul_machine_chassis",
+  "E": "#c:gears/energized",
+  "F": "enderio:pulsating_crystal"
+ },
+ "result": {
+  "id": "enderio:farming_station"
+ }
+}

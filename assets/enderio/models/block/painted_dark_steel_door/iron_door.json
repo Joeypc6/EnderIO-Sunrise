@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/iron_door",
+ "textures": {
+  "layer0": "enderio:item/item_dark_steel_door"
+ }
+}

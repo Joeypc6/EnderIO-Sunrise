@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_stirling_generator/efficiency",
+ "base": 80,
+ "scaler": "BURNTIME"
+}

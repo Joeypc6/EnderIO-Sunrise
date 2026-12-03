@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/block_dialing_device",
+ "textures": {
+  "0": "enderio:block/block_machine_bottom",
+  "1": "enderio:block/block_dark_steel_pressure_plate",
+  "2": "enderio:block/block_dark_steel_pressure_plate",
+  "particle": "enderio:block/block_machine_bottom"
+ }
+}

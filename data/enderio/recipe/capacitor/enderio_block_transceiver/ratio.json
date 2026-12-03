@@ -1,0 +1,16 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_transceiver/ratio",
+ "base": 1,
+ "scaler": {
+  "indexed": {
+   "step": 1.0,
+   "data": [
+    0.75,
+    0.5,
+    0.15,
+    0.025
+   ]
+  }
+ }
+}

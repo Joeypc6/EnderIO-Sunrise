@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:shears",
+ "max_stack_size": 1,
+ "components": {
+  "minecraft:max_damage": 1190,
+  "minecraft:repairable": {
+   "items": "enderio:dark_steel_ingot"
+  }
+ }
+}

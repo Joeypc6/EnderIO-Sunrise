@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CCC",
+  " C "
+ ],
+ "key": {
+  "A": "#c:gems/diamond",
+  "B": "minecraft:book",
+  "C": "#c:ingots/dark_steel"
+ },
+ "result": {
+  "id": "enderio:enchanter"
+ }
+}

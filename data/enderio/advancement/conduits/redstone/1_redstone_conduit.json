@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.conduits.redstone_conduit.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.conduits.redstone_conduit.name"
+  },
+  "icon": {
+   "id": "enderio:redstone_conduit"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:redstone_conduit": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:redstone_conduit"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:conduits/start/2_conduit_binder",
+ "requirements": [
+  [
+   "inv_changed-enderio:redstone_conduit"
+  ]
+ ]
+}

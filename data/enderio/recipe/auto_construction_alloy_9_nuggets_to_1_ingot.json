@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:nuggets/construction_alloy",
+  "#c:nuggets/construction_alloy",
+  "#c:nuggets/construction_alloy",
+  "#c:nuggets/construction_alloy",
+  "#c:nuggets/construction_alloy",
+  "#c:nuggets/construction_alloy",
+  "#c:nuggets/construction_alloy",
+  "#c:nuggets/construction_alloy",
+  "#c:nuggets/construction_alloy"
+ ],
+ "result": {
+  "id": "enderio:construction_alloy_ingot"
+ }
+}

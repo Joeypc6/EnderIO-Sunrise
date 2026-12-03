@@ -1,0 +1,14 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/franken_zombie_generator"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/franken_zombie_generator_1"
+   }
+  }
+ ]
+}

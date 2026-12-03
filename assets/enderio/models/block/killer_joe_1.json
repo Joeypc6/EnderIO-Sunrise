@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/zombie_jar_glass",
+ "textures": {
+  "particle": "enderio:block/killer_joe_body",
+  "body": "enderio:block/killer_joe_body",
+  "lid": "enderio:block/killer_joe_lid",
+  "glass": "enderio:block/telepad/glass"
+ }
+}

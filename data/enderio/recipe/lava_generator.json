@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "ACA"
+ ],
+ "key": {
+  "A": "enderio:glazed_nether_brick",
+  "B": "enderio:machine_chassis",
+  "C": "enderio:fluid_tank"
+ },
+ "result": {
+  "id": "enderio:lava_heat_exchanger"
+ }
+}

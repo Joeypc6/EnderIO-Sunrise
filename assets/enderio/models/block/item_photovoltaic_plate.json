@@ -1,0 +1,6 @@
+{
+ "parent": "enderio:block/item_plate_photovoltaic",
+ "textures": {
+  "layer0": "enderio:item/item_material_plate_photovoltaic"
+ }
+}

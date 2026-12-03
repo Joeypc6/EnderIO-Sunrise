@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:item_dark_steel_sword/head_chance",
+ "base": 50,
+ "scaler": "idx(1)1:2:3:4:5:6"
+}

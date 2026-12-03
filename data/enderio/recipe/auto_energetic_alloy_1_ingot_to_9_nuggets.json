@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:energetic_alloy_ingot"
+ ],
+ "result": {
+  "id": "enderio:energetic_alloy_nugget",
+  "count": 9
+ }
+}

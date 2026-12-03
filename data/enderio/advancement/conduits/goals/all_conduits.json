@@ -1,0 +1,130 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.conduits.all_conduits.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.conduits.all_conduits.name"
+  },
+  "icon": {
+   "id": "enderio:item_conduit"
+  },
+  "hidden": true,
+  "frame": "goal"
+ },
+ "criteria": {
+  "inv_changed-enderio:power_conduit2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:energy_conduit"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:power_conduit_enhanced2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:enhanced_energy_conduit"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:power_conduit_ender2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:ender_energy_conduit"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:liquid_conduit2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:fluid_conduit"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:liquid_conduit_pressurized2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:pressurized_fluid_conduit"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:liquid_conduit_ender2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:ender_fluid_conduit"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:item_conduit2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:item_conduit"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:redstone_conduit2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:redstone_conduit"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "loot": [
+   "enderio:reward"
+  ],
+  "experience": 30
+ },
+ "parent": "enderio:conduits/start/2_conduit_binder",
+ "requirements": [
+  [
+   "inv_changed-enderio:power_conduit2"
+  ],
+  [
+   "inv_changed-enderio:power_conduit_enhanced2"
+  ],
+  [
+   "inv_changed-enderio:power_conduit_ender2"
+  ],
+  [
+   "inv_changed-enderio:liquid_conduit2"
+  ],
+  [
+   "inv_changed-enderio:liquid_conduit_pressurized2"
+  ],
+  [
+   "inv_changed-enderio:liquid_conduit_ender2"
+  ],
+  [
+   "inv_changed-enderio:item_conduit2"
+  ],
+  [
+   "inv_changed-enderio:redstone_conduit2"
+  ]
+ ]
+}

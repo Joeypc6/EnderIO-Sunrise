@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:stellar_alloy_ingot"
+ ],
+ "result": {
+  "id": "enderio:stellar_alloy_nugget",
+  "count": 9
+ }
+}

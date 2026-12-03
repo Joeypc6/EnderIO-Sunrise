@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:conduit_binder",
+  "B": "#c:ingots/vibrant_alloy",
+  "C": "#enderio:fused_quartz"
+ },
+ "result": {
+  "id": "enderio:ender_fluid_conduit",
+  "count": 8
+ }
+}

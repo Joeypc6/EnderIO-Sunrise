@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  "enderio:holy_enlightened_fused_glass",
+  "enderio:holy_enlightened_fused_glass_orange",
+  "enderio:holy_enlightened_fused_glass_magenta",
+  "enderio:holy_enlightened_fused_glass_light_blue",
+  "enderio:holy_enlightened_fused_glass_yellow",
+  "enderio:holy_enlightened_fused_glass_lime",
+  "enderio:holy_enlightened_fused_glass_pink",
+  "enderio:holy_enlightened_fused_glass_gray",
+  "enderio:holy_enlightened_fused_glass_light_gray",
+  "enderio:holy_enlightened_fused_glass_cyan",
+  "enderio:holy_enlightened_fused_glass_purple",
+  "enderio:holy_enlightened_fused_glass_blue",
+  "enderio:holy_enlightened_fused_glass_brown",
+  "enderio:holy_enlightened_fused_glass_green",
+  "enderio:holy_enlightened_fused_glass_red",
+  "enderio:holy_enlightened_fused_glass_black"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "parent": "enderio:block/block_enhanced_sagmill",
+ "textures": {
+  "particle": "enderio:block/block_enhanced_sagmill_front",
+  "fronton": "enderio:block/block_enhanced_sagmill_front_on",
+  "front": "enderio:block/block_enhanced_sagmill_front",
+  "side": "enderio:block/block_enhanced_machine_bottom",
+  "top": "enderio:block/block_enhanced_machine_top",
+  "uppertop": "enderio:block/block_enhanced_machine_top",
+  "extensionbars": "enderio:block/enhanced_extension_bars",
+  "frontonoff": "#front"
+ }
+}

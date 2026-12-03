@@ -1,0 +1,43 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.root.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.root.name",
+   "color": "purple"
+  },
+  "icon": {
+   "id": "enderio:enderface"
+  },
+  "frame": "task",
+  "announce_to_chat": false,
+  "background": "minecraft:block/bedrock"
+ },
+ "criteria": {
+  "location": {
+   "trigger": "minecraft:location",
+   "conditions": {
+    "player": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:location": {
+       "dimension": "minecraft:overworld",
+       "position": {
+        "y": {
+         "max": 5
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "requirements": [
+  [
+   "location"
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 5000,
+ "bonus": "multiply_output",
+ "input": "minecraft:cobweb",
+ "outputs": [
+  {
+   "tag": "c:strings",
+   "count": 2,
+   "chance": 1.0
+  },
+  {
+   "tag": "c:strings",
+   "count": 1,
+   "chance": 0.6
+  },
+  {
+   "tag": "c:strings",
+   "count": 1,
+   "chance": 0.3
+  }
+ ]
+}

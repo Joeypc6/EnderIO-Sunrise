@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/cube",
+ "textures": {
+  "particle": "enderio:block/block_machine_back",
+  "all": "enderio:block/block_machine_back"
+ }
+}

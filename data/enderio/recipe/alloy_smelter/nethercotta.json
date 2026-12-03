@@ -1,0 +1,23 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 20000,
+ "experience": 1.0,
+ "inputs": [
+  {
+   "ingredient": "#c:bricks/nether",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:crops/nether_wart",
+   "count": 4
+  },
+  {
+   "ingredient": "minecraft:clay_ball",
+   "count": 6
+  }
+ ],
+ "output": {
+  "id": "enderio:glazed_nether_brick",
+  "count": 1
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/electrical_steel",
+  "#c:ingots/electrical_steel",
+  "#c:ingots/electrical_steel",
+  "#c:ingots/electrical_steel",
+  "#c:ingots/electrical_steel",
+  "#c:ingots/electrical_steel",
+  "#c:ingots/electrical_steel",
+  "#c:ingots/electrical_steel",
+  "#c:ingots/electrical_steel"
+ ],
+ "result": {
+  "id": "enderio:electrical_steel_block"
+ }
+}

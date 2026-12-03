@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:melting",
+ "ingredient": {
+  "item": "enderio:end_steel_ingot"
+ },
+ "result": {
+  "fluid": "enderio:end_steel",
+  "amount": 90
+ },
+ "temperature": 913,
+ "time": 63
+}

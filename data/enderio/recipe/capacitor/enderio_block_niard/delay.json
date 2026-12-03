@@ -1,0 +1,17 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_niard/delay",
+ "base": 1,
+ "scaler": {
+  "indexed": {
+   "step": 1.0,
+   "data": [
+    40.0,
+    20.0,
+    10.0,
+    2.0,
+    1.0
+   ]
+  }
+ }
+}

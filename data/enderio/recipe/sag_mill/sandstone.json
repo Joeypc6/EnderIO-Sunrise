@@ -1,0 +1,24 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2400,
+ "bonus": "chance_only",
+ "input": "#c:sandstone/blocks",
+ "outputs": [
+  {
+   "tag": "c:sands",
+   "count": 2,
+   "chance": 1.0
+  },
+  {
+   "tag": "c:sands",
+   "count": 2,
+   "chance": 0.4
+  },
+  {
+   "tag": "c:dusts/saltpeter",
+   "count": 1,
+   "chance": 0.15,
+   "optional": true
+  }
+ ]
+}

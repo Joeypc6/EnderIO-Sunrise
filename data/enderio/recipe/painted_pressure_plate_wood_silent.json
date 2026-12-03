@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A",
+  "B"
+ ],
+ "key": {
+  "A": "minecraft:oak_pressure_plate",
+  "B": "#minecraft:wool"
+ },
+ "result": {
+  "id": "enderio:silent_painted_wooden_pressure_plate"
+ }
+}

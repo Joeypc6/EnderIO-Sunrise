@@ -1,0 +1,12 @@
+{
+ "parent": "enderio:block/block_soul_binder_core",
+ "textures": {
+  "particle": "enderio:block/block_soul_machine_bottom",
+  "0": "enderio:block/block_soul_machine_bottom",
+  "1": "enderio:block/block_soul_machine_top",
+  "2": "enderio:block/block_enderman_skull_front",
+  "3": "enderio:block/skull_skeleton",
+  "4": "enderio:block/skull_zombie",
+  "5": "enderio:block/skull_creeper"
+ }
+}

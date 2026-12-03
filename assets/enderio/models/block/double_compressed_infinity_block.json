@@ -1,0 +1,6 @@
+{
+ "parent": "enderio:block/cube",
+ "textures": {
+  "all": "enderio:block/block_infinity_2"
+ }
+}

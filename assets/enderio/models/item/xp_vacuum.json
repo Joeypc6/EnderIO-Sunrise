@@ -1,0 +1,57 @@
+{
+ "parent": "enderio:block/transform/block",
+ "textures": {
+  "p0_particle": "enderio:block/block_xp_vacuum",
+  "p0_all": "enderio:block/block_xp_vacuum_on",
+  "p0_body": "enderio:block/block_travel_anchor_body",
+  "p0_core": "enderio:block/fluid_xpjuice_still",
+  "p0_inner": "enderio:block/block_travel_anchor_inner",
+  "p0_down": "#p0_all",
+  "p0_up": "#p0_all",
+  "p0_north": "#p0_all",
+  "p0_east": "#p0_all",
+  "p0_south": "#p0_all",
+  "p0_west": "#p0_all",
+  "particle": "#p0_particle"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#p0_down",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#p0_up",
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#p0_north",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#p0_south",
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#p0_west",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#p0_east",
+     "cullface": "east"
+    }
+   }
+  }
+ ]
+}

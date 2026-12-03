@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "CEC"
+ ],
+ "key": {
+  "A": "#enderio:fused_quartz",
+  "B": "#c:ingots/vibrant_alloy",
+  "C": "#c:ingots/dark_steel",
+  "D": "enderio:travel_anchor",
+  "E": "enderio:basic_capacitor"
+ },
+ "result": {
+  "id": "enderio:telepad"
+ }
+}

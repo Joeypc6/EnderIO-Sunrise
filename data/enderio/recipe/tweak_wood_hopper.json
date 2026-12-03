@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ABA",
+  " A "
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "#minecraft:logs"
+ },
+ "result": {
+  "id": "minecraft:hopper"
+ }
+}

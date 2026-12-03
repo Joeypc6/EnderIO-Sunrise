@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_franken_zombie_generator/buffer",
+ "base": 200000,
+ "scaler": "POWER"
+}

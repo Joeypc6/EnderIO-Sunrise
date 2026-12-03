@@ -1,0 +1,27 @@
+{
+ "type": "enderio:fermenting",
+ "energy": 10000,
+ "input_groups": [
+  [
+   {
+    "ingredient": "minecraft:glowstone_dust",
+    "multiplier": 0.25
+   },
+   {
+    "ingredient": "minecraft:glowstone",
+    "multiplier": 1.0
+   }
+  ],
+  [
+   {
+    "ingredient": "minecraft:sunflower",
+    "multiplier": 1.0
+   }
+  ]
+ ],
+ "input_fluid": {
+  "fluid": "enderio:fire_water",
+  "multiplier": 1.0
+ },
+ "output_fluid": "enderio:liquid_sunshine"
+}

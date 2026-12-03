@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "BCB",
+  "DED"
+ ],
+ "key": {
+  "A": "enderio:weather_crystal",
+  "B": "#c:ingots/energetic_alloy",
+  "C": "enderio:octadic_capacitor",
+  "D": "#c:ingots/soularium",
+  "E": "enderio:soul_machine_chassis"
+ },
+ "result": {
+  "id": "enderio:weather_obelisk"
+ }
+}

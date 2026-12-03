@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_table",
+ "cast": {
+  "tag": "tconstruct:casts/multi_use/nugget"
+ },
+ "cooling_time": 24,
+ "fluid": {
+  "fluid": "enderio:electrical_steel",
+  "amount": 10
+ },
+ "result": "enderio:electrical_steel_nugget"
+}

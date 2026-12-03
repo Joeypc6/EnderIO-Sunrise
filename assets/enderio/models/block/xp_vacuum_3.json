@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "particle": "enderio:block/block_xp_vacuum",
+  "all": "enderio:block/block_xp_vacuum_on",
+  "body": "enderio:block/block_travel_anchor_body",
+  "core": "enderio:block/fluid_xpjuice_still",
+  "inner": "enderio:block/block_travel_anchor_inner"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/sided_cube",
+ "textures": {
+  "particle": "enderio:block/block_ender_charge_side",
+  "bottom": "enderio:block/block_ender_charge_bottom",
+  "top": "enderio:block/block_ender_charge_top",
+  "side": "enderio:block/block_ender_charge_side"
+ }
+}

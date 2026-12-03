@@ -1,0 +1,16 @@
+{
+ "type": "enderio:slicing",
+ "energy": 20000,
+ "inputs": [
+  "#c:ingots/soularium",
+  "enderio:enderman_head",
+  "#c:ingots/soularium",
+  "minecraft:potion",
+  "enderio:basic_capacitor",
+  "minecraft:potion"
+ ],
+ "output": {
+  "id": "enderio:tormented_enderman_head",
+  "count": 1
+ }
+}

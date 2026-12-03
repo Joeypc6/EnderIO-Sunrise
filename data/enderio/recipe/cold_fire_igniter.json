@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/dark_steel",
+  "minecraft:flint"
+ ],
+ "result": {
+  "id": "enderio:cold_fire_igniter"
+ }
+}

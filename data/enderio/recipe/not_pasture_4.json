@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": [
+   "enderio:pasture_enlightened_fused_quartz",
+   "enderio:pasture_enlightened_fused_quartz_orange",
+   "enderio:pasture_enlightened_fused_quartz_purple",
+   "enderio:pasture_enlightened_fused_quartz_blue",
+   "enderio:pasture_enlightened_fused_quartz_brown",
+   "enderio:pasture_enlightened_fused_quartz_green",
+   "enderio:pasture_enlightened_fused_quartz_red",
+   "enderio:pasture_enlightened_fused_quartz_black",
+   "enderio:pasture_enlightened_fused_quartz_magenta",
+   "enderio:pasture_enlightened_fused_quartz_light_blue",
+   "enderio:pasture_enlightened_fused_quartz_yellow",
+   "enderio:pasture_enlightened_fused_quartz_lime",
+   "enderio:pasture_enlightened_fused_quartz_pink",
+   "enderio:pasture_enlightened_fused_quartz_gray",
+   "enderio:pasture_enlightened_fused_quartz_light_gray",
+   "enderio:pasture_enlightened_fused_quartz_cyan"
+  ],
+  "B": "minecraft:redstone_torch"
+ },
+ "result": {
+  "id": "enderio:not_pasture_enlightened_fused_quartz",
+  "count": 8
+ }
+}

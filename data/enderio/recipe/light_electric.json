@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "BDB"
+ ],
+ "key": {
+  "A": "#enderio:fused_quartz",
+  "B": "#c:silicon",
+  "C": "#c:dusts/glowstone",
+  "D": "enderio:basic_capacitor"
+ },
+ "result": {
+  "id": "enderio:electric_light"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:shears",
+  "enderio:dark_steel_shears"
+ ]
+}

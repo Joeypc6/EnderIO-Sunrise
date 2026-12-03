@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:decoration1_type07",
+  "minecraft:iron_axe"
+ ],
+ "result": {
+  "id": "enderio:decoration2_type09"
+ }
+}

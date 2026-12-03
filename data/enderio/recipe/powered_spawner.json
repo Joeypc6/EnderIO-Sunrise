@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ACA",
+  "DED"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "#minecraft:skulls",
+  "C": "enderio:soul_machine_chassis",
+  "D": "enderio:vibrant_crystal",
+  "E": "enderio:z_logic_controller"
+ },
+ "result": {
+  "id": "enderio:powered_spawner"
+ }
+}

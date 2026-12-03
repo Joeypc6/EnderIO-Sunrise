@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 3600,
+ "bonus": "none",
+ "input": "#c:storage_blocks/lapis",
+ "outputs": [
+  {
+   "item": "enderio:powdered_lapis_lazuli",
+   "count": 9,
+   "chance": 1.0
+  }
+ ]
+}

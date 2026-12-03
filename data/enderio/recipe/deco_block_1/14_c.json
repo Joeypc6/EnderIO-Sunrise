@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "B B",
+  "ABA"
+ ],
+ "key": {
+  "A": "minecraft:iron_bars",
+  "B": "enderio:machine_parts"
+ },
+ "result": {
+  "id": "enderio:decoration1_type14"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CAC",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:gravels",
+  "B": "minecraft:clay_ball",
+  "C": "#c:sands"
+ },
+ "result": {
+  "id": "enderio:conduit_binder_composite",
+  "count": 8
+ }
+}

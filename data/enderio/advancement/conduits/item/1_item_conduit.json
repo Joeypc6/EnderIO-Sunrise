@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.conduits.item_conduit.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.conduits.item_conduit.name"
+  },
+  "icon": {
+   "id": "enderio:item_conduit"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_conduit": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:item_conduit"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 20
+ },
+ "parent": "enderio:conduits/start/2_conduit_binder",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_conduit"
+  ]
+ ]
+}

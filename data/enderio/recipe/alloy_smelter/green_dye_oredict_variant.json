@@ -1,0 +1,23 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 1500,
+ "experience": 0.125,
+ "inputs": [
+  {
+   "ingredient": "minecraft:green_dye",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:eggs",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:dusts/coal",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:organic_green_dye",
+  "count": 1
+ }
+}

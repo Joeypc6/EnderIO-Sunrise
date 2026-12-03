@@ -1,0 +1,23 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 20000,
+ "experience": 0.5,
+ "inputs": [
+  {
+   "ingredient": "#c:end_stones",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:ingots/dark_steel",
+   "count": 1
+  },
+  {
+   "ingredient": "minecraft:obsidian",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:end_steel_ingot",
+  "count": 1
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "DED"
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "minecraft:furnace",
+  "C": "enderio:simple_machine_chassis",
+  "D": "#c:gears/stone",
+  "E": "minecraft:bucket"
+ },
+ "result": {
+  "id": "enderio:simple_alloy_smelter"
+ }
+}

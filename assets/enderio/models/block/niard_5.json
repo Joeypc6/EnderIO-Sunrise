@@ -1,0 +1,13 @@
+{
+ "parent": "enderio:block/niard_bottom",
+ "textures": {
+  "particle": "enderio:block/block_niard",
+  "top": "enderio:block/block_machine_top",
+  "bottom": "enderio:block/block_machine_bottom",
+  "side": "enderio:block/block_machine_side",
+  "back": "enderio:block/block_machine_back",
+  "frontframe": "enderio:block/block_machine_bottom",
+  "niardbottom": "enderio:block/block_drain",
+  "niard": "enderio:block/block_niard"
+ }
+}

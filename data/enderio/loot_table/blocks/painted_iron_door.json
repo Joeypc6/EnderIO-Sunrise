@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "enderio:painted_iron_door"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "enderio:painted_iron_door",
+    "state": {
+     "half": "lower"
+    }
+   }
+  }
+ ],
+ "random_sequence": "enderio:blocks/painted_iron_door"
+}

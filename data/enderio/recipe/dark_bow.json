@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " AB",
+  "C B",
+  " AB"
+ ],
+ "key": {
+  "A": "enderio:nutritious_stick",
+  "B": "minecraft:string",
+  "C": "enderio:skeletal_contractor"
+ },
+ "result": {
+  "id": "enderio:dark_steel_bow"
+ }
+}

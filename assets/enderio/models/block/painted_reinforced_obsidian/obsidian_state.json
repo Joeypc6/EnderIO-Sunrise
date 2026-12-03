@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/obsidian",
+ "textures": {
+  "all": "enderio:block/block_reinforced_obsidian"
+ }
+}

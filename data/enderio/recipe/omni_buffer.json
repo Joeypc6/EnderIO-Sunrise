@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:item_buffer",
+  "enderio:power_buffer"
+ ],
+ "result": {
+  "id": "enderio:omni_buffer"
+ }
+}

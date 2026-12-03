@@ -1,0 +1,58 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.conduits.root.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.conduits.root.name"
+  },
+  "icon": {
+   "id": "enderio:enderface"
+  },
+  "announce_to_chat": false,
+  "background": "enderio:block/conduit_connector"
+ },
+ "criteria": {
+  "inv_changed-enderio:sand": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#c:sands"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:gravel": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#c:gravels"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:clay": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:clay_ball"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "inv_changed-enderio:sand"
+  ],
+  [
+   "inv_changed-enderio:gravel"
+  ],
+  [
+   "inv_changed-enderio:clay"
+  ]
+ ]
+}

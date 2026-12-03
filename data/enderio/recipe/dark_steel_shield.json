@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "A A",
+  " A "
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel",
+  "B": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ]
+ },
+ "result": {
+  "id": "enderio:dark_steel_shield"
+ }
+}

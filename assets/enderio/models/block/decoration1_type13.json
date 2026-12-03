@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/cube",
+ "textures": {
+  "particle": "enderio:block/block_capacitor_bank_creative",
+  "all": "enderio:block/block_capacitor_bank_creative"
+ }
+}

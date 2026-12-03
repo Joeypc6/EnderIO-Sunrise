@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/iron_bars_cap",
+ "textures": {
+  "bars": "enderio:block/block_end_iron_bars",
+  "edge": "enderio:block/block_end_iron_bars"
+ }
+}

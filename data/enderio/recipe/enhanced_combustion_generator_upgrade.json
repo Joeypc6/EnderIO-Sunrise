@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "E E"
+ ],
+ "key": {
+  "A": "#c:ingots/end_steel",
+  "B": "enderio:combustion_generator",
+  "C": "enderio:pressurized_fluid_tank",
+  "D": "enderio:enhanced_machine_chassis",
+  "E": "#c:gears/vibrant"
+ },
+ "result": {
+  "id": "enderio:enhanced_combustion_generator"
+ }
+}

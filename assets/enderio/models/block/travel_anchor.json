@@ -1,0 +1,10 @@
+{
+ "parent": "enderio:block/block_travel_anchor",
+ "textures": {
+  "particle": "enderio:block/block_travel_anchor",
+  "all": "enderio:block/block_travel_anchor",
+  "body": "enderio:block/block_travel_anchor_body",
+  "core": "enderio:block/ender_still",
+  "inner": "enderio:block/block_travel_anchor_inner"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "#c:dusts/redstone",
+ "count": 12,
+ "enchantment": "minecraft:efficiency",
+ "cost_multiplier": 1.0
+}

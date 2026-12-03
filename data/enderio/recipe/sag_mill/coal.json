@@ -1,0 +1,24 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2400,
+ "bonus": "multiply_output",
+ "input": "minecraft:coal",
+ "outputs": [
+  {
+   "item": "enderio:powdered_coal",
+   "count": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "enderio:powdered_coal",
+   "count": 1,
+   "chance": 0.1
+  },
+  {
+   "tag": "c:dusts/sulfur",
+   "count": 1,
+   "chance": 0.1,
+   "optional": true
+  }
+ ]
+}

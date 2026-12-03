@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 1600,
+ "bonus": "none",
+ "input": "#c:ender_pearls",
+ "outputs": [
+  {
+   "item": "enderio:powdered_ender_pearl",
+   "count": 9,
+   "chance": 1.0
+  }
+ ]
+}

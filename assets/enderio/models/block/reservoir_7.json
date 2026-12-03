@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/merging_block_2px_north_west_down",
+ "textures": {
+  "particle": "enderio:block/reservoir",
+  "side": "enderio:block/reservoir"
+ }
+}

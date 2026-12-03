@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "active=false,facing=north": {
+   "model": "enderio:block/decoration1_type13"
+  },
+  "active=true,facing=north": {
+   "model": "enderio:block/decoration1_type13"
+  },
+  "active=false,facing=south": {
+   "model": "enderio:block/decoration1_type13"
+  },
+  "active=true,facing=south": {
+   "model": "enderio:block/decoration1_type13"
+  },
+  "active=false,facing=west": {
+   "model": "enderio:block/decoration1_type13"
+  },
+  "active=true,facing=west": {
+   "model": "enderio:block/decoration1_type13"
+  },
+  "active=false,facing=east": {
+   "model": "enderio:block/decoration1_type13"
+  },
+  "active=true,facing=east": {
+   "model": "enderio:block/decoration1_type13"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.stirling.1_stirling_generator_get.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.stirling.1_stirling_generator_get.name"
+  },
+  "icon": {
+   "id": "enderio:simple_stirling_generator"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:block_simple_stirling_generator": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:simple_stirling_generator"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:start/2_simple_chassis_get",
+ "requirements": [
+  [
+   "inv_changed-enderio:block_simple_stirling_generator"
+  ]
+ ]
+}

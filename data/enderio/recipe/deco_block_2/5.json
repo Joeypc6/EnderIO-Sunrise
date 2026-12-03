@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:decoration1_type01",
+  "#c:player_workstations/crafting_tables"
+ ],
+ "result": {
+  "id": "enderio:decoration2_type05"
+ }
+}

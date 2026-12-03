@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " AA",
+  "  B",
+  "C B"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel",
+  "B": "#c:rods/wooden",
+  "C": "enderio:dark_steel_upgrade_blank"
+ },
+ "result": {
+  "id": "enderio:dark_steel_upgrade_anvil_2"
+ }
+}

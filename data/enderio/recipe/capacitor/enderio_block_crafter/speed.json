@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_crafter/speed",
+ "base": 2,
+ "scaler": "QUADRATIC"
+}

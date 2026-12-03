@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "enderio:end_steel"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "enderio:end_steel"
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "enderio:tanking",
+ "mode": "empty",
+ "logic": "none",
+ "input": "minecraft:wet_sponge",
+ "fluid": {
+  "fluid": "minecraft:water",
+  "amount": 1000
+ },
+ "output": {
+  "id": "minecraft:sponge",
+  "count": 1
+ }
+}

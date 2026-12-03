@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_basin",
+ "cooling_time": 122,
+ "fluid": {
+  "fluid": "enderio:construction_alloy",
+  "amount": 810
+ },
+ "result": "enderio:construction_alloy_block"
+}

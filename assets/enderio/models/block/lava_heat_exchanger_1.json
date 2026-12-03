@@ -1,0 +1,8 @@
+{
+ "parent": "enderio:block/machine_front",
+ "textures": {
+  "particle": "enderio:block/glazed_nether_brick",
+  "front": "enderio:block/glazed_nether_brick",
+  "fronton": "enderio:block/glazed_nether_brick"
+ }
+}

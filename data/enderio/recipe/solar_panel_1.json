@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CCC",
+  "DED"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "#enderio:fused_glass",
+  "C": "enderio:photovoltaic_plate",
+  "D": "#c:dusts/bedrock",
+  "E": "#c:gears/iron"
+ },
+ "result": {
+  "id": "enderio:simple_solar_panel"
+ }
+}

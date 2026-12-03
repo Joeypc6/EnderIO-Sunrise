@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "enderio:repellent",
+   "required": false
+  },
+  {
+   "id": "enderio:soulbound",
+   "required": false
+  },
+  {
+   "id": "enderio:witherarrow",
+   "required": false
+  },
+  {
+   "id": "enderio:witherweapon",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "title": "itemGroup.enderio.invpanel",
+ "icon": "enderio:inventory_panel",
+ "items": [
+  "enderio:inventory_panel",
+  "enderio:inventory_panel_sensor",
+  "enderio:inventory_chest_tiny",
+  "enderio:inventory_chest_small",
+  "enderio:inventory_chest_medium",
+  "enderio:inventory_chest_big",
+  "enderio:inventory_chest_large",
+  "enderio:inventory_chest_huge",
+  "enderio:inventory_chest_enormous",
+  "enderio:inventory_chest_warehouse",
+  "enderio:inventory_chest_warehouse13",
+  "enderio:inventory_panel_remote",
+  "enderio:advanced_inventory_panel_remote",
+  "enderio:ender_inventory_panel_remote"
+ ]
+}

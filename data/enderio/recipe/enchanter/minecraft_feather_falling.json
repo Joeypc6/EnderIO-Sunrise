@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:feather",
+ "count": 1,
+ "enchantment": "minecraft:feather_falling",
+ "cost_multiplier": 1.0
+}

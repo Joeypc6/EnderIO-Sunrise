@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "BBB"
+ ],
+ "key": {
+  "A": "#c:ingots/soularium",
+  "B": "#enderio:fused_quartz",
+  "C": "enderio:frank_n_zombie"
+ },
+ "result": {
+  "id": "enderio:franken_zombie_generator"
+ }
+}

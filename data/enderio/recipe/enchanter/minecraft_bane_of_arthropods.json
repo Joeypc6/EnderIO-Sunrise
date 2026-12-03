@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:spider_eye",
+ "count": 12,
+ "enchantment": "minecraft:bane_of_arthropods",
+ "cost_multiplier": 1.0
+}

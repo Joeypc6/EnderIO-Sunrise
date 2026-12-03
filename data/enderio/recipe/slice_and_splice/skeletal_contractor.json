@@ -1,0 +1,16 @@
+{
+ "type": "enderio:slicing",
+ "energy": 20000,
+ "inputs": [
+  "#c:ingots/soularium",
+  "minecraft:skeleton_skull",
+  "#c:ingots/soularium",
+  "minecraft:rotten_flesh",
+  "enderio:basic_capacitor",
+  "minecraft:rotten_flesh"
+ ],
+ "output": {
+  "id": "enderio:skeletal_contractor",
+  "count": 1
+ }
+}

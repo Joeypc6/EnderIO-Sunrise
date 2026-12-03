@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:conduit_binder",
+  "B": "#c:ingots/electrical_steel",
+  "C": "enderio:remote_awareness_upgrade"
+ },
+ "result": {
+  "id": "enderio:data_conduit",
+  "count": 8
+ }
+}

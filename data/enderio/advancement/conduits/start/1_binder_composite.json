@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.conduits.binder_composite.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.conduits.binder_composite.name"
+  },
+  "icon": {
+   "id": "enderio:conduit_binder_composite"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:binder_composite": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:conduit_binder_composite"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:conduits/root",
+ "requirements": [
+  [
+   "inv_changed-enderio:binder_composite"
+  ]
+ ]
+}

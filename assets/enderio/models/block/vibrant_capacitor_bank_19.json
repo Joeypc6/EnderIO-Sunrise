@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/merging_block_north_down",
+ "textures": {
+  "particle": "enderio:block/capacitor_bank",
+  "side": "enderio:block/capacitor_bank_vibrant_border"
+ }
+}

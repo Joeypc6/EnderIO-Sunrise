@@ -1,0 +1,38 @@
+{
+  "default": [
+    {
+      "name": "enderio:enderport",
+      "level": 1
+    },
+    {
+      "name": "tconstruct:venom",
+      "level": 1
+    }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      {
+        "name": "enderio:enderport",
+        "level": 3
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "name": "enderio:enderport",
+        "level": 1
+      }
+    ],
+    "tconstruct:grip": [
+      {
+        "name": "enderio:enderport",
+        "level": 1
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "name": "enderio:enderport",
+        "level": 1
+      }
+    ]
+  }
+}

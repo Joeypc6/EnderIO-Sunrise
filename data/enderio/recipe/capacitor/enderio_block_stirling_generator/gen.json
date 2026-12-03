@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_stirling_generator/gen",
+ "base": 60,
+ "scaler": "DROPOFF"
+}

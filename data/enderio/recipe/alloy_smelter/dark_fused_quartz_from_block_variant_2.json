@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2500,
+ "experience": 0.5,
+ "inputs": [
+  {
+   "ingredient": "enderio:fused_quartz",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:dyes/black",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:dark_fused_quartz",
+  "count": 1
+ }
+}

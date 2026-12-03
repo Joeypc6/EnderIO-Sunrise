@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:storage_blocks/end_steel"
+ ],
+ "result": {
+  "id": "enderio:end_steel_ingot",
+  "count": 9
+ }
+}

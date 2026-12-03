@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 1200,
+ "bonus": "none",
+ "input": "#c:glass_blocks",
+ "outputs": [
+  {
+   "tag": "c:sands",
+   "count": 1,
+   "chance": 1.0
+  }
+ ]
+}

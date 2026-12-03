@@ -1,0 +1,23 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 15000,
+ "experience": 1.0,
+ "inputs": [
+  {
+   "ingredient": "minecraft:beetroot",
+   "count": 1
+  },
+  {
+   "ingredient": "minecraft:clay_ball",
+   "count": 3
+  },
+  {
+   "ingredient": "#c:eggs",
+   "count": 6
+  }
+ ],
+ "output": {
+  "id": "minecraft:red_dye",
+  "count": 12
+ }
+}

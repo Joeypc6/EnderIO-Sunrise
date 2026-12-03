@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 3600,
+ "bonus": "none",
+ "input": "#c:storage_blocks/soularium",
+ "outputs": [
+  {
+   "item": "enderio:soul_powder",
+   "count": 9,
+   "chance": 1.0
+  }
+ ]
+}

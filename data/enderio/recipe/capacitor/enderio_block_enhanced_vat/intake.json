@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_enhanced_vat/intake",
+ "base": 180,
+ "scaler": "POWER"
+}

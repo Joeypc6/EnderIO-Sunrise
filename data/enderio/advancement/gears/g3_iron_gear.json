@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.gear.g3_iron_gear.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.gear.g3_iron_gear.name"
+  },
+  "icon": {
+   "id": "enderio:iron_gear"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_material": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#c:gears/iron"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 20
+ },
+ "parent": "enderio:gears/g2_stone_gear",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_material"
+  ]
+ ]
+}

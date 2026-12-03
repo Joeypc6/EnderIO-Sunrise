@@ -1,0 +1,38 @@
+{
+  "default": [
+    {
+      "name": "enderio:duritos",
+      "level": 1
+    },
+    {
+      "name": "tconstruct:writable",
+      "level": 1
+    }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      {
+        "name": "tconstruct:fiery",
+        "level": 1
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "name": "tconstruct:jagged",
+        "level": 1
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "name": "tconstruct:fiery",
+        "level": 1
+      }
+    ],
+    "tconstruct:grip": [
+      {
+        "name": "tconstruct:fiery",
+        "level": 1
+      }
+    ]
+  }
+}

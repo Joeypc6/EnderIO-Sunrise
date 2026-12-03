@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/block_buffer_energy",
+ "textures": {
+  "particle": "enderio:block/block_buffer_power",
+  "front": "enderio:block/block_buffer_power"
+ }
+}

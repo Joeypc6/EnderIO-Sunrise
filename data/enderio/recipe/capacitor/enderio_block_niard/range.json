@@ -1,0 +1,23 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_niard/range",
+ "base": 1,
+ "scaler": {
+  "indexed": {
+   "step": 1.0,
+   "data": [
+    0.0,
+    0.0,
+    2.0,
+    3.0,
+    5.0,
+    10.0,
+    20.0,
+    40.0,
+    80.0,
+    160.0,
+    320.0
+   ]
+  }
+ }
+}

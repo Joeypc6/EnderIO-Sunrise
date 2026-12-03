@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "BCB",
+  "DED"
+ ],
+ "key": {
+  "A": "enderio:tormented_enderman_head",
+  "B": "#c:ingots/energetic_alloy",
+  "C": "#c:gears/energized",
+  "D": "#c:ingots/soularium",
+  "E": "enderio:soul_machine_chassis"
+ },
+ "result": {
+  "id": "enderio:aversion_obelisk"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "template": "minecraft:light_weighted_pressure_plate",
+ "properties": {
+  "hardness": 0.5,
+  "explosion_resistance": 0.5,
+  "sounds": "minecraft:iron_block",
+  "requires_tool": false,
+  "light": 0,
+  "render_shape": "ENTITYBLOCK_ANIMATED"
+ }
+}

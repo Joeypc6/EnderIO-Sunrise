@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/block_dark_steel_ladder",
+ "textures": {
+  "particle": "enderio:block/block_dark_steel_ladder",
+  "texture": "enderio:block/block_dark_steel_ladder"
+ }
+}

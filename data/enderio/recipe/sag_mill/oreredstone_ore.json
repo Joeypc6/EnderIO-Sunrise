@@ -1,0 +1,28 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 3600,
+ "bonus": "multiply_output",
+ "input": "#c:ores/redstone",
+ "outputs": [
+  {
+   "tag": "c:dusts/redstone",
+   "count": 8,
+   "chance": 1.0
+  },
+  {
+   "tag": "c:dusts/redstone",
+   "count": 1,
+   "chance": 0.2
+  },
+  {
+   "item": "enderio:silicon",
+   "count": 1,
+   "chance": 0.8
+  },
+  {
+   "tag": "c:cobblestones",
+   "count": 1,
+   "chance": 0.15
+  }
+ ]
+}

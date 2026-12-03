@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:decoration1_type01",
+  "minecraft:flint",
+  "minecraft:flint"
+ ],
+ "result": {
+  "id": "enderio:decoration2_type08"
+ }
+}

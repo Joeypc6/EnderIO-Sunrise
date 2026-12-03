@@ -1,0 +1,27 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": -1.0,
+  "explosion_resistance": 3600000.0,
+  "sounds": "minecraft:iron_block",
+  "requires_tool": false,
+  "light": 0,
+  "occludes": false,
+  "render_shape": "INVISIBLE"
+ },
+ "shapes": {
+  "default": [
+   [
+    0.25,
+    0.0,
+    0.25,
+    0.75,
+    0.625,
+    0.75
+   ]
+  ]
+ },
+ "components": {
+  "minecraft:max_stack_size": 16
+ }
+}

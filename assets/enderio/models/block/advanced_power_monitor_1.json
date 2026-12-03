@@ -1,0 +1,8 @@
+{
+ "parent": "enderio:block/block_advanced_power_monitor",
+ "textures": {
+  "particle": "enderio:block/block_machine_bottom",
+  "texture": "enderio:block/block_pm_on_frame",
+  "fakeface": "enderio:block/block_pm_on"
+ }
+}

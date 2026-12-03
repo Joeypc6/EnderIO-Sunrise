@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AB ",
+  " AB",
+  "AB "
+ ],
+ "key": {
+  "A": "#c:dyes/white",
+  "B": "#c:ingots/electrical_steel"
+ },
+ "result": {
+  "id": "enderio:wireless_dish"
+ }
+}

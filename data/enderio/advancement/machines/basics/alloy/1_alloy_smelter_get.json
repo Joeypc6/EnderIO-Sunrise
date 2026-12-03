@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.alloy.1_alloy_smelter_get.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.alloy.1_alloy_smelter_get.name"
+  },
+  "icon": {
+   "id": "enderio:simple_alloy_smelter"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:block_simple_alloy_smelter": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:simple_alloy_smelter"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:start/2_simple_chassis_get",
+ "requirements": [
+  [
+   "inv_changed-enderio:block_simple_alloy_smelter"
+  ]
+ ]
+}

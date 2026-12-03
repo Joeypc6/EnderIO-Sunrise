@@ -1,0 +1,39 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/vacuum_chest_2"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vacuum_chest_2",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vacuum_chest_2",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vacuum_chest_2",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vacuum_chest_2",
+    "x": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/vacuum_chest_2",
+    "x": 270
+   }
+  }
+ ]
+}

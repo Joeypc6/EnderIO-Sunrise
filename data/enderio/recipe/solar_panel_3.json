@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CCC",
+  "DED"
+ ],
+ "key": {
+  "A": "#c:ingots/pulsating_iron",
+  "B": "#enderio:enlightened_fused_quartz",
+  "C": "enderio:photovoltaic_plate",
+  "D": "enderio:double_layer_capacitor",
+  "E": "minecraft:daylight_detector"
+ },
+ "result": {
+  "id": "enderio:advanced_solar_panel"
+ }
+}

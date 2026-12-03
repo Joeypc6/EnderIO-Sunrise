@@ -1,0 +1,7 @@
+{
+ "sprite": "enderio:block/fluid_cloud_seed_concentrated_still",
+ "world": {
+  "tick_delay": 5,
+  "bucket": true
+ }
+}

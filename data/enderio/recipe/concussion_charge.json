@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "DDD"
+ ],
+ "key": {
+  "A": "enderio:ender_fragment",
+  "B": "#c:sands",
+  "C": "minecraft:gunpowder",
+  "D": "enderio:confusing_powder"
+ },
+ "result": {
+  "id": "enderio:concussion_charge"
+ }
+}

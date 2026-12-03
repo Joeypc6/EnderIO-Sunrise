@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABC",
+  "BDB",
+  "CBA"
+ ],
+ "key": {
+  "A": "#c:dusts/soularium",
+  "B": "#c:dusts/quartz",
+  "C": "enderio:organic_brown_dye",
+  "D": "enderio:organic_black_dye"
+ },
+ "result": {
+  "id": "enderio:soul_machine_dye",
+  "count": 6
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "B B",
+  " B "
+ ],
+ "key": {
+  "A": "#c:ingots/soularium",
+  "B": "#enderio:fused_quartz"
+ },
+ "result": {
+  "id": "enderio:soul_vial"
+ }
+}

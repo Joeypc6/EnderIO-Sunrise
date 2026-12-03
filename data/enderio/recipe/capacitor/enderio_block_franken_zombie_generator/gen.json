@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_franken_zombie_generator/gen",
+ "base": 120,
+ "scaler": "CHEMICAL"
+}

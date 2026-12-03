@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " AB",
+  "ACA",
+  "BA "
+ ],
+ "key": {
+  "A": "#c:nuggets/gold",
+  "B": "#c:dusts/bedrock",
+  "C": "#c:ingots/copper"
+ },
+ "result": {
+  "id": "enderio:basic_capacitor"
+ }
+}

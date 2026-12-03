@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/energetic_alloy",
+  "#c:ingots/energetic_alloy",
+  "#c:ingots/energetic_alloy",
+  "#c:ingots/energetic_alloy",
+  "#c:ingots/energetic_alloy",
+  "#c:ingots/energetic_alloy",
+  "#c:ingots/energetic_alloy",
+  "#c:ingots/energetic_alloy",
+  "#c:ingots/energetic_alloy"
+ ],
+ "result": {
+  "id": "enderio:energetic_alloy_block"
+ }
+}

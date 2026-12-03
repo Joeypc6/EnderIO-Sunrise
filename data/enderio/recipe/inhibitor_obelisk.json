@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "BCB",
+  "DED"
+ ],
+ "key": {
+  "A": "enderio:ender_crystal",
+  "B": "#c:ingots/energetic_alloy",
+  "C": "#c:gears/iron",
+  "D": "#c:ingots/soularium",
+  "E": "enderio:soul_machine_chassis"
+ },
+ "result": {
+  "id": "enderio:inhibitor_obelisk"
+ }
+}

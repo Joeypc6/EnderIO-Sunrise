@@ -1,0 +1,19 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material",
+ "ingredient": {
+  "item": "enderio:construction_alloy_block"
+ },
+ "leftover": {
+  "item": "enderio:construction_alloy_ingot",
+  "count": 1
+ },
+ "material": "enderio:construction_alloy",
+ "needed": 1,
+ "value": 9
+}

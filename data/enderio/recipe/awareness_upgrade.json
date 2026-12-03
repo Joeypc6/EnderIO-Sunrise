@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ADA"
+ ],
+ "key": {
+  "A": "enderio:conduit_binder",
+  "B": "#c:silicon",
+  "C": "minecraft:ender_eye",
+  "D": "#c:ingots/electrical_steel"
+ },
+ "result": {
+  "id": "enderio:remote_awareness_upgrade",
+  "count": 3
+ }
+}

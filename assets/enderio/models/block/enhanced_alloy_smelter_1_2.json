@@ -1,0 +1,12 @@
+{
+ "parent": "enderio:block/block_enhanced_alloy_smelter",
+ "textures": {
+  "particle": "enderio:block/block_enhanced_alloy_smelter_front",
+  "fronton": "enderio:block/block_enhanced_alloy_smelter_front_on",
+  "front": "enderio:block/block_enhanced_alloy_smelter_front_on",
+  "side": "enderio:block/block_enhanced_machine_bottom",
+  "top": "enderio:block/block_enhanced_machine_top",
+  "uppertop": "enderio:block/block_enhanced_machine_top",
+  "extensionbars": "enderio:block/enhanced_extension_bars"
+ }
+}

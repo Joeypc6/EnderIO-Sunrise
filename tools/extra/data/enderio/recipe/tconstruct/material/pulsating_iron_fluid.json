@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material_fluid",
+ "fluid": {
+  "fluid": "enderio:pulsating_iron",
+  "amount": 90
+ },
+ "output": "enderio:pulsating_iron",
+ "temperature": 1105
+}

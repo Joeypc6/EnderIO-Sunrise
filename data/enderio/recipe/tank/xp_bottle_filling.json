@@ -1,0 +1,14 @@
+{
+ "type": "enderio:tanking",
+ "mode": "fill",
+ "logic": "xpbottle",
+ "input": "minecraft:glass_bottle",
+ "fluid": {
+  "fluid": "enderio:xp_juice",
+  "amount": 2
+ },
+ "output": {
+  "id": "minecraft:experience_bottle",
+  "count": 1
+ }
+}

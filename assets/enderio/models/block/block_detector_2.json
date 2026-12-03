@@ -1,0 +1,12 @@
+{
+ "parent": "enderio:block/block_detector_block_off",
+ "textures": {
+  "particle": "enderio:block/block_machine_bottom",
+  "top": "enderio:block/block_machine_top",
+  "side": "enderio:block/block_inv_panel_side",
+  "mside": "enderio:block/block_machine_side",
+  "bottom": "enderio:block/block_machine_bottom",
+  "redstone": "minecraft:block/redstone_block",
+  "pp": "enderio:block/block_dark_steel_pressure_plate"
+ }
+}

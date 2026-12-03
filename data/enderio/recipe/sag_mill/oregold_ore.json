@@ -1,0 +1,24 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 3600,
+ "bonus": "multiply_output",
+ "input": "#c:ores/gold",
+ "outputs": [
+  {
+   "item": "enderio:powdered_gold",
+   "count": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "enderio:powdered_copper",
+   "count": 1,
+   "chance": 0.2,
+   "optional": true
+  },
+  {
+   "tag": "c:cobblestones",
+   "count": 1,
+   "chance": 0.15
+  }
+ ]
+}

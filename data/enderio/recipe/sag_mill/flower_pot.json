@@ -1,0 +1,28 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2000,
+ "bonus": "multiply_output",
+ "input": "minecraft:flower_pot",
+ "outputs": [
+  {
+   "tag": "c:bricks/normal",
+   "count": 1,
+   "chance": 0.9
+  },
+  {
+   "tag": "c:bricks/normal",
+   "count": 1,
+   "chance": 0.3
+  },
+  {
+   "tag": "c:bricks/normal",
+   "count": 1,
+   "chance": 0.1
+  },
+  {
+   "item": "enderio:powdered_coal",
+   "count": 1,
+   "chance": 0.05
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.sagmill.1_sagmill_get.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.sagmill.1_sagmill_get.name"
+  },
+  "icon": {
+   "id": "enderio:simple_sag_mill"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:block_simple_sag_mill": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:simple_sag_mill"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:start/2_simple_chassis_get",
+ "requirements": [
+  [
+   "inv_changed-enderio:block_simple_sag_mill"
+  ]
+ ]
+}

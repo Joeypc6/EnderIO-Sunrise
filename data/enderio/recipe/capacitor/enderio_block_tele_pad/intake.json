@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_tele_pad/intake",
+ "base": 4000,
+ "scaler": "FIXED"
+}

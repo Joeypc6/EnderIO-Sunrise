@@ -1,0 +1,117 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/alloy_smelter",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/stirling_generator_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/stirling_generator_1_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "enderio:block/alloy_smelter"
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "enderio:block/stirling_generator_1"
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "enderio:block/stirling_generator_1_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "enderio:block/alloy_smelter",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "enderio:block/stirling_generator_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "enderio:block/stirling_generator_1_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "enderio:block/alloy_smelter",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "enderio:block/stirling_generator_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "enderio:block/stirling_generator_1_2",
+    "y": 270
+   }
+  }
+ ]
+}

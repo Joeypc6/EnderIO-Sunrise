@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#c:nuggets/dark_steel",
+  "B": "#c:gears/iron"
+ },
+ "result": {
+  "id": "enderio:dark_bimetal_gear"
+ }
+}

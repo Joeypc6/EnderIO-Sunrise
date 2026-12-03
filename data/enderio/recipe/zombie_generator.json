@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "BBB"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "#enderio:fused_quartz",
+  "C": "enderio:zombie_electrode"
+ },
+ "result": {
+  "id": "enderio:zombie_generator"
+ }
+}

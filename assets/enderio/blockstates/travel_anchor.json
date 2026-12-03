@@ -1,0 +1,39 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/travel_anchor"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/travel_anchor",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/travel_anchor",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/travel_anchor",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/travel_anchor",
+    "x": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/travel_anchor",
+    "x": 270
+   }
+  }
+ ]
+}

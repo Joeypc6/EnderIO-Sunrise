@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:piston",
+ "count": 1,
+ "enchantment": "minecraft:knockback",
+ "cost_multiplier": 1.0
+}

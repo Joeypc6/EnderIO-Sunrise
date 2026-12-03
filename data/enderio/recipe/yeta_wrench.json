@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A A",
+  " B ",
+  " A "
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "#c:gears/stone"
+ },
+ "result": {
+  "id": "enderio:yeta_wrench"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "enderio:organic_black_dye",
+  "minecraft:black_dye"
+ ]
+}

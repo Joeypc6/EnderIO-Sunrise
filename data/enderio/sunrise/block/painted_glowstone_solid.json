@@ -1,0 +1,11 @@
+{
+ "template": "minecraft:glowstone",
+ "properties": {
+  "hardness": 0.3,
+  "explosion_resistance": 0.3,
+  "sounds": "minecraft:glass",
+  "requires_tool": false,
+  "light": 15,
+  "render_shape": "ENTITYBLOCK_ANIMATED"
+ }
+}

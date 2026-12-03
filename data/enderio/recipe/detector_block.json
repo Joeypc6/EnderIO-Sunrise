@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ACA",
+  "ADA"
+ ],
+ "key": {
+  "A": "enderio:machine_parts",
+  "B": "enderio:painted_dark_steel_pressure_plate",
+  "C": "minecraft:piston",
+  "D": "minecraft:redstone_block"
+ },
+ "result": {
+  "id": "enderio:block_detector"
+ }
+}

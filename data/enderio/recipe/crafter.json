@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "DED"
+ ],
+ "key": {
+  "A": "#c:silicon",
+  "B": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "C": "enderio:machine_chassis",
+  "D": "#c:gears/iron",
+  "E": "#c:player_workstations/crafting_tables"
+ },
+ "result": {
+  "id": "enderio:crafter"
+ }
+}

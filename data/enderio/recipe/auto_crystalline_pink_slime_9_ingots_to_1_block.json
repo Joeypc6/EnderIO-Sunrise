@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/crystalline_pink_slime",
+  "#c:ingots/crystalline_pink_slime",
+  "#c:ingots/crystalline_pink_slime",
+  "#c:ingots/crystalline_pink_slime",
+  "#c:ingots/crystalline_pink_slime",
+  "#c:ingots/crystalline_pink_slime",
+  "#c:ingots/crystalline_pink_slime",
+  "#c:ingots/crystalline_pink_slime",
+  "#c:ingots/crystalline_pink_slime"
+ ],
+ "result": {
+  "id": "enderio:crystalline_pink_slime_block"
+ }
+}

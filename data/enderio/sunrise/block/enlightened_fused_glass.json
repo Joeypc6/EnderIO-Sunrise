@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:glass",
+ "properties": {
+  "hardness": 0.5,
+  "explosion_resistance": 0.5,
+  "sounds": "minecraft:glass",
+  "requires_tool": false,
+  "light": 15
+ }
+}

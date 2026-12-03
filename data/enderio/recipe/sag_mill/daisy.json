@@ -1,0 +1,28 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 900,
+ "bonus": "multiply_output",
+ "input": "minecraft:oxeye_daisy",
+ "outputs": [
+  {
+   "tag": "c:dyes/light_gray",
+   "count": 1,
+   "chance": 0.8
+  },
+  {
+   "tag": "c:dyes/light_gray",
+   "count": 1,
+   "chance": 0.6
+  },
+  {
+   "tag": "c:dyes/light_gray",
+   "count": 1,
+   "chance": 0.3
+  },
+  {
+   "item": "enderio:plant_matter_green",
+   "count": 1,
+   "chance": 0.1
+  }
+ ]
+}

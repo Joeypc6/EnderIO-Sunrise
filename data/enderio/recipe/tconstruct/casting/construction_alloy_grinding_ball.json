@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_table",
+ "cast": {
+  "tag": "tconstruct:casts/multi_use/gem"
+ },
+ "cooling_time": 19,
+ "fluid": {
+  "fluid": "enderio:construction_alloy",
+  "amount": 19
+ },
+ "result": "enderio:construction_alloy_grinding_ball"
+}

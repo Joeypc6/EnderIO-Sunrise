@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#enderio:not_holy_enlightened_fused_quartz",
+  "B": "#c:dyes/lime"
+ },
+ "result": {
+  "id": "enderio:not_holy_enlightened_fused_quartz_lime",
+  "count": 8
+ }
+}

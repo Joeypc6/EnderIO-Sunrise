@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "#c:ingots/electrical_steel",
+  "C": "enderio:machine_chassis"
+ },
+ "result": {
+  "id": "enderio:power_buffer"
+ }
+}

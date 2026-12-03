@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A",
+  "B",
+  "A"
+ ],
+ "key": {
+  "A": "minecraft:redstone_torch",
+  "B": "enderio:redstone_filter_base"
+ },
+ "result": {
+  "id": "enderio:redstone_and_filter"
+ }
+}

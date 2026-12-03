@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:decoration1_type01",
+  "#c:gears/energized"
+ ],
+ "result": {
+  "id": "enderio:decoration2_type10"
+ }
+}

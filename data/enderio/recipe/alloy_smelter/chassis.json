@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 3600,
+ "experience": 1.0,
+ "inputs": [
+  {
+   "ingredient": "enderio:simple_machine_chassis",
+   "count": 1
+  },
+  {
+   "ingredient": "#enderio:dyes/machine",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:machine_chassis",
+  "count": 1
+ }
+}

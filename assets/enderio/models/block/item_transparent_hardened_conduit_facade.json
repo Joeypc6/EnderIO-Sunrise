@@ -1,0 +1,6 @@
+{
+ "parent": "enderio:block/cube",
+ "textures": {
+  "all": "enderio:item/item_conduit_facade_transparent_hardened"
+ }
+}

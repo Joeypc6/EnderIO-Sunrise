@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:nuggets/dark_steel",
+  "#c:nuggets/dark_steel",
+  "#c:nuggets/dark_steel",
+  "#c:nuggets/dark_steel",
+  "#c:nuggets/dark_steel",
+  "#c:nuggets/dark_steel",
+  "#c:nuggets/dark_steel",
+  "#c:nuggets/dark_steel",
+  "#c:nuggets/dark_steel"
+ ],
+ "result": {
+  "id": "enderio:dark_steel_ingot"
+ }
+}

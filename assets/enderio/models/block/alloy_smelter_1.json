@@ -1,0 +1,8 @@
+{
+ "parent": "enderio:block/block_alloy_smelter",
+ "textures": {
+  "particle": "enderio:block/block_alloy_smelter_front",
+  "front": "enderio:block/block_alloy_smelter_front",
+  "fronton": "enderio:block/block_alloy_smelter_front_on"
+ }
+}

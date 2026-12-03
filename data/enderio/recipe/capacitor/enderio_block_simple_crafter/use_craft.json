@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_simple_crafter/use_craft",
+ "base": 15,
+ "scaler": "FIXED"
+}

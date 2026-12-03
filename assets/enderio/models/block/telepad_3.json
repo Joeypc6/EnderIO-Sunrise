@@ -1,0 +1,12 @@
+{
+ "parent": "enderio:block/telepad",
+ "textures": {
+  "particle": "enderio:block/block_machine_bottom",
+  "machineBottom": "enderio:block/block_machine_bottom",
+  "center": "enderio:block/telepad/center",
+  "singletop": "enderio:block/telepad/tele_pad_top",
+  "glass": "enderio:block/telepad/glass",
+  "centerSide": "enderio:block/telepad/center_side",
+  "parts": "enderio:block/telepad/parts"
+ }
+}

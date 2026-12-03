@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:netherrack",
+ "count": 1,
+ "enchantment": "minecraft:flame",
+ "cost_multiplier": 1.0
+}

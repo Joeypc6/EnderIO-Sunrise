@@ -1,0 +1,66 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1.0,
+    "max": 3.0
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "enderio:soul_vial",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.2
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "enderio:soul_vial",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.5
+     }
+    },
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "enderio:loot_capacitor",
+       "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.5
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "enderio:loot_capacitor_alt"
+      }
+     ],
+     "weight": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.05
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "enderio:dark_steel_upgrade_blank",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.1
+     }
+    }
+   ]
+  }
+ ]
+}

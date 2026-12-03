@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.conduits.fluid_conduit.pressurized.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.conduits.fluid_conduit.pressurized.name"
+  },
+  "icon": {
+   "id": "enderio:pressurized_fluid_conduit"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:liquid_conduit_pressurized": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:pressurized_fluid_conduit"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 20
+ },
+ "parent": "enderio:conduits/fluid/1_fluid_conduit",
+ "requirements": [
+  [
+   "inv_changed-enderio:liquid_conduit_pressurized"
+  ]
+ ]
+}

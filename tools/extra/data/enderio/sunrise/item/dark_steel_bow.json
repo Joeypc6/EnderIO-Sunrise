@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:bow",
+ "max_stack_size": 1,
+ "components": {
+  "minecraft:max_damage": 300,
+  "minecraft:enchantable": {
+   "value": 1
+  },
+  "minecraft:repairable": {
+   "items": "enderio:nutritious_stick"
+  }
+ }
+}

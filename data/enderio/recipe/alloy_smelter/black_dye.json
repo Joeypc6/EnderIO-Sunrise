@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2000,
+ "experience": 0.25,
+ "inputs": [
+  {
+   "ingredient": "#c:dusts/coal",
+   "count": 6
+  },
+  {
+   "ingredient": "#c:slime_balls",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:organic_black_dye",
+  "count": 2
+ }
+}

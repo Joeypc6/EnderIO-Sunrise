@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_enhanced_combustion_generator/efficiency",
+ "base": 200,
+ "scaler": "CENT"
+}

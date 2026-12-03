@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:not_holy_enlightened_fused_glass",
+  "B": "#c:dyes/black"
+ },
+ "result": {
+  "id": "enderio:not_holy_enlightened_fused_glass_black",
+  "count": 8
+ }
+}

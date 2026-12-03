@@ -1,0 +1,136 @@
+{
+ "variants": {
+  "face=down,facing=down": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=down,facing=up": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=down,facing=north": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=down,facing=south": {
+   "model": "enderio:block/dialing_device",
+   "y": 180
+  },
+  "face=down,facing=west": {
+   "model": "enderio:block/dialing_device",
+   "y": 270
+  },
+  "face=down,facing=east": {
+   "model": "enderio:block/dialing_device",
+   "y": 90
+  },
+  "face=up,facing=down": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=up,facing=up": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=up,facing=north": {
+   "model": "enderio:block/dialing_device",
+   "x": 180,
+   "y": 180
+  },
+  "face=up,facing=south": {
+   "model": "enderio:block/dialing_device",
+   "x": 180
+  },
+  "face=up,facing=west": {
+   "model": "enderio:block/dialing_device",
+   "x": 180,
+   "y": 90
+  },
+  "face=up,facing=east": {
+   "model": "enderio:block/dialing_device",
+   "x": 180,
+   "y": 270
+  },
+  "face=north,facing=down": {
+   "model": "enderio:block/dialing_device",
+   "x": 90,
+   "y": 180
+  },
+  "face=north,facing=up": {
+   "model": "enderio:block/dialing_device",
+   "x": 270
+  },
+  "face=north,facing=north": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=north,facing=south": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=north,facing=west": {
+   "model": "enderio:block/dialing_device_north_towest"
+  },
+  "face=north,facing=east": {
+   "model": "enderio:block/dialing_device_north_toeast"
+  },
+  "face=south,facing=down": {
+   "model": "enderio:block/dialing_device",
+   "x": 90
+  },
+  "face=south,facing=up": {
+   "model": "enderio:block/dialing_device",
+   "x": 270,
+   "y": 180
+  },
+  "face=south,facing=north": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=south,facing=south": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=south,facing=west": {
+   "model": "enderio:block/dialing_device_south_towest"
+  },
+  "face=south,facing=east": {
+   "model": "enderio:block/dialing_device_south_toeast"
+  },
+  "face=west,facing=down": {
+   "model": "enderio:block/dialing_device",
+   "x": 90,
+   "y": 90
+  },
+  "face=west,facing=up": {
+   "model": "enderio:block/dialing_device",
+   "x": 270,
+   "y": 270
+  },
+  "face=west,facing=north": {
+   "model": "enderio:block/dialing_device_west_tonorth"
+  },
+  "face=west,facing=south": {
+   "model": "enderio:block/dialing_device_west_tosouth"
+  },
+  "face=west,facing=west": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=west,facing=east": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=east,facing=down": {
+   "model": "enderio:block/dialing_device",
+   "x": 90,
+   "y": 270
+  },
+  "face=east,facing=up": {
+   "model": "enderio:block/dialing_device",
+   "x": 270,
+   "y": 90
+  },
+  "face=east,facing=north": {
+   "model": "enderio:block/dialing_device_east_tonorth"
+  },
+  "face=east,facing=south": {
+   "model": "enderio:block/dialing_device_east_tosouth"
+  },
+  "face=east,facing=west": {
+   "model": "enderio:block/dialing_device"
+  },
+  "face=east,facing=east": {
+   "model": "enderio:block/dialing_device"
+  }
+ }
+}

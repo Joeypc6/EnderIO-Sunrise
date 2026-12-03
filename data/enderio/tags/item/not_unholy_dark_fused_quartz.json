@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  "enderio:not_unholy_dark_fused_quartz",
+  "enderio:not_unholy_dark_fused_quartz_orange",
+  "enderio:not_unholy_dark_fused_quartz_magenta",
+  "enderio:not_unholy_dark_fused_quartz_light_blue",
+  "enderio:not_unholy_dark_fused_quartz_yellow",
+  "enderio:not_unholy_dark_fused_quartz_lime",
+  "enderio:not_unholy_dark_fused_quartz_pink",
+  "enderio:not_unholy_dark_fused_quartz_gray",
+  "enderio:not_unholy_dark_fused_quartz_light_gray",
+  "enderio:not_unholy_dark_fused_quartz_cyan",
+  "enderio:not_unholy_dark_fused_quartz_purple",
+  "enderio:not_unholy_dark_fused_quartz_blue",
+  "enderio:not_unholy_dark_fused_quartz_brown",
+  "enderio:not_unholy_dark_fused_quartz_green",
+  "enderio:not_unholy_dark_fused_quartz_red",
+  "enderio:not_unholy_dark_fused_quartz_black"
+ ]
+}

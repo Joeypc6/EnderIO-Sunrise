@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2000,
+ "experience": 0.25,
+ "inputs": [
+  {
+   "ingredient": "enderio:plant_matter_green",
+   "count": 12
+  },
+  {
+   "ingredient": "#c:slime_balls",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:organic_green_dye",
+  "count": 2
+ }
+}

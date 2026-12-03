@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_simple_alloy_smelter/loss",
+ "base": 5,
+ "scaler": "CENT"
+}

@@ -1,0 +1,18 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 800,
+ "bonus": "multiply_output",
+ "input": "minecraft:wheat",
+ "outputs": [
+  {
+   "item": "enderio:flour",
+   "count": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:wheat_seeds",
+   "count": 1,
+   "chance": 0.2
+  }
+ ]
+}

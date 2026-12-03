@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_enhanced_alloy_smelter/efficiency",
+ "base": 150,
+ "scaler": "CENT"
+}

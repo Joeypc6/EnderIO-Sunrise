@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " AB",
+  "C B",
+  " AB"
+ ],
+ "key": {
+  "A": "enderio:infinity_rod",
+  "B": "minecraft:string",
+  "C": "enderio:skeletal_contractor"
+ },
+ "result": {
+  "id": "enderio:end_steel_bow"
+ }
+}

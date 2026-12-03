@@ -1,0 +1,16 @@
+{
+ "type": "enderio:slicing",
+ "energy": 20000,
+ "inputs": [
+  "#c:ingots/energetic_alloy",
+  "#c:gems/prismarine",
+  "#c:ingots/energetic_alloy",
+  "#c:dusts/prismarine",
+  "enderio:basic_capacitor",
+  "#c:dusts/prismarine"
+ ],
+ "output": {
+  "id": "enderio:guardian_diode",
+  "count": 1
+ }
+}

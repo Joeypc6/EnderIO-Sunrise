@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A",
+  "A",
+  "A"
+ ],
+ "key": {
+  "A": "enderio:dark_steel_bars"
+ },
+ "result": {
+  "id": "enderio:dark_steel_ladder",
+  "count": 12
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:string",
+ "count": 1,
+ "enchantment": "minecraft:punch",
+ "cost_multiplier": 1.0
+}

@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 5000,
+ "experience": 0.5,
+ "inputs": [
+  {
+   "ingredient": "#c:storage_blocks/quartz",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:glowstone",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:enlightened_fused_quartz",
+  "count": 1
+ }
+}

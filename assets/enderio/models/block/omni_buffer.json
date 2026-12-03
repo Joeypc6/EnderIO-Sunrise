@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/machine_frame",
+ "textures": {
+  "particle": "enderio:block/block_buffer_omni",
+  "front": "enderio:block/block_buffer_omni"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "parent": "enderio:block/machine_simple",
+ "textures": {
+  "particle": "enderio:block/alloy_smelter_simple_front",
+  "top": "enderio:block/block_simple_machine_top",
+  "bottom": "enderio:block/block_simple_machine_bottom",
+  "side": "enderio:block/block_simple_machine_side",
+  "back": "enderio:block/block_simple_machine_back",
+  "front": "enderio:block/alloy_smelter_simple_front"
+ }
+}

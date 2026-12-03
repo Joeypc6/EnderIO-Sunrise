@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:compressed_infinity_block"
+ ],
+ "result": {
+  "id": "enderio:infinity_block",
+  "count": 9
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  A",
+  "ABA",
+  "ACA"
+ ],
+ "key": {
+  "A": "enderio:painted_soularium_pressure_plate",
+  "B": "enderio:advanced_inventory_panel_remote",
+  "C": "enderio:dimensional_transceiver"
+ },
+ "result": {
+  "id": "enderio:ender_inventory_panel_remote"
+ }
+}

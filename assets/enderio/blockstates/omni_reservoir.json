@@ -1,0 +1,136 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/omni_reservoir",
+    "x": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/omni_reservoir"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/omni_reservoir",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_3"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_3",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_3",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_3",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_7"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_7",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_7",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_7",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_11"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_11",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_11",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_11",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_15"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_15",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_15",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_15",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_19"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_19",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_19",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/reservoir_19",
+    "y": 270
+   }
+  }
+ ]
+}

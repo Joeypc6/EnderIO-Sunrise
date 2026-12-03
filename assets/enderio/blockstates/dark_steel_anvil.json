@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "enderio:block/dark_steel_anvil/anvil",
+   "y": 270
+  },
+  "facing=north": {
+   "model": "enderio:block/dark_steel_anvil/anvil",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "enderio:block/dark_steel_anvil/anvil"
+  },
+  "facing=west": {
+   "model": "enderio:block/dark_steel_anvil/anvil",
+   "y": 90
+  }
+ }
+}

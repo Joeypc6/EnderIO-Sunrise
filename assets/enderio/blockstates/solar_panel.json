@@ -1,0 +1,55 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/solar_panel"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/solar_panel_1"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/solar_panel_1",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/solar_panel_1",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/solar_panel_1",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/solar_panel_5"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/solar_panel_5",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/solar_panel_5",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/solar_panel_5",
+    "y": 270
+   }
+  }
+ ]
+}

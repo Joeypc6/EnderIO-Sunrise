@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material",
+ "ingredient": {
+  "item": "enderio:end_steel_nugget"
+ },
+ "material": "enderio:end_steel",
+ "needed": 9,
+ "value": 1
+}

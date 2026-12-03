@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:cobblestones",
+  "B": "#c:ingots/electrical_steel",
+  "C": "enderio:simple_machine_chassis"
+ },
+ "result": {
+  "id": "enderio:simple_wired_charger"
+ }
+}

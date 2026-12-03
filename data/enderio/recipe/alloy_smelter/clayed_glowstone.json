@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 5000,
+ "experience": 0.0,
+ "inputs": [
+  {
+   "ingredient": "#c:dusts/glowstone",
+   "count": 1
+  },
+  {
+   "ingredient": "minecraft:clay_ball",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:clayed_glowstone",
+  "count": 2
+ }
+}

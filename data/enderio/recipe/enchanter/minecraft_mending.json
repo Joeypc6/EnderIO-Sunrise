@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "enderio:experience_rod",
+ "count": 1,
+ "enchantment": "minecraft:mending",
+ "cost_multiplier": 1.0
+}

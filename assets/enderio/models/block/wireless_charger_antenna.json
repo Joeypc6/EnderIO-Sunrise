@@ -1,0 +1,10 @@
+{
+ "parent": "enderio:block/block_wireless_charger/base",
+ "textures": {
+  "particle": "enderio:block/block_wireless_charger_off",
+  "dish1": "enderio:block/dish1",
+  "dish2": "enderio:block/dish2",
+  "dish3": "enderio:block/dish3",
+  "dish4": "enderio:block/dish4"
+ }
+}

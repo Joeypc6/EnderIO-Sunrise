@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC"
+ ],
+ "key": {
+  "A": "#c:ingots/end_steel",
+  "B": "enderio:alloy_smelter",
+  "C": "#c:gears/vibrant",
+  "D": "enderio:enhanced_machine_chassis"
+ },
+ "result": {
+  "id": "enderio:enhanced_alloy_smelter"
+ }
+}

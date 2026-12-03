@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_farm_station/bonus_size",
+ "base": 2,
+ "scaler": "IDENTITY"
+}

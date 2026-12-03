@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  A",
+  " AA",
+  "AAB"
+ ],
+ "key": {
+  "A": "#c:bricks/normal",
+  "B": "enderio:dark_steel_upgrade_blank"
+ },
+ "result": {
+  "id": "enderio:dark_steel_upgrade_step_assist"
+ }
+}

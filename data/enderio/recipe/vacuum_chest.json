@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "ACA"
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "#c:chests/wooden",
+  "C": "enderio:pulsating_crystal"
+ },
+ "result": {
+  "id": "enderio:vacuum_chest"
+ }
+}

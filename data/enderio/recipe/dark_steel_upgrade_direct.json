@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ADA"
+ ],
+ "key": {
+  "A": "#c:nuggets/vibrant_alloy",
+  "B": "#c:ingots/vibrant_alloy",
+  "C": "#c:ender_pearls",
+  "D": "enderio:dark_steel_upgrade_blank"
+ },
+ "result": {
+  "id": "enderio:dark_steel_upgrade_direct"
+ }
+}

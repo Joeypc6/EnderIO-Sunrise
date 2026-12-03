@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "CDE"
+ ],
+ "key": {
+  "A": "minecraft:black_wool",
+  "B": "enderio:power_monitor",
+  "C": "#c:dyes/red",
+  "D": "#c:dyes/yellow",
+  "E": "#c:dyes/green"
+ },
+ "result": {
+  "id": "enderio:advanced_power_monitor"
+ }
+}

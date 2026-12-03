@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "EFE"
+ ],
+ "key": {
+  "A": "minecraft:stone_bricks",
+  "B": "minecraft:furnace",
+  "C": "#c:ingots/dark_steel",
+  "D": "enderio:machine_chassis",
+  "E": "#c:gears/dark_bimetal",
+  "F": "minecraft:piston"
+ },
+ "result": {
+  "id": "enderio:stirling_generator"
+ }
+}

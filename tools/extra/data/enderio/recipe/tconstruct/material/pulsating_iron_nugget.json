@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material",
+ "ingredient": {
+  "item": "enderio:pulsating_iron_nugget"
+ },
+ "material": "enderio:pulsating_iron",
+ "needed": 9,
+ "value": 1
+}

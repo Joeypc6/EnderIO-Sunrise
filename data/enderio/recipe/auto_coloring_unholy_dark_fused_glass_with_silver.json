@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#enderio:unholy_dark_fused_glass",
+  "B": "#c:dyes/light_gray"
+ },
+ "result": {
+  "id": "enderio:unholy_dark_fused_glass_light_gray",
+  "count": 8
+ }
+}

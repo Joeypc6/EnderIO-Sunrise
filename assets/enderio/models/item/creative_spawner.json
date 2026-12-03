@@ -1,0 +1,48 @@
+{
+ "parent": "enderio:block/transform/block",
+ "textures": {
+  "p0_particle": "enderio:block/block_capacitor_bank_creative",
+  "p0_all": "enderio:block/block_capacitor_bank_creative",
+  "particle": "#p0_particle"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#p0_all",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#p0_all",
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#p0_all",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#p0_all",
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#p0_all",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#p0_all",
+     "cullface": "east"
+    }
+   }
+  }
+ ]
+}

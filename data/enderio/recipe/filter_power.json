@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "ABA",
+  " A "
+ ],
+ "key": {
+  "A": [
+   "#c:paper",
+   "enderio:black_paper"
+  ],
+  "B": "enderio:conduit_probe"
+ },
+ "result": {
+  "id": "enderio:power_item_filter"
+ }
+}

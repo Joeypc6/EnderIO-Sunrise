@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_combustion_generator/efficiency",
+ "base": 1,
+ "scaler": "FIXED"
+}

@@ -1,0 +1,16 @@
+{
+  "default": [
+    {
+      "name": "tconstruct:lightweight",
+      "level": 1
+    }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      {
+        "name": "enderio:crude",
+        "level": 2
+      }
+    ]
+  }
+}

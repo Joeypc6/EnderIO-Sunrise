@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "A A",
+  "AAA"
+ ],
+ "key": {
+  "A": "minecraft:clay_ball",
+  "B": "enderio:pulsating_powder"
+ },
+ "result": {
+  "id": "enderio:unfired_death_urn"
+ }
+}

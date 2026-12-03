@@ -1,0 +1,23 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 0.5,
+  "explosion_resistance": 0.5,
+  "sounds": "minecraft:iron_block",
+  "requires_tool": false,
+  "light": 0,
+  "occludes": false
+ },
+ "shapes": {
+  "default": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.15625,
+    1.0
+   ]
+  ]
+ }
+}

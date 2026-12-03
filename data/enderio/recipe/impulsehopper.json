@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "AEA"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "minecraft:hopper",
+  "C": "#c:gears/energized",
+  "D": "enderio:machine_chassis",
+  "E": "#c:ingots/redstone_alloy"
+ },
+ "result": {
+  "id": "enderio:impulse_hopper"
+ }
+}

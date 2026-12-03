@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:decoration1_type13",
+  "minecraft:water_bucket"
+ ],
+ "result": {
+  "id": "enderio:decoration1_type01"
+ }
+}

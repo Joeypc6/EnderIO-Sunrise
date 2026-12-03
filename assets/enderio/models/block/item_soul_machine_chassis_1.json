@@ -1,0 +1,11 @@
+{
+ "parent": "enderio:block/machine_front",
+ "textures": {
+  "top": "enderio:item/item_soul_machine_chassi",
+  "bottom": "enderio:item/item_soul_machine_chassi",
+  "side": "enderio:item/item_soul_machine_chassi",
+  "back": "enderio:item/item_soul_machine_chassi",
+  "frontframe": "enderio:item/item_soul_machine_chassi",
+  "front": "enderio:item/item_soul_machine_chassi"
+ }
+}

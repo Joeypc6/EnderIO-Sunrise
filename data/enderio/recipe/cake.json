@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB"
+ ],
+ "key": {
+  "A": "minecraft:milk_bucket",
+  "B": "minecraft:sugar",
+  "C": "enderio:cake_base"
+ },
+ "result": {
+  "id": "minecraft:cake"
+ }
+}

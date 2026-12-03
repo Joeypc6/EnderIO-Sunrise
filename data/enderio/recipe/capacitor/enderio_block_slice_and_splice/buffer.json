@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_slice_and_splice/buffer",
+ "base": 100000,
+ "scaler": "POWER"
+}

@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_powered_spawner/speed",
+ "base": 1,
+ "scaler": "QUADRATIC"
+}

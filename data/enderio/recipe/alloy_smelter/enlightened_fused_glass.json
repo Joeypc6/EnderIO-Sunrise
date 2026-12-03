@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2500,
+ "experience": 0.2,
+ "inputs": [
+  {
+   "ingredient": "minecraft:glass",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:dusts/glowstone",
+   "count": 4
+  }
+ ],
+ "output": {
+  "id": "enderio:enlightened_fused_glass",
+  "count": 1
+ }
+}

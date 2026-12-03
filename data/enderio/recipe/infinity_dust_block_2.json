@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "AAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:infinity_block"
+ },
+ "result": {
+  "id": "enderio:compressed_infinity_block"
+ }
+}

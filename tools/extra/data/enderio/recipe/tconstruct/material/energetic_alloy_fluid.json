@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material_fluid",
+ "fluid": {
+  "fluid": "enderio:energetic_alloy",
+  "amount": 90
+ },
+ "output": "enderio:energetic_alloy",
+ "temperature": 828
+}

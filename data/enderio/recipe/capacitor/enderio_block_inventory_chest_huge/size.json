@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_inventory_chest_huge/size",
+ "base": 270,
+ "scaler": "FIXED"
+}

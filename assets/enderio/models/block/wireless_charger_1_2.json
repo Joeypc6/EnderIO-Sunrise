@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/block_wireless_charger",
+ "textures": {
+  "particle": "enderio:block/block_wireless_charger_off",
+  "front": "enderio:block/block_wireless_charger_on"
+ }
+}

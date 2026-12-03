@@ -1,0 +1,20 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "part": "single"
+   },
+   "apply": {
+    "model": "enderio:block/telepad_2"
+   }
+  },
+  {
+   "when": {
+    "part": "master"
+   },
+   "apply": {
+    "model": "enderio:block/telepad_3"
+   }
+  }
+ ]
+}

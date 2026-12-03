@@ -1,0 +1,30 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 3600,
+ "bonus": "multiply_output",
+ "input": "#c:ores/iron",
+ "outputs": [
+  {
+   "item": "enderio:powdered_iron",
+   "count": 2,
+   "chance": 1.0
+  },
+  {
+   "tag": "c:dusts/tin",
+   "count": 1,
+   "chance": 0.05,
+   "optional": true
+  },
+  {
+   "tag": "c:dusts/nickel",
+   "count": 1,
+   "chance": 0.1,
+   "optional": true
+  },
+  {
+   "tag": "c:cobblestones",
+   "count": 1,
+   "chance": 0.15
+  }
+ ]
+}

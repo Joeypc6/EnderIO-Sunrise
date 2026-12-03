@@ -1,0 +1,8 @@
+{
+ "type": "enderio:grinding_ball",
+ "item": "enderio:conductive_iron_grinding_ball",
+ "grinding": 1.35,
+ "chance": 1.0,
+ "power": 1.0,
+ "durability": 40000
+}

@@ -1,0 +1,7 @@
+{
+ "sprite": "enderio:block/fluid_hootch_still",
+ "world": {
+  "tick_delay": 4,
+  "bucket": true
+ }
+}

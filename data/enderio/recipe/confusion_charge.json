@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "enderio:confusing_powder",
+  "B": "#c:sands",
+  "C": "minecraft:gunpowder"
+ },
+ "result": {
+  "id": "enderio:confusion_charge"
+ }
+}

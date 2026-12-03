@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  A",
+  " B ",
+  "B  "
+ ],
+ "key": {
+  "A": "enderio:prescient_crystal",
+  "B": "enderio:infinity_rod"
+ },
+ "result": {
+  "id": "enderio:staff_of_levity"
+ }
+}

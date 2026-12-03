@@ -1,0 +1,6 @@
+{
+ "type": "enderio:combustion_fuel",
+ "fluid": "enderio:hootch",
+ "power_per_tick": 60,
+ "ticks": 6000
+}

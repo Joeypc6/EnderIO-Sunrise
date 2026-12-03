@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.alloy.2_energetic_alloy_get.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.alloy.2_energetic_alloy_get.name"
+  },
+  "icon": {
+   "id": "enderio:energetic_alloy_ingot"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_energetic_alloy": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "#c:ingots/energetic_alloy"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:machines/basics/alloy/1_alloy_smelter_get",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_energetic_alloy"
+  ]
+ ]
+}

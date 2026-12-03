@@ -1,0 +1,18 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 800,
+ "bonus": "multiply_output",
+ "input": "minecraft:lily_pad",
+ "outputs": [
+  {
+   "item": "enderio:plant_matter_green",
+   "count": 3,
+   "chance": 0.15
+  },
+  {
+   "item": "enderio:plant_matter_green",
+   "count": 3,
+   "chance": 0.1
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "BCB"
+ ],
+ "key": {
+  "A": "enderio:simple_crafter",
+  "B": "#c:gears/iron",
+  "C": "enderio:machine_chassis"
+ },
+ "result": {
+  "id": "enderio:crafter"
+ }
+}

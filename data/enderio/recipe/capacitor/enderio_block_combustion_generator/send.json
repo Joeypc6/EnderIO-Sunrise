@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_combustion_generator/send",
+ "base": 1280,
+ "scaler": "POWER"
+}

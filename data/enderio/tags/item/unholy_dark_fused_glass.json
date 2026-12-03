@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  "enderio:unholy_dark_fused_glass",
+  "enderio:unholy_dark_fused_glass_orange",
+  "enderio:unholy_dark_fused_glass_magenta",
+  "enderio:unholy_dark_fused_glass_light_blue",
+  "enderio:unholy_dark_fused_glass_yellow",
+  "enderio:unholy_dark_fused_glass_lime",
+  "enderio:unholy_dark_fused_glass_pink",
+  "enderio:unholy_dark_fused_glass_gray",
+  "enderio:unholy_dark_fused_glass_light_gray",
+  "enderio:unholy_dark_fused_glass_cyan",
+  "enderio:unholy_dark_fused_glass_purple",
+  "enderio:unholy_dark_fused_glass_blue",
+  "enderio:unholy_dark_fused_glass_brown",
+  "enderio:unholy_dark_fused_glass_green",
+  "enderio:unholy_dark_fused_glass_red",
+  "enderio:unholy_dark_fused_glass_black"
+ ]
+}

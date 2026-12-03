@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:storage_blocks/crude_steel"
+ ],
+ "result": {
+  "id": "enderio:crude_steel_ingot",
+  "count": 9
+ }
+}

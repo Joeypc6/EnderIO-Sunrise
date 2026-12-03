@@ -1,0 +1,8 @@
+{
+ "parent": "enderio:block/block_furnace_simple",
+ "textures": {
+  "particle": "enderio:block/furnace_simple_front",
+  "front": "enderio:block/furnace_simple_front_on",
+  "fronton": "enderio:block/furnace_simple_front_on"
+ }
+}

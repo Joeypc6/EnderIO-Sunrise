@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:slime_ball",
+ "count": 1,
+ "enchantment": "minecraft:silk_touch",
+ "cost_multiplier": 1.0
+}

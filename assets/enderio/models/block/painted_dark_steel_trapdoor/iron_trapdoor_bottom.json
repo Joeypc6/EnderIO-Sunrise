@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/iron_trapdoor_bottom",
+ "textures": {
+  "texture": "enderio:block/block_dark_steel_trapdoor"
+ }
+}

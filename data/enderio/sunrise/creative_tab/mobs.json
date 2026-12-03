@@ -1,0 +1,9 @@
+{
+ "title": "itemGroup.enderio.mobs",
+ "icon": "enderio:filled_soul_vial",
+ "items": [
+  "enderio:soul_vial",
+  "enderio:filled_soul_vial",
+  "enderio:broken_spawner"
+ ]
+}

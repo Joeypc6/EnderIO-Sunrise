@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 4000,
+ "bonus": "multiply_output",
+ "input": "minecraft:obsidian",
+ "outputs": [
+  {
+   "item": "enderio:powdered_obsidian",
+   "count": 4,
+   "chance": 1.0
+  }
+ ]
+}

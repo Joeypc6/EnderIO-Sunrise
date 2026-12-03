@@ -1,0 +1,19 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_table",
+ "cast": {
+  "item": "minecraft:diamond"
+ },
+ "cast_consumed": true,
+ "cooling_time": 65,
+ "fluid": {
+  "fluid": "enderio:pulsating_iron",
+  "amount": 80
+ },
+ "result": "enderio:pulsating_crystal"
+}

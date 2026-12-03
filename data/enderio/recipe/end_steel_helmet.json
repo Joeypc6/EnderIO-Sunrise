@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:ingots/end_steel",
+  "B": "enderio:guardian_diode"
+ },
+ "result": {
+  "id": "enderio:end_steel_helmet"
+ }
+}

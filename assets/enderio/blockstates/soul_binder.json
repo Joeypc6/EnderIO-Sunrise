@@ -1,0 +1,78 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/soul_binder",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/soul_binder_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "enderio:block/soul_binder"
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "enderio:block/soul_binder_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "enderio:block/soul_binder",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "enderio:block/soul_binder_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "enderio:block/soul_binder",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "enderio:block/soul_binder_1",
+    "y": 270
+   }
+  }
+ ]
+}

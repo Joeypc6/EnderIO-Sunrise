@@ -1,0 +1,10 @@
+{
+ "sprite": "enderio:block/fluid_glowstone_still",
+ "temperature": 1773,
+ "density": -500,
+ "viscosity": 100,
+ "world": {
+  "tick_delay": 1,
+  "bucket": true
+ }
+}

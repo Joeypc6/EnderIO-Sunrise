@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  " C ",
+  "DED"
+ ],
+ "key": {
+  "A": "#c:ingots/energetic_alloy",
+  "B": "#enderio:fused_quartz",
+  "C": "enderio:simple_solar_panel",
+  "D": "enderio:basic_capacitor",
+  "E": "minecraft:daylight_detector"
+ },
+ "result": {
+  "id": "enderio:solar_panel"
+ }
+}

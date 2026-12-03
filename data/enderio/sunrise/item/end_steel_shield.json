@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:shield",
+ "max_stack_size": 1,
+ "components": {
+  "minecraft:max_damage": 1800,
+  "minecraft:repairable": {
+   "items": "enderio:end_steel_ingot"
+  }
+ }
+}

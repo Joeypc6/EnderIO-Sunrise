@@ -1,0 +1,55 @@
+{
+ "template": "minecraft:iron_block",
+ "properties": {
+  "hardness": 0.5,
+  "explosion_resistance": 0.5,
+  "sounds": "minecraft:iron_block",
+  "requires_tool": false,
+  "light": 0,
+  "occludes": false
+ },
+ "state_properties": {
+  "up": {
+   "type": "enum",
+   "values": [
+    "dish",
+    "connector"
+   ]
+  },
+  "east": {
+   "type": "enum",
+   "values": [
+    "dish",
+    "connector"
+   ]
+  },
+  "west": {
+   "type": "enum",
+   "values": [
+    "dish",
+    "connector"
+   ]
+  },
+  "north": {
+   "type": "enum",
+   "values": [
+    "dish",
+    "connector"
+   ]
+  },
+  "south": {
+   "type": "enum",
+   "values": [
+    "dish",
+    "connector"
+   ]
+  }
+ },
+ "default_state": {
+  "up": "dish",
+  "east": "dish",
+  "west": "dish",
+  "north": "dish",
+  "south": "dish"
+ }
+}

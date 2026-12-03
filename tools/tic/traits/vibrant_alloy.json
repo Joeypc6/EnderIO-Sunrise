@@ -1,0 +1,16 @@
+{
+  "default": [
+    {
+      "name": "enderio:enderpickup",
+      "level": 1
+    }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      {
+        "name": "enderio:enderport",
+        "level": 2
+      }
+    ]
+  }
+}

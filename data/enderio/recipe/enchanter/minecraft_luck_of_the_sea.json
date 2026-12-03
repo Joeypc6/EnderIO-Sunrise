@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:lapis_lazuli",
+ "count": 1,
+ "enchantment": "minecraft:luck_of_the_sea",
+ "cost_multiplier": 1.0
+}

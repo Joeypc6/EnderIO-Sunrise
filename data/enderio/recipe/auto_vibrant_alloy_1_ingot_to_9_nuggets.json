@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:vibrant_alloy_ingot"
+ ],
+ "result": {
+  "id": "enderio:vibrant_alloy_nugget",
+  "count": 9
+ }
+}

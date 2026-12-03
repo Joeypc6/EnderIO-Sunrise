@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "AEA"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel",
+  "B": "enderio:remote_awareness_upgrade",
+  "C": "enderio:pulsating_crystal",
+  "D": "enderio:sentient_ender",
+  "E": "enderio:fluid_tank"
+ },
+ "result": {
+  "id": "enderio:inventory_panel"
+ }
+}

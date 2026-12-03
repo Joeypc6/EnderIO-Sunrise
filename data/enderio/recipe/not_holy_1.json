@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": [
+   "enderio:holy_fused_glass",
+   "enderio:holy_fused_glass_orange",
+   "enderio:holy_fused_glass_purple",
+   "enderio:holy_fused_glass_blue",
+   "enderio:holy_fused_glass_brown",
+   "enderio:holy_fused_glass_green",
+   "enderio:holy_fused_glass_red",
+   "enderio:holy_fused_glass_black",
+   "enderio:holy_fused_glass_magenta",
+   "enderio:holy_fused_glass_light_blue",
+   "enderio:holy_fused_glass_yellow",
+   "enderio:holy_fused_glass_lime",
+   "enderio:holy_fused_glass_pink",
+   "enderio:holy_fused_glass_gray",
+   "enderio:holy_fused_glass_light_gray",
+   "enderio:holy_fused_glass_cyan"
+  ],
+  "B": "minecraft:redstone_torch"
+ },
+ "result": {
+  "id": "enderio:not_holy_fused_glass",
+  "count": 8
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "parent": "enderio:block/machine_simple",
+ "textures": {
+  "particle": "enderio:block/block_travel_anchor",
+  "top": "enderio:block/block_travel_anchor",
+  "bottom": "enderio:block/block_travel_anchor",
+  "side": "enderio:block/block_travel_anchor",
+  "back": "enderio:block/block_travel_anchor",
+  "front": "enderio:block/block_travel_anchor"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:arrow",
+ "count": 16,
+ "enchantment": "minecraft:projectile_protection",
+ "cost_multiplier": 1.0
+}

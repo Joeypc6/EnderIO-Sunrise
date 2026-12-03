@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:dark_steel_upgrade_blank",
+  "enderio:double_layer_capacitor"
+ ],
+ "result": {
+  "id": "enderio:dark_steel_upgrade_empowered_3"
+ }
+}

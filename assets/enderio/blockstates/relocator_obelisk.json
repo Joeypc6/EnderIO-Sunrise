@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "active=false,facing=north": {
+   "model": "enderio:block/relocator_obelisk"
+  },
+  "active=false,facing=south": {
+   "model": "enderio:block/relocator_obelisk"
+  },
+  "active=false,facing=west": {
+   "model": "enderio:block/relocator_obelisk"
+  },
+  "active=false,facing=east": {
+   "model": "enderio:block/relocator_obelisk"
+  },
+  "active=true,facing=north": {
+   "model": "enderio:block/relocator_obelisk_on"
+  },
+  "active=true,facing=south": {
+   "model": "enderio:block/relocator_obelisk_on"
+  },
+  "active=true,facing=west": {
+   "model": "enderio:block/relocator_obelisk_on"
+  },
+  "active=true,facing=east": {
+   "model": "enderio:block/relocator_obelisk_on"
+  }
+ }
+}

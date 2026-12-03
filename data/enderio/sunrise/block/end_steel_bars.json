@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:iron_bars",
+ "properties": {
+  "hardness": 5.0,
+  "explosion_resistance": 600.0,
+  "sounds": "minecraft:iron_block",
+  "requires_tool": true,
+  "light": 0
+ }
+}

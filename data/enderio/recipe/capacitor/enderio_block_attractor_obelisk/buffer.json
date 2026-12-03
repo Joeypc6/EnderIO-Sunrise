@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_attractor_obelisk/buffer",
+ "base": 100000,
+ "scaler": "POWER"
+}

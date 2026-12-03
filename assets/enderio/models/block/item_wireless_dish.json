@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/item_dish",
+ "textures": {
+  "dish1": "enderio:block/dish1",
+  "dish2": "enderio:block/dish2"
+ }
+}

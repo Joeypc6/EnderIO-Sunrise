@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:melting",
+ "ingredient": {
+  "item": "enderio:signalum_grinding_ball"
+ },
+ "result": {
+  "fluid": "tconstruct:molten_signalum",
+  "amount": 2
+ },
+ "temperature": 999,
+ "time": 10
+}

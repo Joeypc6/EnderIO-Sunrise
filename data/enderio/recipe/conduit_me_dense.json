@@ -1,0 +1,23 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BAB",
+  "ABA"
+ ],
+ "key": {
+  "A": "enderio:conduit_binder",
+  "B": "enderio:me_conduit"
+ },
+ "result": {
+  "id": "enderio:dense_me_conduit",
+  "count": 1
+ }
+}

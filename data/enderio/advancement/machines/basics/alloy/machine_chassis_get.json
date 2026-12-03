@@ -1,0 +1,38 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.alloy.machine_chassis_get.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.alloy.machine_chassis_get.name"
+  },
+  "icon": {
+   "id": "enderio:machine_chassis"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "inv_changed-enderio:block_machine_chassis": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:machine_chassis"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "loot": [
+   "enderio:reward"
+  ],
+  "experience": 10
+ },
+ "parent": "enderio:machines/basics/sagmill/a_powder_coating",
+ "requirements": [
+  [
+   "inv_changed-enderio:block_machine_chassis"
+  ]
+ ]
+}

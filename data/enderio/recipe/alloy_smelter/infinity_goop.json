@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 5000,
+ "experience": 0.0,
+ "inputs": [
+  {
+   "ingredient": "#c:dusts/bedrock",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:dusts/coal",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:infinity_goop",
+  "count": 1
+ }
+}

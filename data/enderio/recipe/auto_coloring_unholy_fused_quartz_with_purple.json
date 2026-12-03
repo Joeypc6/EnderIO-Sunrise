@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#enderio:unholy_fused_quartz",
+  "B": "#c:dyes/purple"
+ },
+ "result": {
+  "id": "enderio:unholy_fused_quartz_purple",
+  "count": 8
+ }
+}

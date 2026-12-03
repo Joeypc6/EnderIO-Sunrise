@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:blaze_rod",
+ "count": 8,
+ "enchantment": "minecraft:fire_aspect",
+ "cost_multiplier": 1.0
+}

@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:ingots/redstone_alloy",
+  "B": [
+   "#c:paper",
+   "enderio:black_paper"
+  ],
+  "C": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ]
+ },
+ "result": {
+  "id": "enderio:redstone_filter_base"
+ }
+}

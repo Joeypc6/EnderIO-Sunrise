@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  " B ",
+  "CDC"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "enderio:ender_resonator",
+  "C": "#c:ingots/dark_steel",
+  "D": "enderio:octadic_capacitor"
+ },
+ "result": {
+  "id": "enderio:dialing_device"
+ }
+}

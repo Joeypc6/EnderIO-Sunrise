@@ -1,0 +1,186 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1.0,
+    "max": 3.0
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "enderio:dark_steel_ingot",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.25
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "enderio:conduit_probe",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.1
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:quartz",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.25
+     },
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:nether_wart",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.2
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:ender_pearl",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.3
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "enderio:dark_steel_sword",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.1
+     },
+     "modifier": [
+      {
+       "type": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 1.0,
+        "max": 2000.0
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "enderio:dark_steel_boots",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.1
+     },
+     "modifier": [
+      {
+       "type": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 1.0,
+        "max": 455.0
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "enderio:wood_gear",
+     "weight": 1,
+     "quality": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.5
+     }
+    },
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "enderio:loot_capacitor",
+       "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.5
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "enderio:loot_capacitor_alt"
+      }
+     ],
+     "weight": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.15
+     }
+    },
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "enderio:loot_capacitor",
+       "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.5
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "enderio:loot_capacitor_alt"
+      }
+     ],
+     "weight": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.15
+     }
+    },
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "enderio:loot_capacitor",
+       "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.5
+       }
+      },
+      {
+       "type": "minecraft:item",
+       "name": "enderio:loot_capacitor_alt"
+      }
+     ],
+     "weight": 1,
+     "condition": {
+      "type": "minecraft:random_chance",
+      "chance": 0.15
+     }
+    }
+   ]
+  }
+ ]
+}

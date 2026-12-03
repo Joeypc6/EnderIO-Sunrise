@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:melting",
+ "ingredient": {
+  "item": "enderio:electrical_steel_nugget"
+ },
+ "result": {
+  "fluid": "enderio:electrical_steel",
+  "amount": 10
+ },
+ "temperature": 1175,
+ "time": 24
+}

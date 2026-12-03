@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:lever",
+ "properties": {
+  "hardness": 0.5,
+  "explosion_resistance": 0.5,
+  "sounds": "minecraft:oak_planks",
+  "requires_tool": false,
+  "light": 0
+ }
+}

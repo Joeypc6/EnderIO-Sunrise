@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ACA",
+  "DED"
+ ],
+ "key": {
+  "A": "minecraft:stone_bricks",
+  "B": "minecraft:furnace",
+  "C": "enderio:simple_machine_chassis",
+  "D": "#c:gears/iron",
+  "E": "minecraft:piston"
+ },
+ "result": {
+  "id": "enderio:simple_stirling_generator"
+ }
+}

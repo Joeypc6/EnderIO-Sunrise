@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/block_reinforced_obsidian_top",
+ "textures": {
+  "particle": "enderio:block/block_reinforced_obsidian",
+  "texture": "enderio:block/block_reinforced_obsidian"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "enderio:block/block_dialing_device",
+ "textures": {
+  "particle": "enderio:block/block_machine_bottom"
+ }
+}

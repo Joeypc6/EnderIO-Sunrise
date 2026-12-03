@@ -1,0 +1,15 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2000,
+ "experience": 0.0,
+ "inputs": [
+  {
+   "ingredient": "#c:nuggets/ender_pearl",
+   "count": 9
+  }
+ ],
+ "output": {
+  "id": "minecraft:ender_pearl",
+  "count": 1
+ }
+}

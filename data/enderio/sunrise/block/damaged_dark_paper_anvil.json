@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:damaged_anvil",
+ "properties": {
+  "hardness": 0.1,
+  "explosion_resistance": 0.1,
+  "sounds": "minecraft:short_grass",
+  "requires_tool": false,
+  "light": 0
+ }
+}

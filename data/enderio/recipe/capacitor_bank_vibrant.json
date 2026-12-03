@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "enderio:octadic_capacitor",
+  "C": "enderio:vibrant_crystal"
+ },
+ "result": {
+  "id": "enderio:vibrant_capacitor_bank"
+ }
+}

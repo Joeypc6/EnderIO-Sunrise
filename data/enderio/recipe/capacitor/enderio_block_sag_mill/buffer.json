@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_sag_mill/buffer",
+ "base": 100000,
+ "scaler": "POWER"
+}

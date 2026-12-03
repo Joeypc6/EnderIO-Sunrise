@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_aversion_obelisk/intake",
+ "base": 640,
+ "scaler": "CUBIC"
+}

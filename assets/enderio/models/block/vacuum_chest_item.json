@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "particle": "enderio:block/block_vacuum_chest",
+  "all": "enderio:block/block_vacuum_chest",
+  "body": "enderio:block/block_travel_anchor_body",
+  "core": "enderio:block/tesseract_portal",
+  "inner": "enderio:block/block_travel_anchor_inner"
+ }
+}

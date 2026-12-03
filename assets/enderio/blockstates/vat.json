@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "active=false,facing=north": {
+   "model": "enderio:block/vat_2"
+  },
+  "active=true,facing=north": {
+   "model": "enderio:block/vat_2"
+  },
+  "active=false,facing=south": {
+   "model": "enderio:block/vat_2",
+   "y": 180
+  },
+  "active=true,facing=south": {
+   "model": "enderio:block/vat_2",
+   "y": 180
+  },
+  "active=false,facing=west": {
+   "model": "enderio:block/vat_2",
+   "y": 270
+  },
+  "active=true,facing=west": {
+   "model": "enderio:block/vat_2",
+   "y": 270
+  },
+  "active=false,facing=east": {
+   "model": "enderio:block/vat_2",
+   "y": 90
+  },
+  "active=true,facing=east": {
+   "model": "enderio:block/vat_2",
+   "y": 90
+  }
+ }
+}

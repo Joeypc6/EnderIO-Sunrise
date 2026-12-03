@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AA"
+ ],
+ "key": {
+  "A": "#c:ingots/soularium"
+ },
+ "result": {
+  "id": "enderio:painted_soularium_pressure_plate"
+ }
+}

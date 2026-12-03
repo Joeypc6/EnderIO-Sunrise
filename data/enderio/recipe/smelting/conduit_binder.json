@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "ingredient": "enderio:conduit_binder_composite",
+ "result": {
+  "id": "enderio:conduit_binder",
+  "count": 2
+ },
+ "experience": 0.0,
+ "cookingtime": 200
+}

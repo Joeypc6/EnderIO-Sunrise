@@ -1,0 +1,32 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.machines.root.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.machines.root.name"
+  },
+  "icon": {
+   "id": "enderio:enderface"
+  },
+  "background": "enderio:block/block_machine_bottom",
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "inv_changed-enderio:block_machine_chassis_root": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:machine_chassis"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "inv_changed-enderio:block_machine_chassis_root"
+  ]
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_basin",
+ "cooling_time": 272,
+ "fluid": {
+  "fluid": "enderio:redstone",
+  "amount": 900
+ },
+ "result": "minecraft:redstone_block"
+}

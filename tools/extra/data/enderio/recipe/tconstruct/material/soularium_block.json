@@ -1,0 +1,19 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material",
+ "ingredient": {
+  "item": "enderio:soularium_block"
+ },
+ "leftover": {
+  "item": "enderio:soularium_ingot",
+  "count": 1
+ },
+ "material": "enderio:soularium",
+ "needed": 1,
+ "value": 9
+}

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ACA",
+  "ADA"
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "minecraft:piston",
+  "C": "minecraft:stone_pressure_plate",
+  "D": "#c:dusts/redstone"
+ },
+ "result": {
+  "id": "enderio:exit_rail",
+  "count": 6
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "BDB"
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "#c:ingots/electrical_steel",
+  "C": "#c:slime_balls",
+  "D": "#c:rods/wooden"
+ },
+ "result": {
+  "id": "enderio:extract_speed_downgrade"
+ }
+}

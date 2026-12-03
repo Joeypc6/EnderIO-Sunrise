@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 3600,
+ "bonus": "none",
+ "input": "minecraft:bone_block",
+ "outputs": [
+  {
+   "item": "minecraft:bone_meal",
+   "count": 9,
+   "chance": 1.0
+  }
+ ]
+}

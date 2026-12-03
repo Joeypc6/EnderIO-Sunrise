@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/iron_door_bottom_left",
+ "textures": {
+  "bottom": "enderio:block/block_dark_steel_door_lower",
+  "top": "enderio:block/block_dark_steel_door_upper"
+ }
+}

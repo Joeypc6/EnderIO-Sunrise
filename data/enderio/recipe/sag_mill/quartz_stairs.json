@@ -1,0 +1,18 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 1200,
+ "bonus": "chance_only",
+ "input": "minecraft:quartz_stairs",
+ "outputs": [
+  {
+   "tag": "c:gems/quartz",
+   "count": 2,
+   "chance": 1.0
+  },
+  {
+   "tag": "c:gems/quartz",
+   "count": 2,
+   "chance": 0.25
+  }
+ ]
+}

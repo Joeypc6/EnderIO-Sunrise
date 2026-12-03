@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_soul_binder/buffer",
+ "base": 100000,
+ "scaler": "POWER"
+}

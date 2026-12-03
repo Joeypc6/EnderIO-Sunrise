@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:storage_blocks/energetic_silver"
+ ],
+ "result": {
+  "id": "enderio:energetic_silver_ingot",
+  "count": 9
+ }
+}

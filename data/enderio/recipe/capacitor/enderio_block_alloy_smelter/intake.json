@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_alloy_smelter/intake",
+ "base": 120,
+ "scaler": "POWER"
+}

@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_enhanced_alloy_smelter/buffer",
+ "base": 500000,
+ "scaler": "POWER"
+}

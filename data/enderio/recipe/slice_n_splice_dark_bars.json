@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ACA",
+  "DED"
+ ],
+ "key": {
+  "A": "#c:ingots/soularium",
+  "B": "#minecraft:skulls",
+  "C": "enderio:soul_machine_chassis",
+  "D": "#c:gears/energized",
+  "E": "enderio:dark_steel_bars"
+ },
+ "result": {
+  "id": "enderio:slice_and_splice"
+ }
+}

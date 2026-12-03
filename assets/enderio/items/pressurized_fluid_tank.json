@@ -1,0 +1,6 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "enderio:item/pressurized_fluid_tank"
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "default": [
+    {
+      "name": "tconstruct:stonebound",
+      "level": 1
+    }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      {
+        "name": "enderio:unnatural",
+        "level": 1
+      }
+    ],
+    "tconstruct:handle": [
+      {
+        "name": "tconstruct:holy",
+        "level": 1
+      }
+    ],
+    "tconstruct:grip": [
+      {
+        "name": "tconstruct:holy",
+        "level": 1
+      }
+    ]
+  }
+}

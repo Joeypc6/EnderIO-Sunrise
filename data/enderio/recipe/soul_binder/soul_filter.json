@@ -1,0 +1,16 @@
+{
+ "type": "enderio:soul_binding",
+ "energy": 5000000,
+ "levels": 12,
+ "logic": "filter",
+ "souls_mode": "all",
+ "souls": [],
+ "input": {
+  "ingredient": "enderio:basic_item_filter",
+  "count": 1
+ },
+ "output": {
+  "id": "enderio:soul_filter",
+  "count": 1
+ }
+}

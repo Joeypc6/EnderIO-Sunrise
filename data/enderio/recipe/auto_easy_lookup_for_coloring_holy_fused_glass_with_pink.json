@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:holy_fused_glass",
+  "B": "#c:dyes/pink"
+ },
+ "result": {
+  "id": "enderio:holy_fused_glass_pink",
+  "count": 8
+ }
+}

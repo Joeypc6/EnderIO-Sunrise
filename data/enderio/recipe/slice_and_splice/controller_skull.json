@@ -1,0 +1,16 @@
+{
+ "type": "enderio:slicing",
+ "energy": 20000,
+ "inputs": [
+  "#c:ingots/soularium",
+  "minecraft:zombie_head",
+  "#c:ingots/soularium",
+  "#c:silicon",
+  "#c:dusts/redstone",
+  "#c:silicon"
+ ],
+ "output": {
+  "id": "enderio:z_logic_controller",
+  "count": 1
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel"
+ },
+ "result": {
+  "id": "enderio:dark_steel_bars",
+  "count": 16
+ }
+}

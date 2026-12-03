@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/crude_steel",
+  "#c:ingots/crude_steel",
+  "#c:ingots/crude_steel",
+  "#c:ingots/crude_steel",
+  "#c:ingots/crude_steel",
+  "#c:ingots/crude_steel",
+  "#c:ingots/crude_steel",
+  "#c:ingots/crude_steel",
+  "#c:ingots/crude_steel"
+ ],
+ "result": {
+  "id": "enderio:crude_steel_block"
+ }
+}

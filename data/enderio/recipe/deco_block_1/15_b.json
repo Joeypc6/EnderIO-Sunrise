@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "B B",
+  "ABA"
+ ],
+ "key": {
+  "A": "enderio:machine_parts",
+  "B": "#enderio:fused_glass"
+ },
+ "result": {
+  "id": "enderio:decoration1_type15"
+ }
+}

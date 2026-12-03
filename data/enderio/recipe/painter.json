@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "EEE"
+ ],
+ "key": {
+  "A": "#c:gems/quartz",
+  "B": "#c:gems/diamond",
+  "C": "#c:gears/iron",
+  "D": "enderio:machine_chassis",
+  "E": "#c:ingots/electrical_steel"
+ },
+ "result": {
+  "id": "enderio:painting_machine"
+ }
+}

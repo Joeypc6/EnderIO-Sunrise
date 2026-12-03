@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:rose_bush",
+ "count": 1,
+ "enchantment": "minecraft:thorns",
+ "cost_multiplier": 1.0
+}

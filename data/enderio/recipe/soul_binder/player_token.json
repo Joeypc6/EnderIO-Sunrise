@@ -1,0 +1,16 @@
+{
+ "type": "enderio:soul_binding",
+ "energy": 25000,
+ "levels": 1,
+ "logic": "none",
+ "souls_mode": "all",
+ "souls": [],
+ "input": {
+  "ingredient": "#enderio:grinding_balls/dark_steel",
+  "count": 1
+ },
+ "output": {
+  "id": "enderio:player_token",
+  "count": 1
+ }
+}

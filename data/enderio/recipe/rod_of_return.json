@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " AB",
+  " CA",
+  "C  "
+ ],
+ "key": {
+  "A": "enderio:pulsating_crystal",
+  "B": "enderio:ender_crystal",
+  "C": "enderio:infinity_rod"
+ },
+ "result": {
+  "id": "enderio:rod_of_return"
+ }
+}

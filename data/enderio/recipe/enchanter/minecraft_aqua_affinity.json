@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:lily_pad",
+ "count": 1,
+ "enchantment": "minecraft:aqua_affinity",
+ "cost_multiplier": 1.0
+}

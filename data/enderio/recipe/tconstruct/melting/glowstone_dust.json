@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:melting",
+ "ingredient": {
+  "item": "minecraft:glowstone_dust"
+ },
+ "result": {
+  "fluid": "enderio:glowstone",
+  "amount": 156
+ },
+ "temperature": 1473,
+ "time": 105
+}

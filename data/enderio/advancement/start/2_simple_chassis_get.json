@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.start.2_simple_chassis_get.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.start.2_simple_chassis_get.name"
+  },
+  "icon": {
+   "id": "enderio:simple_machine_chassis"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_material": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:simple_machine_chassis"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:start/1_infinity_powder_get",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_material"
+  ]
+ ]
+}

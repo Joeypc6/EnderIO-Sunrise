@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:dark_steel_upgrade_blank",
+  "minecraft:piston",
+  "#c:gears/wood"
+ ],
+ "result": {
+  "id": "enderio:dark_steel_upgrade_jump_1"
+ }
+}

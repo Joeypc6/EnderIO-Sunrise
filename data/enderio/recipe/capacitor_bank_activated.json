@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "enderio:double_layer_capacitor",
+  "C": "#c:storage_blocks/redstone"
+ },
+ "result": {
+  "id": "enderio:capacitor_bank"
+ }
+}

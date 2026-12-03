@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 10000,
+ "experience": 0.5,
+ "inputs": [
+  {
+   "ingredient": "#c:dusts/redstone",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:ingots/iron",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:conductive_iron_ingot",
+  "count": 1
+ }
+}

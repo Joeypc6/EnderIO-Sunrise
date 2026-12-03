@@ -1,0 +1,24 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:alloy",
+ "inputs": [
+  {
+   "fluid": "tconstruct:liquid_soul",
+   "amount": 100
+  },
+  {
+   "fluid": "tconstruct:molten_gold",
+   "amount": 9
+  }
+ ],
+ "result": {
+  "fluid": "enderio:soularium",
+  "amount": 9
+ },
+ "temperature": 336
+}

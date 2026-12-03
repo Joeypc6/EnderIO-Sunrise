@@ -1,0 +1,23 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 30000,
+ "experience": 0.0,
+ "inputs": [
+  {
+   "ingredient": "enderio:dark_steel_bars",
+   "count": 1
+  },
+  {
+   "ingredient": "minecraft:clay_ball",
+   "count": 1
+  },
+  {
+   "ingredient": "minecraft:string",
+   "count": 4
+  }
+ ],
+ "output": {
+  "id": "enderio:dark_steel_upgrade_blank",
+  "count": 1
+ }
+}

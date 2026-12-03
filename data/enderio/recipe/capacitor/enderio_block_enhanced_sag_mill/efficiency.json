@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_enhanced_sag_mill/efficiency",
+ "base": 150,
+ "scaler": "CENT"
+}

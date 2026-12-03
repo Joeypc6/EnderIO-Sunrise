@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AA",
+  "AA",
+  "AA"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel"
+ },
+ "result": {
+  "id": "enderio:dark_steel_door",
+  "count": 3
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "sprite": "enderio:block/fluid_fire_water_still",
+ "world": {
+  "tick_delay": 5,
+  "bucket": true
+ }
+}

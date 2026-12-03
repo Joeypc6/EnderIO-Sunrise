@@ -1,0 +1,19 @@
+{
+ "type": "enderio:soul_binding",
+ "energy": 250000,
+ "levels": 2,
+ "logic": "apply",
+ "souls_mode": "all",
+ "souls": [],
+ "input": {
+  "ingredient": [
+   "enderio:painted_soularium_pressure_plate",
+   "enderio:painted_tuned_soularium_pressure_plate"
+  ],
+  "count": 1
+ },
+ "output": {
+  "id": "enderio:painted_tuned_soularium_pressure_plate",
+  "count": 1
+ }
+}

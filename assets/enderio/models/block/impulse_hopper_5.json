@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/block_impulse_hopper_top_bottom",
+ "textures": {
+  "particle": "enderio:block/block_impulse_hopper",
+  "front": "enderio:block/block_impulse_hopper",
+  "top": "enderio:block/block_machine_top",
+  "bottom": "enderio:block/block_machine_bottom"
+ }
+}

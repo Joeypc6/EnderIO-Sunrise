@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:resetting_lever_three_hundred",
+  "minecraft:redstone_torch"
+ ],
+ "result": {
+  "id": "enderio:resetting_lever_three_hundred_inv"
+ }
+}

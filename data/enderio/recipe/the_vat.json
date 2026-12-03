@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "EFE"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "minecraft:cauldron",
+  "C": "enderio:fluid_tank",
+  "D": "enderio:machine_chassis",
+  "E": "#c:ingots/dark_steel",
+  "F": "minecraft:furnace"
+ },
+ "result": {
+  "id": "enderio:vat"
+ }
+}

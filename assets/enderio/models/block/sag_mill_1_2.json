@@ -1,0 +1,8 @@
+{
+ "parent": "enderio:block/block_sagmill",
+ "textures": {
+  "particle": "enderio:block/block_sagmill_front",
+  "front": "enderio:block/block_sagmill_front_on",
+  "fronton": "enderio:block/block_sagmill_front_on"
+ }
+}

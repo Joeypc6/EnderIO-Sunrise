@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": "minecraft:iron_bars",
+  "B": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "C": "#c:dusts/bedrock"
+ },
+ "result": {
+  "id": "enderio:simple_machine_chassis"
+ }
+}

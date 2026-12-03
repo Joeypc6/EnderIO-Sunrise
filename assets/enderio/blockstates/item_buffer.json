@@ -1,0 +1,44 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/item_buffer"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/item_buffer_1"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/item_buffer_1",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/item_buffer_1",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/item_buffer_1",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/item_buffer_1",
+    "x": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/item_buffer_1",
+    "x": 270
+   }
+  }
+ ]
+}

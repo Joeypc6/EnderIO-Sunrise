@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_slice_and_splice/use",
+ "base": 80,
+ "scaler": "QUADRATIC"
+}

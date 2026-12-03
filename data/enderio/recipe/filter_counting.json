@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA"
+ ],
+ "key": {
+  "A": "minecraft:comparator",
+  "B": "enderio:advanced_item_filter"
+ },
+ "result": {
+  "id": "enderio:limited_item_filter"
+ }
+}

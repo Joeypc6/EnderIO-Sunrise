@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#enderio:not_pasture_fused_glass",
+  "B": "#c:dyes/light_blue"
+ },
+ "result": {
+  "id": "enderio:not_pasture_fused_glass_light_blue",
+  "count": 8
+ }
+}

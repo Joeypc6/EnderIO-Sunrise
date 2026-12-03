@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "ABA",
+  " C "
+ ],
+ "key": {
+  "A": "#c:dusts/redstone",
+  "B": "enderio:advanced_item_filter",
+  "C": "minecraft:comparator"
+ },
+ "result": {
+  "id": "enderio:existing_item_filter"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:quartz",
+ "count": 12,
+ "enchantment": "minecraft:sharpness",
+ "cost_multiplier": 1.0
+}

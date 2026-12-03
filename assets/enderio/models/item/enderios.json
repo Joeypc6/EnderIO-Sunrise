@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "enderio:item/item_ender_food_enderios"
+ }
+}

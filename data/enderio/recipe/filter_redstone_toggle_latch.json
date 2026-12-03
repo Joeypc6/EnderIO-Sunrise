@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABC"
+ ],
+ "key": {
+  "A": "minecraft:lever",
+  "B": "enderio:redstone_filter_base",
+  "C": "#c:ingots/redstone_alloy"
+ },
+ "result": {
+  "id": "enderio:redstone_toggle_filter"
+ }
+}

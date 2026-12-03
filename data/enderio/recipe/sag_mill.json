@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "DED"
+ ],
+ "key": {
+  "A": "minecraft:flint",
+  "B": "#c:ingots/dark_steel",
+  "C": "enderio:machine_chassis",
+  "D": "#c:gears/dark_bimetal",
+  "E": "minecraft:piston"
+ },
+ "result": {
+  "id": "enderio:sag_mill"
+ }
+}

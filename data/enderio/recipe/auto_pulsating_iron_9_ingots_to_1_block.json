@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/pulsating_iron",
+  "#c:ingots/pulsating_iron",
+  "#c:ingots/pulsating_iron",
+  "#c:ingots/pulsating_iron",
+  "#c:ingots/pulsating_iron",
+  "#c:ingots/pulsating_iron",
+  "#c:ingots/pulsating_iron",
+  "#c:ingots/pulsating_iron",
+  "#c:ingots/pulsating_iron"
+ ],
+ "result": {
+  "id": "enderio:pulsating_iron_block"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "type": "enderio:fermenting",
+ "energy": 10000,
+ "input_groups": [
+  [
+   {
+    "ingredient": "#minecraft:skulls",
+    "multiplier": 2.0
+   },
+   {
+    "ingredient": "minecraft:rotten_flesh",
+    "multiplier": 1.5
+   },
+   {
+    "ingredient": "minecraft:chicken",
+    "multiplier": 0.75
+   },
+   {
+    "ingredient": "minecraft:beef",
+    "multiplier": 0.75
+   },
+   {
+    "ingredient": "minecraft:porkchop",
+    "multiplier": 0.75
+   },
+   {
+    "ingredient": "minecraft:rabbit",
+    "multiplier": 0.75
+   },
+   {
+    "ingredient": "minecraft:mutton",
+    "multiplier": 0.75
+   }
+  ],
+  [
+   {
+    "ingredient": "minecraft:sugar",
+    "multiplier": 1.0
+   },
+   {
+    "ingredient": "minecraft:brown_mushroom",
+    "multiplier": 1.5
+   },
+   {
+    "ingredient": "minecraft:red_mushroom",
+    "multiplier": 1.5
+   },
+   {
+    "ingredient": "minecraft:nether_wart",
+    "multiplier": 1.5
+   },
+   {
+    "ingredient": "minecraft:fermented_spider_eye",
+    "multiplier": 2.0
+   }
+  ]
+ ],
+ "input_fluid": {
+  "fluid": "minecraft:water",
+  "multiplier": 0.25
+ },
+ "output_fluid": "enderio:nutrient_distillation"
+}

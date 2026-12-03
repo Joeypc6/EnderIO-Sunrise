@@ -1,0 +1,10 @@
+{
+ "parent": "enderio:block/block_tank_top_bottom",
+ "textures": {
+  "particle": "enderio:block/block_machine_bottom",
+  "side": "enderio:block/block_tank_advanced",
+  "top": "enderio:block/block_tank_top_advanced",
+  "bottom": "enderio:block/block_tank_bottom_advanced",
+  "glass": "enderio:block/telepad/glass"
+ }
+}

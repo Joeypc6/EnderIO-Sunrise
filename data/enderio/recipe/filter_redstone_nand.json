@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:redstone_torch",
+  "enderio:redstone_and_filter"
+ ],
+ "result": {
+  "id": "enderio:redstone_nand_filter"
+ }
+}

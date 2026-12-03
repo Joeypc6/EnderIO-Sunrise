@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "BCB",
+  " A "
+ ],
+ "key": {
+  "A": "#c:ingots/energetic_alloy",
+  "B": "enderio:basic_capacitor",
+  "C": "#c:dusts/coal"
+ },
+ "result": {
+  "id": "enderio:double_layer_capacitor"
+ }
+}

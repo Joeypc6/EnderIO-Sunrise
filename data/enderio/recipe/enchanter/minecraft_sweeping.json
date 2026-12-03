@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "#c:ingots/iron",
+ "count": 8,
+ "enchantment": "minecraft:sweeping_edge",
+ "cost_multiplier": 1.0
+}

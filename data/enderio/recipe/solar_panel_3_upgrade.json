@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "EFE"
+ ],
+ "key": {
+  "A": "#c:ingots/pulsating_iron",
+  "B": "#enderio:enlightened_fused_quartz",
+  "C": "#c:ingots/energetic_alloy",
+  "D": "#c:dusts/coal",
+  "E": "enderio:basic_capacitor",
+  "F": "enderio:solar_panel"
+ },
+ "result": {
+  "id": "enderio:advanced_solar_panel"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "enderio:pasture_enlightened_fused_glass",
+  "B": "#c:dyes/brown"
+ },
+ "result": {
+  "id": "enderio:pasture_enlightened_fused_glass_brown",
+  "count": 8
+ }
+}

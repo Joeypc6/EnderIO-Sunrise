@@ -1,0 +1,11 @@
+{
+ "parent": "enderio:block/machine_simple",
+ "textures": {
+  "particle": "enderio:block/block_vacuum_chest",
+  "top": "enderio:block/block_vacuum_chest",
+  "bottom": "enderio:block/block_vacuum_chest",
+  "side": "enderio:block/block_vacuum_chest",
+  "back": "enderio:block/block_vacuum_chest",
+  "front": "enderio:block/block_vacuum_chest"
+ }
+}

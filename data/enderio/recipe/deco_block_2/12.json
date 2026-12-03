@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:decoration1_type15",
+  "enderio:dark_steel_bars"
+ ],
+ "result": {
+  "id": "enderio:decoration2_type12"
+ }
+}

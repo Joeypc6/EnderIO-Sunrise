@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:item_dark_steel_treetap/energy_intake",
+ "base": 1000,
+ "scaler": "idx(1)0:1:1.5:2.5:10:25"
+}

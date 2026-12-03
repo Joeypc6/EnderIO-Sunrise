@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:melodic_alloy_ingot"
+ ],
+ "result": {
+  "id": "enderio:melodic_alloy_nugget",
+  "count": 9
+ }
+}

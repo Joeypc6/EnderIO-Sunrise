@@ -1,0 +1,6 @@
+{
+ "parent": "enderio:block/enhanced_vat",
+ "textures": {
+  "particle": "enderio:block/block_enhanced_machine_bottom"
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "active": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum"
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "active": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum_2"
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "active": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum_2",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east|south|west"
+   },
+   "apply": {
+    "model": "enderio:block/xp_vacuum_3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/vivid_alloy",
+  "#c:ingots/vivid_alloy",
+  "#c:ingots/vivid_alloy",
+  "#c:ingots/vivid_alloy",
+  "#c:ingots/vivid_alloy",
+  "#c:ingots/vivid_alloy",
+  "#c:ingots/vivid_alloy",
+  "#c:ingots/vivid_alloy",
+  "#c:ingots/vivid_alloy"
+ ],
+ "result": {
+  "id": "enderio:vivid_alloy_block"
+ }
+}

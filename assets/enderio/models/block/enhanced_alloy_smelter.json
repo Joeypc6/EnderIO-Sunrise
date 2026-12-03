@@ -1,0 +1,11 @@
+{
+ "parent": "enderio:block/machine_body",
+ "textures": {
+  "particle": "enderio:block/block_enhanced_machine_bottom",
+  "top": "enderio:block/block_enhanced_machine_top",
+  "bottom": "enderio:block/block_enhanced_machine_bottom",
+  "side": "enderio:block/block_enhanced_machine_side",
+  "back": "enderio:block/block_enhanced_machine_back",
+  "frontframe": "enderio:block/block_enhanced_machine_side"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_basin",
+ "cast": {
+  "item": "enderio:fused_glass"
+ },
+ "cast_consumed": true,
+ "cooling_time": 211,
+ "fluid": {
+  "fluid": "enderio:glowstone",
+  "amount": 624
+ },
+ "result": "enderio:enlightened_fused_glass"
+}

@@ -1,0 +1,11 @@
+{
+ "parent": "enderio:block/machine_simple",
+ "textures": {
+  "particle": "enderio:block/block_buffer_power",
+  "top": "enderio:block/block_buffer_power",
+  "bottom": "enderio:block/block_buffer_power",
+  "side": "enderio:block/block_buffer_power",
+  "back": "enderio:block/block_buffer_power",
+  "front": "enderio:block/block_buffer_power"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:ingots/energetic_silver",
+  "#c:ingots/energetic_silver",
+  "#c:ingots/energetic_silver",
+  "#c:ingots/energetic_silver",
+  "#c:ingots/energetic_silver",
+  "#c:ingots/energetic_silver",
+  "#c:ingots/energetic_silver",
+  "#c:ingots/energetic_silver",
+  "#c:ingots/energetic_silver"
+ ],
+ "result": {
+  "id": "enderio:energetic_silver_block"
+ }
+}

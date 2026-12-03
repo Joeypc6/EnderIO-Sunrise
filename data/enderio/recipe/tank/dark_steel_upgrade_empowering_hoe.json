@@ -1,0 +1,14 @@
+{
+ "type": "enderio:tanking",
+ "mode": "fill",
+ "logic": "dsu",
+ "input": "enderio:dark_steel_upgrade_hoe",
+ "fluid": {
+  "fluid": "enderio:xp_juice",
+  "amount": 1
+ },
+ "output": {
+  "id": "enderio:dark_steel_upgrade_hoe",
+  "count": 1
+ }
+}

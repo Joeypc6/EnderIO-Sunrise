@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:dark_steel_upgrade_blank",
+  "minecraft:note_block"
+ ],
+ "result": {
+  "id": "enderio:dark_steel_upgrade_sound_detector"
+ }
+}

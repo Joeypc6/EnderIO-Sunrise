@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "ACA"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "enderio:ender_resonator",
+  "C": "enderio:basic_capacitor"
+ },
+ "result": {
+  "id": "enderio:wireless_charger"
+ }
+}

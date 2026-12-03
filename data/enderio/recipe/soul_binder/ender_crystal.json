@@ -1,0 +1,18 @@
+{
+ "type": "enderio:soul_binding",
+ "energy": 150000,
+ "levels": 6,
+ "logic": "none",
+ "souls_mode": "listed",
+ "souls": [
+  "minecraft:enderman"
+ ],
+ "input": {
+  "ingredient": "enderio:vibrant_crystal",
+  "count": 1
+ },
+ "output": {
+  "id": "enderio:ender_crystal",
+  "count": 1
+ }
+}

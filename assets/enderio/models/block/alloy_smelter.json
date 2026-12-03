@@ -1,0 +1,6 @@
+{
+ "parent": "enderio:block/machine_body",
+ "textures": {
+  "particle": "enderio:block/block_machine_bottom"
+ }
+}

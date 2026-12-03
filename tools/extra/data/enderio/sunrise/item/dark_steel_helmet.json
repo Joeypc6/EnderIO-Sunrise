@@ -1,0 +1,15 @@
+{
+ "template": "minecraft:diamond_helmet",
+ "max_stack_size": 1,
+ "components": {
+  "minecraft:max_damage": 385,
+  "minecraft:repairable": {
+   "items": "enderio:dark_steel_ingot"
+  },
+  "minecraft:equippable": {
+   "slot": "head",
+   "equip_sound": "minecraft:item.armor.equip_diamond",
+   "asset_id": "enderio:dark_steel_helm"
+  }
+ }
+}

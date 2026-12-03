@@ -1,0 +1,87 @@
+{
+ "parent": "enderio:block/transform/block",
+ "textures": {
+  "particle": "enderio:block/block_soul_machine_bottom",
+  "side": "enderio:block/block_attractor_side",
+  "top": "enderio:block/block_soul_machine_top",
+  "bottom": "enderio:block/obelisk_bottom"
+ },
+ "elements": [
+  {
+   "from": [
+    3.95,
+    0,
+    0.8
+   ],
+   "to": [
+    12.05,
+    7.6,
+    15.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top"
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    0,
+    3.95
+   ],
+   "to": [
+    15.2,
+    7.6,
+    12.05
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top"
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    0,
+    0.8
+   ],
+   "to": [
+    15.2,
+    0.01,
+    15.2
+   ],
+   "faces": {
+    "down": {
+     "texture": "#bottom",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

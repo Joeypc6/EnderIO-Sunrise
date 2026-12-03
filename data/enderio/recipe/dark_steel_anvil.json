@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  " B ",
+  "BBB"
+ ],
+ "key": {
+  "A": "#c:storage_blocks/dark_steel",
+  "B": "#c:ingots/dark_steel"
+ },
+ "result": {
+  "id": "enderio:dark_steel_anvil"
+ }
+}

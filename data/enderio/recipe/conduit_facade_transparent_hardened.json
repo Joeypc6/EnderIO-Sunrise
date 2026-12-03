@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "ABA",
+  " A "
+ ],
+ "key": {
+  "A": "#c:dusts/obsidian",
+  "B": "enderio:transparent_conduit_facade"
+ },
+ "result": {
+  "id": "enderio:transparent_hardened_conduit_facade"
+ }
+}

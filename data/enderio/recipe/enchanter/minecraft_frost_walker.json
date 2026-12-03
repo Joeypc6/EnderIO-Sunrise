@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:ice",
+ "count": 16,
+ "enchantment": "minecraft:frost_walker",
+ "cost_multiplier": 1.0
+}

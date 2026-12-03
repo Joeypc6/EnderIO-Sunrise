@@ -1,0 +1,5 @@
+{
+ "type": "enderio:combustion_coolant",
+ "fluid": "minecraft:water",
+ "degrees_per_mb": 0.0023
+}

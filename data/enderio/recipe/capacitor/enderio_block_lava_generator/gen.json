@@ -1,0 +1,23 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_lava_generator/gen",
+ "base": 20,
+ "scaler": {
+  "indexed": {
+   "step": 1.0,
+   "data": [
+    0.0,
+    1.0,
+    1.1,
+    1.3,
+    1.6,
+    2.0,
+    2.5,
+    3.1,
+    3.8,
+    4.6,
+    5.5
+   ]
+  }
+ }
+}

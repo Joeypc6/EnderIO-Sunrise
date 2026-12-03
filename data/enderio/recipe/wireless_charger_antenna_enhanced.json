@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ACA",
+  " D "
+ ],
+ "key": {
+  "A": "enderio:wireless_dish",
+  "B": "enderio:ender_resonator",
+  "C": "enderio:enhanced_machine_chassis",
+  "D": "enderio:octadic_capacitor"
+ },
+ "result": {
+  "id": "enderio:wireless_charger_antenna_advanced"
+ }
+}

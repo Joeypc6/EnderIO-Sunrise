@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "#c:ingots/dark_steel",
+ "count": 16,
+ "enchantment": "minecraft:protection",
+ "cost_multiplier": 1.0
+}

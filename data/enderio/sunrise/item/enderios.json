@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:mushroom_stew",
+ "max_stack_size": 1,
+ "components": {
+  "minecraft:food": {
+   "nutrition": 10,
+   "saturation": 16.0
+  }
+ }
+}

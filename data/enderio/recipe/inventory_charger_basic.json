@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "AEA"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel",
+  "B": "#c:ingots/electrical_steel",
+  "C": "enderio:wireless_dish",
+  "D": "enderio:ender_resonator",
+  "E": "enderio:basic_capacitor_bank"
+ },
+ "result": {
+  "id": "enderio:basic_inventory_charger"
+ }
+}

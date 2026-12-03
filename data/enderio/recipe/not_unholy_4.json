@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "AAA"
+ ],
+ "key": {
+  "A": [
+   "enderio:unholy_enlightened_fused_quartz",
+   "enderio:unholy_enlightened_fused_quartz_orange",
+   "enderio:unholy_enlightened_fused_quartz_purple",
+   "enderio:unholy_enlightened_fused_quartz_blue",
+   "enderio:unholy_enlightened_fused_quartz_brown",
+   "enderio:unholy_enlightened_fused_quartz_green",
+   "enderio:unholy_enlightened_fused_quartz_red",
+   "enderio:unholy_enlightened_fused_quartz_black",
+   "enderio:unholy_enlightened_fused_quartz_magenta",
+   "enderio:unholy_enlightened_fused_quartz_light_blue",
+   "enderio:unholy_enlightened_fused_quartz_yellow",
+   "enderio:unholy_enlightened_fused_quartz_lime",
+   "enderio:unholy_enlightened_fused_quartz_pink",
+   "enderio:unholy_enlightened_fused_quartz_gray",
+   "enderio:unholy_enlightened_fused_quartz_light_gray",
+   "enderio:unholy_enlightened_fused_quartz_cyan"
+  ],
+  "B": "minecraft:redstone_torch"
+ },
+ "result": {
+  "id": "enderio:not_unholy_enlightened_fused_quartz",
+  "count": 8
+ }
+}

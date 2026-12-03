@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 3600,
+ "bonus": "none",
+ "input": "#c:storage_blocks/iron",
+ "outputs": [
+  {
+   "item": "enderio:powdered_iron",
+   "count": 9,
+   "chance": 1.0
+  }
+ ]
+}

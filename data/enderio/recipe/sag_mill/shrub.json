@@ -1,0 +1,23 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 1200,
+ "bonus": "multiply_output",
+ "input": "minecraft:dead_bush",
+ "outputs": [
+  {
+   "item": "enderio:plant_matter_brown",
+   "count": 1,
+   "chance": 0.8
+  },
+  {
+   "item": "enderio:plant_matter_brown",
+   "count": 1,
+   "chance": 0.6
+  },
+  {
+   "item": "enderio:plant_matter_brown",
+   "count": 1,
+   "chance": 0.3
+  }
+ ]
+}

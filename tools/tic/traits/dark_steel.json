@@ -1,0 +1,28 @@
+{
+  "default": [
+    {
+      "name": "enderio:unnatural",
+      "level": 1
+    }
+  ],
+  "perStat": {
+    "tconstruct:head": [
+      {
+        "name": "tconstruct:enderference",
+        "level": 1
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "name": "tconstruct:dense",
+        "level": 1
+      }
+    ],
+    "tconstruct:limb": [
+      {
+        "name": "tconstruct:dense",
+        "level": 1
+      }
+    ]
+  }
+}

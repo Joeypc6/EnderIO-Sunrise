@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "enderio:ender_crystal",
+ "count": 1,
+ "enchantment": "enderio:soulbound",
+ "cost_multiplier": 1.0
+}

@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/zombie_jar_glass",
+ "textures": {
+  "particle": "enderio:block/franken_zombie_gen_body",
+  "body": "enderio:block/franken_zombie_gen_body",
+  "lid": "enderio:block/franken_zombie_gen_lid",
+  "glass": "enderio:block/telepad/glass"
+ }
+}

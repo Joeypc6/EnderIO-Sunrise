@@ -1,0 +1,77 @@
+{
+ "ds.nightvision.on": {
+  "sounds": [
+   "enderio:darksteel/modules/nightvision/on"
+  ]
+ },
+ "ds.nightvision.off": {
+  "sounds": [
+   "enderio:darksteel/modules/nightvision/off"
+  ]
+ },
+ "ds.jump": {
+  "sounds": [
+   "enderio:darksteel/modules/jump/jump1",
+   "enderio:darksteel/modules/jump/jump2",
+   "enderio:darksteel/modules/jump/jump3",
+   "enderio:darksteel/modules/jump/jump4",
+   "enderio:darksteel/modules/jump/jump5"
+  ]
+ },
+ "silence.dig": {
+  "sounds": [
+   "enderio:silence"
+  ]
+ },
+ "silence.step": {
+  "sounds": [
+   "enderio:silence"
+  ]
+ },
+ "tab.switch": {
+  "sounds": [
+   "enderio:tabswitch"
+  ]
+ },
+ "generator.zombie.bubble": {
+  "sounds": [
+   "enderio:generator/zombie/bubble"
+  ]
+ },
+ "generator.stirling": {
+  "sounds": [
+   "enderio:generator/stirling/burn"
+  ]
+ },
+ "machine.vat": {
+  "sounds": [
+   "enderio:machine/vat/gurgle"
+  ]
+ },
+ "machine.sagmill": {
+  "sounds": [
+   "enderio:machine/sagmill/tumble"
+  ]
+ },
+ "machine.slicensplice": {
+  "sounds": [
+   "enderio:machine/slicensplice/slicensplice"
+  ]
+ },
+ "telepad.active": {
+  "sounds": [
+   "enderio:telepad/active"
+  ]
+ },
+ "telepad.teleport": {
+  "sounds": [
+   "enderio:telepad/teleport1",
+   "enderio:telepad/teleport2"
+  ]
+ },
+ "machine.soulbinder": {
+  "sounds": [
+   "enderio:machine/soul/grind"
+  ]
+ }
+}

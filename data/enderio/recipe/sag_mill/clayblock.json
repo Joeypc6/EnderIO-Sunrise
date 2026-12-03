@@ -1,0 +1,23 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2400,
+ "bonus": "multiply_output",
+ "input": "minecraft:clay",
+ "outputs": [
+  {
+   "item": "minecraft:clay_ball",
+   "count": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:clay_ball",
+   "count": 1,
+   "chance": 0.1
+  },
+  {
+   "item": "enderio:silicon",
+   "count": 2,
+   "chance": 0.8
+  }
+ ]
+}

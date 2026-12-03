@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "AAA",
+  " A "
+ ],
+ "key": {
+  "A": "#c:ingots/redstone_alloy"
+ },
+ "result": {
+  "id": "enderio:redstone_alloy_grinding_ball",
+  "count": 24
+ }
+}

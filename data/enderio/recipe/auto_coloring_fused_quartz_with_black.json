@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BAA",
+  "AAA"
+ ],
+ "key": {
+  "A": "#enderio:fused_quartz",
+  "B": "#c:dyes/black"
+ },
+ "result": {
+  "id": "enderio:fused_quartz_black",
+  "count": 8
+ }
+}

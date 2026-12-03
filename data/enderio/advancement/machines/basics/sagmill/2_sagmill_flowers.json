@@ -1,0 +1,34 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.sagmill.2_sagmill_flowers.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.sagmill.2_sagmill_flowers.name"
+  },
+  "icon": {
+   "id": "enderio:plant_matter_green"
+  }
+ },
+ "criteria": {
+  "inv_changed-enderio:item_material": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:plant_matter_green"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "experience": 10
+ },
+ "parent": "enderio:machines/basics/sagmill/1_sagmill_get",
+ "requirements": [
+  [
+   "inv_changed-enderio:item_material"
+  ]
+ ]
+}

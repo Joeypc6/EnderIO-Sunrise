@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:paper",
+  "#c:dyes/black"
+ ],
+ "result": {
+  "id": "enderio:black_paper"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material_melting",
+ "input": "enderio:conductive_iron",
+ "result": {
+  "fluid": "enderio:conductive_iron",
+  "amount": 90
+ },
+ "temperature": 1100
+}

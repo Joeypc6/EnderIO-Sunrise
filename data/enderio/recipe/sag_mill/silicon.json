@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 720,
+ "bonus": "multiply_output",
+ "input": "#c:sands",
+ "outputs": [
+  {
+   "item": "enderio:silicon",
+   "count": 1,
+   "chance": 0.5
+  }
+ ]
+}

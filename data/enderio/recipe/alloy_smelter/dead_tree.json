@@ -1,0 +1,15 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 2000,
+ "experience": 0.05,
+ "inputs": [
+  {
+   "ingredient": "#minecraft:saplings",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "minecraft:dead_bush",
+  "count": 1
+ }
+}

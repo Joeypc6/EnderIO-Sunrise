@@ -1,0 +1,16 @@
+{
+ "type": "enderio:soul_binding",
+ "energy": 25000,
+ "levels": 1,
+ "logic": "none",
+ "souls_mode": "monsters",
+ "souls": [],
+ "input": {
+  "ingredient": "#enderio:grinding_balls/soularium",
+  "count": 1
+ },
+ "output": {
+  "id": "enderio:monster_token",
+  "count": 1
+ }
+}

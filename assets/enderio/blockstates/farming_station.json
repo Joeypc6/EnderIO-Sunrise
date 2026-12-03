@@ -1,0 +1,17 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/farming_station"
+   }
+  },
+  {
+   "when": {
+    "active": "true"
+   },
+   "apply": {
+    "model": "enderio:block/farming_station_1"
+   }
+  }
+ ]
+}

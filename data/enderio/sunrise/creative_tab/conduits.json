@@ -1,0 +1,21 @@
+{
+ "title": "itemGroup.enderio.conduits",
+ "icon": "enderio:item_conduit",
+ "items": [
+  "enderio:conduit_facade",
+  "enderio:hardened_conduit_facade",
+  "enderio:transparent_conduit_facade",
+  "enderio:transparent_hardened_conduit_facade",
+  "enderio:item_conduit",
+  "enderio:fluid_conduit",
+  "enderio:pressurized_fluid_conduit",
+  "enderio:ender_fluid_conduit",
+  "enderio:energy_conduit",
+  "enderio:enhanced_energy_conduit",
+  "enderio:ender_energy_conduit",
+  "enderio:redstone_conduit",
+  "enderio:extract_speed_upgrade",
+  "enderio:extract_speed_downgrade",
+  "enderio:data_conduit"
+ ]
+}

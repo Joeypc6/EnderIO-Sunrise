@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:storage_blocks/crystalline_pink_slime"
+ ],
+ "result": {
+  "id": "enderio:crystalline_pink_slime_ingot",
+  "count": 9
+ }
+}

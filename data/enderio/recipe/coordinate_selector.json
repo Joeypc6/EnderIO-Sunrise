@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  " CA",
+  "  A"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "#c:ender_pearls",
+  "C": "minecraft:compass"
+ },
+ "result": {
+  "id": "enderio:coordinate_selector"
+ }
+}

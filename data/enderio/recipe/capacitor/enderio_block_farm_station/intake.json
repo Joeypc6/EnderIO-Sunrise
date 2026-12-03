@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_farm_station/intake",
+ "base": 400,
+ "scaler": "RANGE"
+}

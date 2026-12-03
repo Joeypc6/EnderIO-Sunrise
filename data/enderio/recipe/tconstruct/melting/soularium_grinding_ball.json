@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:melting",
+ "ingredient": {
+  "item": "enderio:soularium_grinding_ball"
+ },
+ "result": {
+  "fluid": "enderio:soularium",
+  "amount": 18
+ },
+ "temperature": 336,
+ "time": 19
+}

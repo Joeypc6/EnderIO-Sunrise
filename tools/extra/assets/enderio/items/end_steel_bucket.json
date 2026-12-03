@@ -1,0 +1,12 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "enderio:item/molten_bucket",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": 16514227
+   }
+  ]
+ }
+}

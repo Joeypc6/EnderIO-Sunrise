@@ -1,0 +1,30 @@
+{
+ "template": "minecraft:iron_block",
+ "properties": {
+  "hardness": 2.0,
+  "explosion_resistance": 2.0,
+  "sounds": "minecraft:iron_block",
+  "requires_tool": false,
+  "light": 0
+ },
+ "state_properties": {
+  "part": {
+   "type": "enum",
+   "values": [
+    "single",
+    "master",
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ]
+  }
+ },
+ "default_state": {
+  "part": "single"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BCB",
+  "ABA"
+ ],
+ "key": {
+  "A": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "B": "enderio:conduit_binder",
+  "C": "enderio:pulsating_crystal"
+ },
+ "result": {
+  "id": "enderio:travel_anchor"
+ }
+}

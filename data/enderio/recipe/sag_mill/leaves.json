@@ -1,0 +1,23 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 600,
+ "bonus": "multiply_output",
+ "input": "#minecraft:leaves",
+ "outputs": [
+  {
+   "item": "enderio:plant_matter_green",
+   "count": 1,
+   "chance": 0.3
+  },
+  {
+   "item": "enderio:plant_matter_green",
+   "count": 1,
+   "chance": 0.1
+  },
+  {
+   "item": "enderio:plant_matter_brown",
+   "count": 1,
+   "chance": 0.025
+  }
+ ]
+}

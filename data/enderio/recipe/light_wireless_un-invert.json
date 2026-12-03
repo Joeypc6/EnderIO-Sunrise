@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:wireless_light_inverted",
+  "minecraft:redstone_torch"
+ ],
+ "result": {
+  "id": "enderio:wireless_light"
+ }
+}

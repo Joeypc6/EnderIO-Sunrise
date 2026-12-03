@@ -1,0 +1,19 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_table",
+ "cast": {
+  "item": "enderio:grains_of_infinity"
+ },
+ "cast_consumed": true,
+ "cooling_time": 126,
+ "fluid": {
+  "fluid": "tconstruct:molten_iron",
+  "amount": 400
+ },
+ "result": "enderio:iron_gear"
+}

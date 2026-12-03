@@ -1,0 +1,103 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_extension"
+   }
+  },
+  {
+   "when": {
+    "facing": "down"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_extension_1",
+    "x": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "down|north|south|west"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "down|east|north|south"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "down|east|south|west"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "down|east|north|west"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east|north|south|west"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_extension_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_extension_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_extension_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_extension_1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "enderio:block/block_inventory_chest",
+ "textures": {
+  "particle": "enderio:block/block_inventory_chest_big_front",
+  "front": "enderio:block/block_inventory_chest_big_front"
+ }
+}

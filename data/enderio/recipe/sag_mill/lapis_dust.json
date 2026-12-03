@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2400,
+ "bonus": "none",
+ "input": "#c:gems/lapis",
+ "outputs": [
+  {
+   "item": "enderio:powdered_lapis_lazuli",
+   "count": 1,
+   "chance": 1.0
+  }
+ ]
+}

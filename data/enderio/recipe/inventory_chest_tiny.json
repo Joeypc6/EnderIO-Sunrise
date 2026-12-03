@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AB",
+  "AC",
+  "AD"
+ ],
+ "key": {
+  "A": "#c:chests/wooden",
+  "B": "enderio:remote_awareness_upgrade",
+  "C": "enderio:simple_machine_chassis",
+  "D": "enderio:basic_capacitor"
+ },
+ "result": {
+  "id": "enderio:inventory_chest_tiny"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "EFE"
+ ],
+ "key": {
+  "A": "minecraft:bucket",
+  "B": "enderio:fluid_tank",
+  "C": "minecraft:piston",
+  "D": "enderio:machine_chassis",
+  "E": "#c:ingots/electrical_steel",
+  "F": "enderio:dark_steel_bars"
+ },
+ "result": {
+  "id": "enderio:niard"
+ }
+}

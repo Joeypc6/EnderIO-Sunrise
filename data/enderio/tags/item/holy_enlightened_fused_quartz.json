@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  "enderio:holy_enlightened_fused_quartz",
+  "enderio:holy_enlightened_fused_quartz_orange",
+  "enderio:holy_enlightened_fused_quartz_magenta",
+  "enderio:holy_enlightened_fused_quartz_light_blue",
+  "enderio:holy_enlightened_fused_quartz_yellow",
+  "enderio:holy_enlightened_fused_quartz_lime",
+  "enderio:holy_enlightened_fused_quartz_pink",
+  "enderio:holy_enlightened_fused_quartz_gray",
+  "enderio:holy_enlightened_fused_quartz_light_gray",
+  "enderio:holy_enlightened_fused_quartz_cyan",
+  "enderio:holy_enlightened_fused_quartz_purple",
+  "enderio:holy_enlightened_fused_quartz_blue",
+  "enderio:holy_enlightened_fused_quartz_brown",
+  "enderio:holy_enlightened_fused_quartz_green",
+  "enderio:holy_enlightened_fused_quartz_red",
+  "enderio:holy_enlightened_fused_quartz_black"
+ ]
+}

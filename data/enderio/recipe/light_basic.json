@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB"
+ ],
+ "key": {
+  "A": "#c:glass_blocks",
+  "B": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "C": "#c:glowstone"
+ },
+ "result": {
+  "id": "enderio:light"
+ }
+}

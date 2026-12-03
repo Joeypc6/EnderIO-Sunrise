@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 1500,
+ "experience": 0.125,
+ "inputs": [
+  {
+   "ingredient": "#c:dusts/coal",
+   "count": 3
+  },
+  {
+   "ingredient": "#c:eggs",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:organic_black_dye",
+  "count": 1
+ }
+}

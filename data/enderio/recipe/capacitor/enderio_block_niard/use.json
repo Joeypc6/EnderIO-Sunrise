@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_niard/use",
+ "base": 5,
+ "scaler": "POWER"
+}

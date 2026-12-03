@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material_melting",
+ "input": "enderio:energetic_alloy",
+ "result": {
+  "fluid": "enderio:energetic_alloy",
+  "amount": 90
+ },
+ "temperature": 828
+}

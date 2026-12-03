@@ -1,0 +1,5 @@
+{
+ "type": "enderio:combustion_coolant",
+ "fluid": "enderio:vapor_of_levity",
+ "degrees_per_mb": 0.0314
+}

@@ -1,0 +1,19 @@
+{
+ "type": "enderio:alloy_smelting",
+ "energy": 10000,
+ "experience": 0.7,
+ "inputs": [
+  {
+   "ingredient": "#c:ingots/iron",
+   "count": 1
+  },
+  {
+   "ingredient": "#c:ender_pearls",
+   "count": 1
+  }
+ ],
+ "output": {
+  "id": "enderio:pulsating_iron_ingot",
+  "count": 1
+ }
+}

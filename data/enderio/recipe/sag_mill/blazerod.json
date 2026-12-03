@@ -1,0 +1,19 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2400,
+ "bonus": "multiply_output",
+ "input": "minecraft:blaze_rod",
+ "outputs": [
+  {
+   "item": "minecraft:blaze_powder",
+   "count": 4,
+   "chance": 1.0
+  },
+  {
+   "tag": "c:dusts/sulfur",
+   "count": 1,
+   "chance": 0.5,
+   "optional": true
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:blaze_powder",
+ "count": 16,
+ "enchantment": "minecraft:fire_protection",
+ "cost_multiplier": 1.0
+}

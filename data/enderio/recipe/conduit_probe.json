@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A A",
+  "BCB",
+  "BDB"
+ ],
+ "key": {
+  "A": "#c:nuggets/electrical_steel",
+  "B": [
+   "#c:ingots/construction_alloy",
+   "#c:ingots/iron"
+  ],
+  "C": "enderio:yeta_wrench",
+  "D": "#c:dusts/bedrock"
+ },
+ "result": {
+  "id": "enderio:conduit_probe"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ACA",
+  "ABA"
+ ],
+ "key": {
+  "A": "enderio:industrial_insulation",
+  "B": "enderio:guardian_diode",
+  "C": "enderio:soul_machine_chassis"
+ },
+ "result": {
+  "id": "enderio:unsouled_machine_chassis"
+ }
+}

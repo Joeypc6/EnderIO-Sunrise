@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_machine_base/legacy_intake",
+ "base": 80,
+ "scaler": "POWER"
+}

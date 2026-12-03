@@ -1,0 +1,18 @@
+{
+ "type": "enderio:soul_binding",
+ "energy": 100000,
+ "levels": 4,
+ "logic": "none",
+ "souls_mode": "listed",
+ "souls": [
+  "minecraft:witch"
+ ],
+ "input": {
+  "ingredient": "enderio:ender_resonator",
+  "count": 1
+ },
+ "output": {
+  "id": "enderio:sentient_ender",
+  "count": 1
+ }
+}

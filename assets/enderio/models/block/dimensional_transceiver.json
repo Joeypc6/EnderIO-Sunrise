@@ -1,0 +1,6 @@
+{
+ "parent": "enderio:block/transceiver",
+ "textures": {
+  "particle": "enderio:block/block_machine_bottom"
+ }
+}

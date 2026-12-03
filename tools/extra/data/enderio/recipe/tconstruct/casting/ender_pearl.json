@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_table",
+ "cast": {
+  "tag": "tconstruct:casts/multi_use/gem"
+ },
+ "cooling_time": 109,
+ "fluid": {
+  "fluid": "enderio:ender",
+  "amount": 250
+ },
+ "result": "minecraft:ender_pearl"
+}

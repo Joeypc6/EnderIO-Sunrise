@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "A A",
+  "A A"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel"
+ },
+ "result": {
+  "id": "enderio:dark_steel_leggings"
+ }
+}

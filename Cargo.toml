@@ -1,0 +1,9 @@
+[package]
+name = "mod-enderio"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# The pinned SDK provides the mod API and built-in JEI.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
+jei = { path = ".sunrise/sdk/api/builtin/jei", optional = true }

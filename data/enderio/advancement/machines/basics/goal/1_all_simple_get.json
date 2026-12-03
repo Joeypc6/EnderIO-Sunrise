@@ -1,0 +1,65 @@
+{
+ "display": {
+  "description": {
+   "translate": "enderio.advancement.challenge.1_all_simple_get.desc"
+  },
+  "title": {
+   "translate": "enderio.advancement.challenge.1_all_simple_get.name"
+  },
+  "icon": {
+   "id": "enderio:simple_stirling_generator"
+  },
+  "frame": "goal",
+  "hidden": true
+ },
+ "criteria": {
+  "inv_changed-enderio:block_simple_stirling_generator": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:simple_stirling_generator"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:block_simple_sag_mill": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:simple_sag_mill"
+     }
+    ]
+   }
+  },
+  "inv_changed-enderio:block_simple_alloy_smelter": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "enderio:simple_alloy_smelter"
+     }
+    ]
+   }
+  }
+ },
+ "rewards": {
+  "loot": [
+   "enderio:reward"
+  ],
+  "experience": 30
+ },
+ "parent": "enderio:start/2_simple_chassis_get",
+ "requirements": [
+  [
+   "inv_changed-enderio:block_simple_stirling_generator"
+  ],
+  [
+   "inv_changed-enderio:block_simple_sag_mill"
+  ],
+  [
+   "inv_changed-enderio:block_simple_alloy_smelter"
+  ]
+ ]
+}

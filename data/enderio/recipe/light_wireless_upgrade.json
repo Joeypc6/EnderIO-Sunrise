@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "enderio:electric_light",
+  "enderio:ender_resonator"
+ ],
+ "result": {
+  "id": "enderio:wireless_light"
+ }
+}

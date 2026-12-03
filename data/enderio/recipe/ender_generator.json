@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "BCB",
+  "BBB"
+ ],
+ "key": {
+  "A": "#c:ingots/end_steel",
+  "B": "#enderio:fused_quartz",
+  "C": "enderio:ender_resonator"
+ },
+ "result": {
+  "id": "enderio:ender_generator"
+ }
+}

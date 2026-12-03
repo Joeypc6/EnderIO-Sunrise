@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "ABA",
+  " C "
+ ],
+ "key": {
+  "A": "enderio:simple_machine_parts",
+  "B": "#c:chests/wooden",
+  "C": "enderio:inventory_chest_tiny"
+ },
+ "result": {
+  "id": "enderio:inventory_chest_small"
+ }
+}

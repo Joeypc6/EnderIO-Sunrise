@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/solar_north_west_border",
+ "textures": {
+  "particle": "enderio:block/block_machine_bottom",
+  "bottom": "enderio:block/block_machine_bottom",
+  "side": "enderio:block/solar_panel_advanced_side",
+  "top": "enderio:block/solar_panel_advanced_top"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "ABA",
+  "CCC"
+ ],
+ "key": {
+  "A": "#c:ingots/dark_steel",
+  "B": "minecraft:diamond_hoe",
+  "C": "#c:nuggets/dark_steel"
+ },
+ "result": {
+  "id": "enderio:dark_steel_backhoe"
+ }
+}

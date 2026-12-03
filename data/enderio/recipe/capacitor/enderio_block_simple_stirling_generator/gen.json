@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:block_simple_stirling_generator/gen",
+ "base": 30,
+ "scaler": "FIXED"
+}

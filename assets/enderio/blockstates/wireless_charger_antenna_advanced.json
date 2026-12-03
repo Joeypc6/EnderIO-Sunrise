@@ -1,0 +1,97 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced"
+   }
+  },
+  {
+   "when": {
+    "up": "dish"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "east": "dish"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "dish"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "north": "dish"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "dish"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_1"
+   }
+  },
+  {
+   "when": {
+    "south": "connector"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_5"
+   }
+  },
+  {
+   "when": {
+    "north": "connector"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "connector"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "connector"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "connector"
+   },
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_advanced_5",
+    "x": 90
+   }
+  }
+ ]
+}

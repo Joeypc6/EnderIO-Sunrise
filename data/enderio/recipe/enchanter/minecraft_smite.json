@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "minecraft:rotten_flesh",
+ "count": 12,
+ "enchantment": "minecraft:smite",
+ "cost_multiplier": 1.0
+}

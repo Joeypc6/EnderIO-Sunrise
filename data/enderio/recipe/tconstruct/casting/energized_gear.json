@@ -1,0 +1,19 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:casting_table",
+ "cast": {
+  "item": "enderio:iron_gear"
+ },
+ "cast_consumed": true,
+ "cooling_time": 57,
+ "fluid": {
+  "fluid": "enderio:energetic_alloy",
+  "amount": 80
+ },
+ "result": "enderio:energized_gear"
+}

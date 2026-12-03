@@ -1,0 +1,54 @@
+{
+ "variants": {
+  "face=down,powered=false": {
+   "model": "enderio:block/electric_light"
+  },
+  "face=down,powered=true": {
+   "model": "enderio:block/light"
+  },
+  "face=up,powered=false": {
+   "model": "enderio:block/electric_light",
+   "x": 180
+  },
+  "face=up,powered=true": {
+   "model": "enderio:block/light",
+   "x": 180
+  },
+  "face=north,powered=false": {
+   "model": "enderio:block/electric_light",
+   "x": 270
+  },
+  "face=north,powered=true": {
+   "model": "enderio:block/light",
+   "x": 270
+  },
+  "face=south,powered=false": {
+   "model": "enderio:block/electric_light",
+   "x": 90
+  },
+  "face=south,powered=true": {
+   "model": "enderio:block/light",
+   "x": 90
+  },
+  "face=west,powered=false": {
+   "model": "enderio:block/electric_light",
+   "x": 90,
+   "y": 90
+  },
+  "face=west,powered=true": {
+   "model": "enderio:block/light",
+   "x": 90,
+   "y": 90
+  },
+  "face=east,powered=false": {
+   "model": "enderio:block/electric_light",
+   "x": 270,
+   "y": 90
+  },
+  "face=east,powered=true": {
+   "model": "enderio:block/light",
+   "x": 270,
+   "y": 90
+  }
+ }
+}

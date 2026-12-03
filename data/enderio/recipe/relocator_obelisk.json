@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "ABA",
+  " C "
+ ],
+ "key": {
+  "A": "minecraft:prismarine",
+  "B": "enderio:aversion_obelisk",
+  "C": "#c:gears/vibrant"
+ },
+ "result": {
+  "id": "enderio:relocator_obelisk"
+ }
+}

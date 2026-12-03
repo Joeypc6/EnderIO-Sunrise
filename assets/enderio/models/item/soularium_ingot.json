@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "enderio:item/item_alloy_ingot_soularium"
+ }
+}

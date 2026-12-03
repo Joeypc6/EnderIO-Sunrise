@@ -1,0 +1,28 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2000,
+ "bonus": "multiply_output",
+ "input": "#c:crops/sugar_cane",
+ "outputs": [
+  {
+   "item": "minecraft:sugar",
+   "count": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:sugar",
+   "count": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "minecraft:sugar",
+   "count": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "enderio:plant_matter_green",
+   "count": 1,
+   "chance": 0.1
+  }
+ ]
+}

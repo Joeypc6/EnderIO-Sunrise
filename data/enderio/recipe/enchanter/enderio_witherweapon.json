@@ -1,0 +1,7 @@
+{
+ "type": "enderio:enchanting",
+ "input": "enderio:withering_powder",
+ "count": 4,
+ "enchantment": "enderio:witherweapon",
+ "cost_multiplier": 1.0
+}

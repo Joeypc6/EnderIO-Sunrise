@@ -1,0 +1,13 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 2800,
+ "bonus": "none",
+ "input": "minecraft:chiseled_stone_bricks",
+ "outputs": [
+  {
+   "tag": "c:cobblestones",
+   "count": 1,
+   "chance": 1.0
+  }
+ ]
+}

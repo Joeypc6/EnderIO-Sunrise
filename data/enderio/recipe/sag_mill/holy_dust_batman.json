@@ -1,0 +1,23 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 5000,
+ "bonus": "multiply_output",
+ "input": "enderio:clayed_glowstone",
+ "outputs": [
+  {
+   "item": "enderio:holier_fog",
+   "count": 1,
+   "chance": 0.8
+  },
+  {
+   "tag": "c:dusts/glowstone",
+   "count": 1,
+   "chance": 0.1
+  },
+  {
+   "item": "minecraft:clay_ball",
+   "count": 1,
+   "chance": 0.1
+  }
+ ]
+}

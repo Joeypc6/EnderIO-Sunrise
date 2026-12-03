@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "ABA",
+  "BCB"
+ ],
+ "key": {
+  "A": "enderio:enhanced_machine_parts",
+  "B": "#c:chests/wooden",
+  "C": "enderio:inventory_chest_enormous"
+ },
+ "result": {
+  "id": "enderio:inventory_chest_warehouse"
+ }
+}

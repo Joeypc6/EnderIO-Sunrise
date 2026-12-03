@@ -1,0 +1,11 @@
+{
+ "parent": "enderio:block/machine_simple",
+ "textures": {
+  "particle": "enderio:block/block_slice_and_splice_front_on",
+  "top": "enderio:block/block_soul_machine_top",
+  "bottom": "enderio:block/block_soul_machine_bottom",
+  "side": "enderio:block/block_soul_machine_side",
+  "back": "enderio:block/block_soul_machine_back",
+  "front": "enderio:block/block_slice_and_splice_front_on"
+ }
+}

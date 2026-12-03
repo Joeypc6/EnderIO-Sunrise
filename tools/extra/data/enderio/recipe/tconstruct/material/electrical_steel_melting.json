@@ -1,0 +1,15 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material_melting",
+ "input": "enderio:electrical_steel",
+ "result": {
+  "fluid": "enderio:electrical_steel",
+  "amount": 90
+ },
+ "temperature": 1175
+}

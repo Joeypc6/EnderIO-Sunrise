@@ -1,0 +1,28 @@
+{
+ "type": "enderio:sag_milling",
+ "energy": 30000,
+ "bonus": "chance_only",
+ "input": "enderio:double_compressed_infinity_block",
+ "outputs": [
+  {
+   "item": "enderio:compressed_infinity_block",
+   "count": 9,
+   "chance": 1.0
+  },
+  {
+   "item": "enderio:infinity_block",
+   "count": 1,
+   "chance": 0.05
+  },
+  {
+   "item": "enderio:grains_of_infinity",
+   "count": 1,
+   "chance": 0.1
+  },
+  {
+   "item": "enderio:infinity_fog",
+   "count": 1,
+   "chance": 0.2
+  }
+ ]
+}

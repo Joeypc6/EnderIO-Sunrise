@@ -1,0 +1,9 @@
+{
+ "parent": "enderio:block/hollow_cube",
+ "textures": {
+  "particle": "enderio:item/item_machine_chassi",
+  "bottom": "enderio:item/item_machine_chassi",
+  "top": "enderio:item/item_machine_chassi",
+  "side": "enderio:item/item_machine_chassi"
+ }
+}

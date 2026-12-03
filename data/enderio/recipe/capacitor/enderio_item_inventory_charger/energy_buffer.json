@@ -1,0 +1,6 @@
+{
+ "type": "enderio:capacitor",
+ "key": "enderio:item_inventory_charger/energy_buffer",
+ "base": 5000000,
+ "scaler": "idx(1)0:1:1.5:2.5:5"
+}

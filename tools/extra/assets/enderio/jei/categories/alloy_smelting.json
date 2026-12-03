@@ -1,0 +1,16 @@
+{
+  "id": "enderio:alloy_smelting",
+  "title": "tile.block_alloy_smelter.name",
+  "icon": "enderio:alloy_smelter",
+  "catalysts": ["enderio:simple_alloy_smelter", "enderio:alloy_smelter", "enderio:enhanced_alloy_smelter"],
+  "recipe_type": "enderio:alloy_smelting",
+  "size": [82, 78],
+  "background": {"sprite": "enderio:gui/40/alloy_smelter_auto", "uv": [45, 3, 82, 78]},
+  "slots": [
+    {"x": 9, "y": 14, "role": "input", "path": "inputs[0]"},
+    {"x": 34, "y": 4, "role": "input", "path": "inputs[1]"},
+    {"x": 58, "y": 14, "role": "input", "path": "inputs[2]"},
+    {"x": 34, "y": 54, "role": "output", "path": "output"}
+  ],
+  "texts": [{"x": 0, "y": 70, "text": "%s µI", "args": ["energy"], "needs": "energy", "color": 4282400832}]
+}

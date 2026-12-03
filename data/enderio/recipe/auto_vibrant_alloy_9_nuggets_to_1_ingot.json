@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#c:nuggets/vibrant_alloy",
+  "#c:nuggets/vibrant_alloy",
+  "#c:nuggets/vibrant_alloy",
+  "#c:nuggets/vibrant_alloy",
+  "#c:nuggets/vibrant_alloy",
+  "#c:nuggets/vibrant_alloy",
+  "#c:nuggets/vibrant_alloy",
+  "#c:nuggets/vibrant_alloy",
+  "#c:nuggets/vibrant_alloy"
+ ],
+ "result": {
+  "id": "enderio:vibrant_alloy_ingot"
+ }
+}

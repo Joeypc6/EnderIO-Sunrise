@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CDC",
+  "AEA"
+ ],
+ "key": {
+  "A": "#c:ingots/electrical_steel",
+  "B": "enderio:remote_awareness_upgrade",
+  "C": "#c:ingots/redstone_alloy",
+  "D": "enderio:machine_chassis",
+  "E": "minecraft:comparator"
+ },
+ "result": {
+  "id": "enderio:inventory_panel_sensor"
+ }
+}

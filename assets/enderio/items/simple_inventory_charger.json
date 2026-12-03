@@ -1,0 +1,6 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "enderio:item/simple_inventory_charger"
+ }
+}

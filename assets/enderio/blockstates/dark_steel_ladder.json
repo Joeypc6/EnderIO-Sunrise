@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "enderio:block/dark_steel_ladder",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "enderio:block/dark_steel_ladder"
+  },
+  "facing=west": {
+   "model": "enderio:block/dark_steel_ladder",
+   "y": 90
+  },
+  "facing=east": {
+   "model": "enderio:block/dark_steel_ladder",
+   "y": 270
+  }
+ }
+}

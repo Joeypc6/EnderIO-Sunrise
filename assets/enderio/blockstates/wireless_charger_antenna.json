@@ -1,0 +1,38 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna"
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2",
+    "x": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "enderio:block/wireless_charger_antenna_2"
+   }
+  }
+ ]
+}

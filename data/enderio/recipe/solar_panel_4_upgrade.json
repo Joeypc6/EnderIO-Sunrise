@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "ACA",
+  "DED"
+ ],
+ "key": {
+  "A": "#c:ingots/vibrant_alloy",
+  "B": "#enderio:dark_fused_quartz",
+  "C": "#c:glowstone",
+  "D": "enderio:double_layer_capacitor",
+  "E": "enderio:advanced_solar_panel"
+ },
+ "result": {
+  "id": "enderio:vibrant_solar_panel"
+ }
+}

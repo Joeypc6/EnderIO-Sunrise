@@ -1,0 +1,32 @@
+{
+ "template": "minecraft:structure_void",
+ "properties": {
+  "hardness": 0.0,
+  "explosion_resistance": 0.0,
+  "sounds": "minecraft:white_wool",
+  "requires_tool": false,
+  "light": 0
+ },
+ "state_properties": {
+  "age": {
+   "type": "enum",
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  "harmless": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "age": "0",
+  "harmless": "false"
+ }
+}

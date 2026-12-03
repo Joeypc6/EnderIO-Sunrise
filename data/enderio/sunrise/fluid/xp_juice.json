@@ -1,0 +1,7 @@
+{
+ "sprite": "enderio:block/fluid_xpjuice_still",
+ "world": {
+  "tick_delay": 5,
+  "bucket": true
+ }
+}

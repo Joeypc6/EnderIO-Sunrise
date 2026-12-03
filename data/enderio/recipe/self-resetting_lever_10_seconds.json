@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:lever",
+  "#c:dusts/redstone",
+  "#c:dusts/redstone"
+ ],
+ "result": {
+  "id": "enderio:resetting_lever_ten"
+ }
+}
