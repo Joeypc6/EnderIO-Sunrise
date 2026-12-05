@@ -2,7 +2,7 @@
 
 Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595dff31), which is not yet in this repository: the source here is the earlier 814d486 line. Statuses come from the code and from 13 in-game test rounds (their log, `TESTS-INGAME.md`, comes with that branch): Same needs in-game evidence; code that is ported but not yet checked in game is Untested.
 
-**Parity: 16% (25 of 150 rows Same).**
+**Parity: 16% (24 of 149 rows Same).**
 
 | Status | Rows |
 |---|---|
