@@ -1,22 +1,73 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ender IO</title><link rel="icon" href="images/icon.png">
-<meta name="description" content="Machines, conduits and capacitor banks from Ender IO 1.12.2.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://joeypc6.github.io/mod-theme.css">
-<style>.hero{background-image:none}</style></head><body>
-<nav><div class="wrap"><b><img src="images/icon.png" alt="">Ender IO</b>
-<a href="#features">Features</a><a href="#gallery">Screenshots</a><a href="#perf">Performance</a><a href="#about">About</a><a href="https://github.com/Joeypc6/EnderIO-Sunrise">GitHub</a></div></nav>
-<header class="hero band"><div class="wrap">
-<span class="tag">Development preview</span>
-<h1>Ender IO</h1><p class="lede">Machines, conduits and capacitor banks from Ender IO 1.12.2.</p>
-<div class="cta"><a class="btn main" href="https://github.com/Joeypc6/EnderIO-Sunrise">Source on GitHub</a><a class="btn ghost" href="https://github.com/SleepyTrousers/EnderIO">Original mod</a><a class="btn ghost" href="https://playsunrise.net">Get Sunrise</a></div>
-</div></header>
-<section class="band" id="features"><div class="wrap"><h2>What it adds</h2><div class="feat"><div class="card"><h3>Machines</h3><p>Alloy smelters, SAG mills, fluid tanks, chargers and other machines with configurable sides.</p></div><div class="card"><h3>Power</h3><p>Generators and capacitor banks that join together.</p></div><div class="card"><h3>Conduits</h3><p>Energy, item, fluid and redstone conduits share one bundle, with filters and facades.</p></div></div></div></section>
-<section class="band" id="gallery"><div class="wrap"><h2>Screenshots</h2><p class="note">Public in-game screenshots are pending.</p></div></section>
-<section class="band" id="release-compatibility"><div class="wrap" style="max-width:1240px"><div style="max-width:760px"><h2>Release compatibility</h2><p class="note">Development source for Sunrise Dev 814d486. Some blocks and integrations are still being ported. No downloadable release is available yet.</p></div></div></section>
-<section class="band" id="perf"><div class="wrap" style="max-width:1240px"><div style="max-width:760px"><h2>Performance</h2><p class="note">A verified benchmark for this preview is pending.</p></div></div></section>
-<section class="band" id="about"><div class="wrap prose"><h2>About</h2><p>Based on Ender IO 5.3.72 by the Ender IO team. See NOTICE for asset credits and licensing.</p></div></section>
-<footer class="band"><div class="wrap"><span>Ender IO for Sunrise by Joeypc6</span><span><a href="https://github.com/Joeypc6/EnderIO-Sunrise">GitHub</a> · built for <a href="https://playsunrise.net">Sunrise</a> · <a href="/">All Sunrise ports</a></span></div></footer>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Machines, conduits and capacitor banks from Ender IO 1.12, on Sunrise.">
+  <title>Ender IO for Sunrise</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/mod-theme.css">
+</head>
+<body>
+  <nav><div class="wrap">
+    <b><img src="images/icon.png" alt="">Ender IO</b>
+    <a href="#features">Features</a>
+    <a href="#performance">Performance</a>
+    <a href="#known-issues">Known issues</a>
+    <a href="#about">About</a>
+    <a href="#all-ports">All Sunrise ports</a>
+  </div></nav>
+  <main>
+    <header class="hero band"><div class="wrap">
+      <span class="tag">Work in progress</span>
+      <h1>Ender IO</h1>
+      <p class="lede">Machines, conduits and capacitor banks from Ender IO 5.3.72 (Minecraft 1.12.2), as one native Sunrise mod.</p>
+      <p>Parity: 16% of the Java mod (audited 2026-12-05). <a href="https://github.com/Joeypc6/EnderIO-Sunrise/blob/main/PARITY.md">See PARITY.md</a>: most features are ported but not yet checked in game, and those count as untested.</p>
+      <div class="cta">
+        <a class="btn main" href="https://github.com/SleepyTrousers/EnderIO">Upstream on GitHub</a>
+        <a class="btn ghost" href="https://playsunrise.net">Get Sunrise</a>
+      </div>
+    </div></header>
+    <section class="band" id="features"><div class="wrap">
+      <h2>Features</h2>
+      <div class="feat">
+        <div class="card"><h3>Machines</h3><p>Alloy smelters, SAG mills, the vat, Slice'n'Splice, soul binder, painter, enchanter, spawners, farming station and more, with capacitors, side IO and redstone modes.</p></div>
+        <div class="card"><h3>Power and conduits</h3><p>Stirling, combustion and zombie generators, capacitor banks that join, and energy, item, fluid, redstone, data and ME conduits in one bundle.</p></div>
+        <div class="card"><h3>Dark Steel</h3><p>Dark and End Steel tools and armour with their upgrades, travel, the electromagnet and the inventory panel system.</p></div>
+      </div>
+    </div></section>
+    <section class="band" id="performance"><div class="wrap prose">
+      <h2>Performance</h2>
+      <p>35 Ender IO machines and banks, mostly idle: about 0.9 ms per server tick and 0.14 ms per frame. That's measured by removing the blocks in the same game session (Sunrise main 54595dff31, Windows, Intel i9-10850K, 2026-11-29). It's above our 0.1 ms target and is being worked on.</p>
+    </div></section>
+    <section id="known-issues" class="band"><div class="wrap prose"><h2>Known issues</h2>
+      <ul>
+        <li><b>dimensional transceiver</b> (engine-blocked): neighbours' tank details not reported: no API.</li>
+        <li><b>powered spawner</b> (engine-blocked): works in code; the mob turning inside isn't drawn: <a href="https://github.com/sunrise-org/sunrise/issues/5275">sunrise#5275</a>.</li>
+        <li><b>attractor obelisk</b> (engine-blocked): slimes can't be steered: <a href="https://github.com/sunrise-org/sunrise/issues/6124">sunrise#6124</a>.</li>
+        <li><b>fused glass / quartz families (16 colours each, holy/unholy/pasture)</b> (differs): dark variants don't block all light (no light-opacity API).</li>
+        <li><b>painted blocks (stairs, slabs, fences, walls, plates, sand, glowstone...)</b> (engine-blocked): paint drawn by the block, not as the paint's model: <a href="https://github.com/sunrise-org/sunrise/issues/5081">sunrise#5081</a>, <a href="https://github.com/sunrise-org/sunrise/issues/1106">sunrise#1106</a>.</li>
+        <li><b>conduit facades / hardened facades</b> (engine-blocked): same as painted blocks: <a href="https://github.com/sunrise-org/sunrise/issues/5081">sunrise#5081</a>, <a href="https://github.com/sunrise-org/sunrise/issues/1106">sunrise#1106</a>.</li>
+        <li><b>infinity blocks, fog</b> (differs): rain handling and climbing speed hooks missing (no API).</li>
+        <li><b>Ender IO fluids (13 molten, glowgas, nutrients...)</b> (differs): no light level on fluids; flow direction of light fluids not reproduced (no API).</li>
+        <li><b>inventory panel remotes (3)</b> (differs): the ender remote doesn't open across dimensions (no API).</li>
+        <li><b>579 Java config values</b> (differs): 443 read on port/batch2, 34 more on port/config-keys; 102 have no 26.x meaning or need APIs (listed in the agent report).</li>
+        <li><b>right-click place with a tool, slot-zero places eight</b> (engine-blocked): no API to use another hotbar item from a tool.</li>
+        <li><b>JEI energy ingredient, block scenes</b> (differs): shown as text and icons (JEI-Sunrise has no custom ingredient type).</li>
+        <li><b>Tinkers' Construct: materials, modifiers</b> (differs): registered through tconstruct::api; six TiC 1.12 traits are empty shells.</li>
+        <li><b>35 machines idle</b> (differs): about 0.9 ms per server tick and 0.14 ms per frame, over the 0.1 ms target.</li>
+      </ul>
+    </div></section>
+    <section class="band" id="about"><div class="wrap prose">
+      <h2>About</h2>
+      <p>A port of Ender IO 5.3.72 by the Ender IO team (CrazyPants, tterrag, HenryLoenwind and contributors, public domain) to Sunrise, Minecraft Java 26.3. It targets Sunrise main 54595dff31; a move to Sunrise 814d486 is under way. There is no public download yet. Optional integrations: JEI, Jade, GuideME, AE2 and Tinkers' Construct.</p>
+    </div></section>
+  </main>
+  <footer class="band" id="all-ports"><div class="wrap">
+    <span>Ender IO for Sunrise by Joeypc6</span>
+    <span><a href="/">All Sunrise ports</a> · Built for <a href="https://playsunrise.net">Sunrise</a></span>
+  </div></footer>
+</body>
+</html>
