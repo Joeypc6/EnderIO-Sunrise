@@ -10,32 +10,56 @@
 //!   blacklist; every 20 game ticks it uses 1 µI (`energyUsePerSecond`).
 //! - The creative tab has it empty and full.
 //!
-//! Not ported: the Baubles slot (no accessory slots in 26.3), the toggle key (the client keybinds group) and the
-//! magnet drawn on the player (MagnetLayer). TODO(sunrise): a player render layer that draws an item on the body.
+//! The toggle key is `keys.rs`; the server finds the magnet itself (`toggle_from_client`).
+//!
+//! Not ported: the Baubles slot (no accessory slots in 26.3). The magnet drawn on the player (MagnetLayer) is in
+//! `layers.rs`, for the magnet that works in the Baubles slot's stead.
 //! The pull runs on the server only (Java moved the items on the client too, for smoothness); an item that reaches
 //! the player within 1.25 blocks is picked up by vanilla's own touch (Java called onCollideWithPlayer at once).
 
+use crate::config::{self, k};
 use crate::util::*;
 use mod_api::*;
 
 pub(crate) const MAGNET: &str = "enderio:electromagnet";
-/// ItemConfig.magnetPowerCapacity.
-pub(crate) const CAPACITY: i32 = 100_000;
+/// ItemConfig.magnetPowerCapacity (`items.magnet.energyCapacity`).
+pub(crate) fn capacity() -> i32 {
+    config::i32(k::MAGNET_ENERGY_CAPACITY)
+}
 /// AbstractPoweredItem's maxInput: capacity / 100.
-pub(crate) const MAX_INPUT: i32 = CAPACITY / 100;
+pub(crate) fn max_input() -> i32 {
+    capacity() / 100
+}
 /// ItemConfig.magnetPowerUsePerSecond.
-pub(crate) const USE_PER_SECOND: i32 = 1;
+pub(crate) fn use_per_second() -> i32 {
+    config::i32(k::MAGNET_ENERGY_USE_PER_SECOND)
+}
 /// ItemConfig.magnetRange.
-pub(crate) const RANGE: f64 = 5.0;
-/// ItemConfig.magnetMaxItems.
-pub(crate) const MAX_ITEMS: i32 = 20;
+pub(crate) fn range() -> f64 {
+    f64::from(config::i32(k::MAGNET_RANGE))
+}
+/// ItemConfig.magnetMaxItems (-1: unlimited).
+pub(crate) fn max_items() -> i32 {
+    config::i32(k::MAGNET_ITEM_LIMIT)
+}
 /// MagnetController.collisionDistanceSq.
 const COLLISION_SQ: f64 = 1.5625;
 const SPEED: f64 = 0.035;
 const SPEED4: f64 = 0.14;
-/// ItemConfig.magnetBlacklist: Applied Energistics' crystal seeds and Botania's livingrock and mana tablet; none of
-/// them exist on Sunrise under those ids, the AE2 port's seeds stand in.
-const BLACKLIST: [&str; 3] = ["ae2:certus_crystal_seed", "ae2:fluix_crystal_seed", "ae2:nether_quartz_seed"];
+/// ItemConfig.magnetBlacklist: Java's entries (`modid:name`, an optional `item:` prefix and `:meta` suffix). Applied
+/// Energistics' `crystal_seed` and Botania's items don't exist on Sunrise under those ids; the AE2 port's seeds stand
+/// in for the crystal seed.
+pub(crate) fn blacklisted(id: &str, list: &[String]) -> bool {
+    list.iter().any(|entry| {
+        let e = entry.strip_prefix("item:").unwrap_or(entry);
+        let mut parts = e.split(':');
+        let name = match (parts.next(), parts.next()) {
+            (Some(m), Some(n)) => format!("{m}:{n}"),
+            _ => return false,
+        };
+        name == id || (name == "appliedenergistics2:crystal_seed" && matches!(id, "ae2:certus_crystal_seed" | "ae2:fluix_crystal_seed" | "ae2:nether_quartz_seed"))
+    })
+}
 
 const ENERGY: &str = "energy";
 const ACTIVE: &str = "magnetActive";
@@ -50,12 +74,12 @@ pub(crate) fn register(r: &mut dyn Registrar) {
 }
 
 pub(crate) fn energy_of(s: &ItemStack) -> i32 {
-    custom_data(s).map_or(0, |c| gi(&c, ENERGY, 0)).clamp(0, CAPACITY)
+    custom_data(s).map_or(0, |c| gi(&c, ENERGY, 0)).clamp(0, capacity())
 }
 
 fn set_energy(s: &mut ItemStack, v: i32) {
     let mut c = custom_data(s).unwrap_or_default();
-    si(&mut c, ENERGY, v.clamp(0, CAPACITY));
+    si(&mut c, ENERGY, v.clamp(0, capacity()));
     set_custom_data(s, c);
 }
 
@@ -73,7 +97,7 @@ fn set_active(s: &mut ItemStack, on: bool) {
 /// ItemMagnet.hasPower: at least a second's use stored.
 pub(crate) fn has_power(s: &ItemStack) -> bool {
     let e = energy_of(s);
-    e > 0 && e >= USE_PER_SECOND
+    e > 0 && e >= use_per_second()
 }
 
 /// How a magnet moves one entity this tick: `None` when it is close enough to be picked up, else its new velocity
@@ -102,14 +126,14 @@ impl EnergyHandler for MagnetEnergy {
     }
 
     fn capacity(&self, host: &mut dyn ServerHost) -> u32 {
-        self.read(host).map_or(0, |_| CAPACITY as u32)
+        self.read(host).map_or(0, |_| capacity() as u32)
     }
 
     /// AbstractPoweredItem.receiveEnergy: min(room, maxInput, offered).
     fn insert(&self, host: &mut dyn ServerHost, tx: &TransactionContext, amount: u32) -> Result<u32, TransactionError<Overanswered>> {
         let Some(s) = self.read(host) else { return Ok(0) };
         let have = energy_of(&s);
-        let k = (amount.min(i32::MAX as u32) as i32).min(MAX_INPUT).min(CAPACITY - have).max(0);
+        let k = (amount.min(i32::MAX as u32) as i32).min(max_input()).min(capacity() - have).max(0);
         if k == 0 {
             return Ok(0);
         }
@@ -125,8 +149,9 @@ impl EnergyHandler for MagnetEnergy {
 }
 
 /// MagnetController.getMagnet(player, true): the hotbar's first active, powered magnet, else the off hand's.
-fn active_magnet(host: &mut dyn ServerHost, player: u128) -> Option<(ItemPlace, ItemStack)> {
-    for slot in (0..9).chain([-106]) {
+pub(crate) fn active_magnet(host: &mut dyn ServerHost, player: u128) -> Option<(ItemPlace, ItemStack)> {
+    let end = if config::bool(k::MAGNET_ALLOW_IN_MAIN_INVENTORY) { 36 } else { 9 };
+    for slot in (0..end).chain([-106]) {
         let place = ItemPlace::PlayerSlot { player, slot };
         if let Some(s) = place.with_stack(host, |s| s.project()).flatten()
             && is_active(&s)
@@ -136,6 +161,23 @@ fn active_magnet(host: &mut dyn ServerHost, player: u128) -> Option<(ItemPlace, 
         }
     }
     None
+}
+
+/// PacketMagnetState from KeyTracker.MagnetAction: the first magnet in the hotbar (else the off hand) is switched on or
+/// off. Java sent the slot and the state; the server finds the magnet itself here, so a client cannot name a slot.
+pub(crate) fn toggle_from_client(host: &mut dyn ServerHost, p: PlayerRef) {
+    let Some(uuid) = p.entity().uuid(host) else { return };
+    for slot in (0..9).chain([-106]) {
+        let place = ItemPlace::PlayerSlot { player: uuid, slot };
+        let Some(mut s) = place.with_stack(host, |s| s.project()).flatten() else { continue };
+        if sid(&s) != MAGNET {
+            continue;
+        }
+        let on = !is_active(&s);
+        set_active(&mut s, on);
+        let _ = host.transaction(|host, tx| if place.exchange(host, tx, &ItemResource::of(&s), 1) == Ok(1) { Ok(()) } else { Err(()) });
+        return;
+    }
 }
 
 /// MagnetController.onPlayerTick (server side).
@@ -151,7 +193,7 @@ pub(crate) fn player_tick(host: &mut dyn ServerHost, p: PlayerRef) {
     hoover(host, level, at);
     if level.game_time(&*host).unwrap_or(1) % 20 == 0 {
         let mut s = stack;
-        let left = energy_of(&s) - USE_PER_SECOND;
+        let left = energy_of(&s) - use_per_second();
         set_energy(&mut s, left);
         let _ = host.transaction(|host, tx| if place.exchange(host, tx, &ItemResource::of(&s), 1) == Ok(1) { Ok(()) } else { Err(()) });
     }
@@ -160,18 +202,20 @@ pub(crate) fn player_tick(host: &mut dyn ServerHost, p: PlayerRef) {
 /// MagnetController.doHoover: the items and orbs in the box round the player, pulled to it.
 fn hoover(host: &mut dyn ServerHost, level: LevelRef, at: [f64; 3]) {
     let mut found = Vec::new();
-    let _ = level.visit_entities_in(&*host, [at[0] - RANGE, at[1] - RANGE, at[2] - RANGE], [at[0] + RANGE, at[1] + RANGE, at[2] + RANGE], &mut |en| {
+    let r = range();
+    let blacklist = config::list(k::MAGNET_BLACKLIST);
+    let _ = level.visit_entities_in(&*host, [at[0] - r, at[1] - r, at[2] - r], [at[0] + r, at[1] + r, at[2] + r], &mut |en| {
         found.push(en);
         std::ops::ControlFlow::Continue(())
     });
-    let mut remaining = MAX_ITEMS;
+    let mut remaining = max_items();
     let mut picked = Vec::new();
     for en in found {
         if en.is_alive(&*host) != Some(true) || crate::vacuum::is_reserved(en.id()) {
             continue;
         }
         let valid = if let Some(item) = host.item_entity(en) {
-            item.with_stack(&*host, |v| v.project()).flatten().is_some_and(|s| !BLACKLIST.contains(&sid(&s)))
+            item.with_stack(&*host, |v| v.project()).flatten().is_some_and(|s| !blacklisted(sid(&s), &blacklist))
         } else {
             en.kind(&*host).and_then(|k| k.id(&*host).map(|n| n.as_str() == "minecraft:experience_orb")).unwrap_or(false)
         };
@@ -180,10 +224,12 @@ fn hoover(host: &mut dyn ServerHost, level: LevelRef, at: [f64; 3]) {
         }
         picked.push(en);
         // `if (itemsRemaining-- <= 0) return`.
-        if remaining <= 0 {
-            break;
+        if max_items() >= 0 {
+            if remaining <= 0 {
+                break;
+            }
+            remaining -= 1;
         }
-        remaining -= 1;
     }
     // EntityPlayer.eyeHeight (1.62) x 0.75.
     let target = [at[0], at[1] + 1.62 * 0.75, at[2]];
@@ -223,10 +269,10 @@ impl ItemPart for Magnet {
     /// PowerBarOverlayRenderHelper: the energy bar.
     fn item_bar(&self, _host: &dyn ClientHost, event: &mut ItemBarEvent<'_>) {
         let e = energy_of(event.stack);
-        let f = (e as f32 / CAPACITY as f32).clamp(0.0, 1.0);
+        let f = (e as f32 / capacity() as f32).clamp(0.0, 1.0);
         let r = ((1.0 - f) * 255.0) as u32;
         let g = (f * 255.0) as u32;
-        *event.bar = Some((((13.0 * f64::from(e) / f64::from(CAPACITY)).round() as i32).clamp(0, 13), 0xFF00_0000 | (r << 16) | (g << 8)));
+        *event.bar = Some((((13.0 * f64::from(e) / f64::from(capacity())).round() as i32).clamp(0, 13), 0xFF00_0000 | (r << 16) | (g << 8)));
     }
 }
 
@@ -235,7 +281,7 @@ pub(crate) fn tooltip(host: &dyn ClientHost, stack: &ItemStack, lines: &mut Vec<
     if sid(stack) != MAGNET {
         return;
     }
-    let line = format!("{} / {}", crate::machine::commas(i64::from(energy_of(stack))), crate::machine::lang_power(host, i64::from(CAPACITY)));
+    let line = format!("{} / {}", crate::machine::commas(i64::from(energy_of(stack))), crate::machine::lang_power(host, i64::from(capacity())));
     lines.push((Text::literal(&line), u32::MAX));
 }
 
@@ -246,7 +292,7 @@ pub(crate) fn creative_tab(host: &dyn Host, event: &mut BuildCreativeModeTabCont
     }
     ensure_ids(host);
     let (Some(plain), Some(mut full)) = (new_stack(MAGNET, 1), new_stack(MAGNET, 1)) else { return };
-    set_energy(&mut full, CAPACITY);
+    set_energy(&mut full, capacity());
     let _ = event.output.insert(CreativeTabPlacement::After(plain), full, CreativeTabVisibility::Both);
 }
 
@@ -265,6 +311,11 @@ mod tests {
         // Above the player: falls toward it by 3.5% of the height difference.
         let v = pull([0.0, -2.0, 0.0], [0.0, 0.1, 0.0]).unwrap();
         assert!((v[1] - (0.1 - 0.07)).abs() < 1e-9);
-        assert_eq!(MAX_INPUT, 1_000);
+        assert_eq!(max_input(), 1_000);
+        // The old constants.
+        assert_eq!((capacity(), use_per_second(), max_items()), (100_000, 1, 20));
+        assert!((range() - 5.0).abs() < 1e-9);
+        let list = config::list(k::MAGNET_BLACKLIST);
+        assert!(blacklisted("ae2:fluix_crystal_seed", &list) && blacklisted("botania:livingrock", &list) && !blacklisted("minecraft:stone", &list));
     }
 }

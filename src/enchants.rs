@@ -11,6 +11,7 @@
 //!
 //! The damage hook can't write the world, so what it hears is queued and done on the next server tick.
 
+use crate::config::{self, k};
 use crate::util::*;
 use mod_api::*;
 use std::collections::HashMap;
@@ -68,6 +69,16 @@ pub(crate) fn level_of(stack: &ItemStack, ench: &str) -> i32 {
     }
 }
 
+/// EnchantmentRepellent.getChance: `chanceBase + chancePerLevel x level` (read when used).
+pub(crate) fn repellent_chance(level: i32) -> f64 {
+    config::f64(k::REPELLENT_CHANCE_BASE) + config::f64(k::REPELLENT_CHANCE_PER_LEVEL) * f64::from(level)
+}
+
+/// EnchantmentRepellent.getRange: `rangeBase + rangePerLevel x level`.
+pub(crate) fn repellent_range(level: i32) -> f64 {
+    config::f64(k::REPELLENT_RANGE_BASE) + config::f64(k::REPELLENT_RANGE_PER_LEVEL) * f64::from(level)
+}
+
 pub(crate) fn damage_post(event: &LivingDamagePostEvent<'_>) {
     let (Ok(victim), Ok(causing)) = (u32::try_from(event.entity), u32::try_from(event.source.causing)) else { return };
     // A mob's melee on a player comes with no causing entity: its last attacker is read on the tick.
@@ -89,13 +100,16 @@ fn held(host: &dyn Host, who: LivingRef) -> Option<ItemStack> {
 }
 
 /// RandomTeleportUtil.teleportEntity: a random spot within `range` of the entity, tried a few times.
-fn repel(host: &mut dyn ServerHost, attacker: LivingRef, range: f64) -> bool {
+/// `safe` is Java's `dropToGround`: a safe teleport keeps the target at most 4 blocks below the start, an unsafe one
+/// (a mob that lost the `repellent.safeMobsChanc` roll) may land anywhere in the vertical spread.
+fn repel(host: &mut dyn ServerHost, attacker: LivingRef, range: f64, safe: bool) -> bool {
     let Some(at) = attacker.entity().position(&*host) else { return false };
     let Some(level) = attacker.entity().level(&*host) else { return false };
     for _ in 0..20 {
         let d = level_random(host, level, |r| [r.next_double() * 2.0 - 1.0, r.next_double() * 2.0 - 1.0, r.next_double() * 2.0 - 1.0]);
         let Some(d) = d else { return false };
-        let to = [at[0] + d[0] * range, (at[1] + d[1] * range / 2.0).max(at[1] - 4.0), at[2] + d[2] * range];
+        let y = at[1] + d[1] * range / 2.0;
+        let to = [at[0] + d[0] * range, if safe { y.max(at[1] - 4.0) } else { y }, at[2] + d[2] * range];
         if attacker.random_teleport(host, to, None) {
             return true;
         }
@@ -114,7 +128,9 @@ fn handle_hit(host: &mut dyn ServerHost, h: Hit) {
     let wields = |host: &dyn Host, ench: &str| held(host, attacker).is_some_and(|s| level_of(&s, ench) > 0);
     let arrow = h.damage_type == "minecraft:arrow";
     let attacker_is_player = attacker.entity().kind(&*host).is_some_and(|k| k.id(&*host).is_some_and(|n| n.as_str() == "minecraft:player"));
-    if (arrow && wields(&*host, WITHER_ARROW)) || (h.damage_type == "minecraft:mob_attack" && !attacker_is_player && wields(&*host, WITHER_WEAPON)) {
+    let arrow_on = arrow && config::bool(k::WITHERARROW_ENABLED) && wields(&*host, WITHER_ARROW);
+    let weapon_on = h.damage_type == "minecraft:mob_attack" && !attacker_is_player && config::bool(k::WITHERWEAPON_ENABLED) && wields(&*host, WITHER_WEAPON);
+    if arrow_on || weapon_on {
         wither(host, victim);
     }
     // Repellent on a player's armour.
@@ -122,7 +138,7 @@ fn handle_hit(host: &mut dyn ServerHost, h: Hit) {
     if debug {
         eprintln!("[eio] hit {} ({}) by {} via {}", h.victim, h.victim_kind, h.causing, h.damage_type);
     }
-    if h.victim_kind.trim_start_matches("minecraft:") == "player" {
+    if config::bool(k::REPELLENT_ENABLED) && h.victim_kind.trim_start_matches("minecraft:") == "player" {
         for slot in [EquipmentSlot::Chest, EquipmentSlot::Legs, EquipmentSlot::Feet] {
             let Some(piece) = victim.with_equipment(&*host, slot, |s| s.project()).flatten() else { continue };
             let level = level_of(&piece, REPELLENT);
@@ -132,12 +148,14 @@ fn handle_hit(host: &mut dyn ServerHost, h: Hit) {
             if level <= 0 {
                 continue;
             }
-            let chance = 0.35 + 0.1 * f64::from(level);
+            let chance = repellent_chance(level);
             // server_tick runs in no level: the player's own level's random.
             let Some(level_ref) = victim.entity().level(&*host) else { return };
             let roll = level_random(host, level_ref, |r| r.next_float()).unwrap_or(1.0);
             if f64::from(roll) < chance {
-                let moved = repel(host, attacker, 8.0 + 8.0 * f64::from(level));
+                // Players are always teleported safely; mobs with `safeMobsChanc`.
+                let safe = attacker_is_player || level_random(host, level_ref, |r| r.next_float()).unwrap_or(0.0) < config::f32(k::REPELLENT_SAFE_MOBS_CHANC);
+                let moved = repel(host, attacker, repellent_range(level), safe);
                 if debug {
                     eprintln!("[eio] repellent roll {roll} moved {moved}");
                 }
@@ -244,6 +262,9 @@ fn overflow_tick(host: &mut dyn ServerHost) {
 
 pub(crate) fn drops(event: &mut LivingDropsEvent<'_>) {
     let Some(player) = event.player else { return };
+    if !config::bool(k::SOULBOUND_ENABLED) {
+        return;
+    }
     let mut kept = Vec::new();
     event.drops.retain(|d| {
         if level_of(&d.stack, SOULBOUND) > 0 {
@@ -264,4 +285,17 @@ pub(crate) fn respawned(player: u128) {
             e.1 = 0;
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn repellent_defaults_match_java() {
+        // The old constants: 0.35 + 0.1 x level, 8 + 8 x level blocks.
+        assert!((repellent_chance(2) - 0.55).abs() < 1e-6);
+        assert!((repellent_range(3) - 32.0).abs() < 1e-9);
+        assert!(config::bool(k::SOULBOUND_ENABLED) && config::bool(k::WITHERARROW_ENABLED) && config::bool(k::WITHERWEAPON_ENABLED));
+    }
 }

@@ -111,8 +111,9 @@ pub(crate) fn extraction_disabled(n: &Compound) -> bool {
     gi(n, "extractionDisabled", 0) != 0
 }
 
+/// TileInventoryPanel.isActive: always when `inventoryPanelFree`.
 pub(crate) fn is_active(e: &Fields) -> bool {
-    gi(&e.nbt, "active", 0) != 0
+    db::free() || gi(&e.nbt, "active", 0) != 0
 }
 
 fn net_of(e: &Fields) -> Option<u32> {
@@ -176,6 +177,12 @@ pub(crate) fn tick(host: &mut dyn ServerHost, level: LevelRef, pos: Pos, e: &mut
     let dim = host.dimension().to_owned();
     let facing = facing_at(&*host, level, pos);
     let back = opposite(facing);
+    // The colour (set by a dye click, or read from the placed item) as the `dye` state the block tint reads.
+    let dye = dye_name(gi(&e.nbt, "color", -1));
+    let text = level.block_state(&*host, pos).and_then(|s| host.block_state_string(s)).unwrap_or_default();
+    if crate::redstone::prop(&text, "dye").is_some_and(|d| d != dye) {
+        set_prop_in(host, level, pos, "dye", dye);
+    }
     // getIoMode: the IO direction (the back) NONE, every other face DISABLED; setIoMode does nothing.
     let mut modes = [IO_DISABLED; 6];
     modes[back] = IO_NONE;
@@ -311,7 +318,7 @@ fn stored_exists(host: &dyn Host, e: &Fields) -> bool {
 // ---- The menu data
 
 pub(crate) fn fill_data(e: &Fields, d: &mut [i32]) {
-    d[P_ACTIVE] = gi(&e.nbt, "active", 0);
+    d[P_ACTIVE] = i32::from(is_active(e));
     d[P_CONN] = gi(&e.nbt, "hasConnection", 0);
     d[P_EXDIS] = i32::from(extraction_disabled(&e.nbt));
     d[P_SORT] = gi(&e.nbt, "guiSortMode", 0).clamp(0, 5);
@@ -721,6 +728,92 @@ fn refill(host: &mut dyn ServerHost, player: u128, m: &Mach, e: &mut Fields, dim
     }
 }
 
+// ---- JEI's "+" (InventoryPanelRecipeTransferHandler)
+
+/// `menu_transfer` of the panel's menu: the crafting recipe `recipe` into the crafting grid from what the player holds
+/// and the panel's database. As Java: the grid is cleared into the return area first (no room: "could not clear");
+/// a panel with no network has no database (internal error); an ingredient neither the player's inventory nor the
+/// database has is a missing cell; then CraftingHelper.refill brings one craft (shift: as many as fit). Of an
+/// ingredient's items the first one held (inventory, then the database) is used. The server checks everything
+/// itself: the recipe is looked up by id, the items come from the player's own inventory and the network.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn transfer(host: &mut dyn ServerHost, m: &Mach, player: u128, pos: Pos, recipe: &str, max: bool, dry_run: bool, missing: &mut Vec<u32>) -> Option<RecipeTransferResult> {
+    let recipes = host.recipes_of_type("minecraft:crafting");
+    let Some(r) = recipes.iter().find(|r| r.id == recipe) else { return Some(RecipeTransferResult::NotIntoMenu) };
+    let Some(cells) = crate::crafter::cells(r) else { return Some(RecipeTransferResult::NotIntoMenu) };
+    let dim = host.dimension().to_owned();
+    let level = host.level(&dim)?;
+    let entity = host.block_entity(level, pos)?;
+    let items: Vec<Option<ItemStack>> = (0..26u32).map(|i| entity.item_slot(&*host, i).ok().flatten()).collect();
+    let nbt = entity.data(&*host).unwrap_or_default();
+    let original = items.clone();
+    let before = nbt.clone();
+    let mut e = Fields { nbt, items, ..Fields::default() };
+    if net_of(&e).is_none() {
+        return Some(RecipeTransferResult::NotIntoMenu);
+    }
+    if !dry_run && !clear_grid(&*host, &mut e) {
+        return Some(RecipeTransferResult::NoRoom);
+    }
+    let inv = inv_cap(host, player);
+    let mut pattern: Vec<Option<ItemStack>> = vec![None; 9];
+    let mut lacking: Vec<u32> = Vec::new();
+    for (grid, cell, ing) in &cells {
+        let keys: Vec<ItemKey> = match ing.item_keys(&*host) {
+            Ok(k) => k.to_vec(),
+            Err(_) => ing.order.iter().filter_map(|id| item_key(id)).collect(),
+        };
+        let mut pick = None;
+        for k in keys {
+            let Some(stack) = new_stack(key_id(k), 1) else { continue };
+            let mut cands = Vec::new();
+            let c = find_candidates(host, &e, &dim, &inv, &stack, &mut cands, &[]);
+            if cands[c].available > 0 || cands[c].entry.is_some() {
+                pick = Some(stack);
+                break;
+            }
+        }
+        match pick {
+            Some(stack) => pattern[*grid] = Some(stack),
+            None => lacking.push(*cell as u32),
+        }
+    }
+    if !lacking.is_empty() {
+        if dry_run {
+            lacking.sort_unstable();
+            lacking.dedup();
+            missing.extend(lacking);
+        }
+        return Some(RecipeTransferResult::Missing);
+    }
+    if dry_run {
+        return Some(RecipeTransferResult::Moves);
+    }
+    refill(host, player, m, &mut e, &dim, &pattern, if max { 64 } else { 1 });
+    update_result(&*host, level, &dim, pos, &mut e);
+    note_stored(&*host, &mut e);
+    // Written back as the other transfers do: the changed slots in one transaction, the changed data kept.
+    let done = host.transaction(|host, tx| {
+        for (i, after) in e.items.iter().enumerate() {
+            if original.get(i) != Some(after) {
+                entity.set_item_slot(host, tx, i as u32, after.clone()).map_err(|_| ())?;
+            }
+        }
+        Ok::<(), ()>(())
+    });
+    let mut changed = Compound::new();
+    for (k, v) in e.nbt.iter() {
+        if before.get(k) != Some(v) {
+            changed.insert(k.clone(), v.clone());
+        }
+    }
+    if !changed.is_empty() {
+        let _ = entity.merge_keep(host, changed);
+    }
+    st(|s| s.due.insert((dim, pos)));
+    Some(if done.is_ok() { RecipeTransferResult::Moves } else { RecipeTransferResult::NoRoom })
+}
+
 /// executeMoveItems from a player inventory slot into grid slot `to`, up to `amount`.
 fn move_from_player(host: &mut dyn ServerHost, cap: &Capability<dyn ResourceHandler<ItemResource>>, e: &mut Fields, from: usize, to: usize, amount: u32) -> bool {
     let Some(src) = inv_stack(host, cap, from) else { return false };
@@ -906,8 +999,62 @@ impl IPayloadHandler for FromClient {
     }
 }
 
-/// BlockInventoryPanel.onBlockClicked: a sneaking player's dye colours the panel (setColor; the port's model has no
-/// tinted face to show it on, so it is kept and carried on the item only).
+/// The `dye` block state values: `none`, then the sixteen dyes in DyeColor order (the `color` field's index + 1).
+pub(crate) const DYE_NAMES: [&str; 17] = [
+    "none", "black", "red", "green", "brown", "blue", "purple", "cyan", "silver", "gray", "pink", "lime", "yellow", "light_blue",
+    "magenta", "orange", "white",
+];
+
+/// The `dye` state for a stored `color` (-1 or missing: none).
+pub(crate) fn dye_name(color: i32) -> &'static str {
+    usize::try_from(color).ok().and_then(|c| DYE_NAMES.get(c + 1)).copied().unwrap_or("none")
+}
+
+/// BlockInventoryPanel.getBlockTint / getItemTint: `MapColor.getMapColor(color).colorValue`, or with
+/// `personal.candyColors` the dye's own `EnumDyeColor.getColorValue`; opaque ARGB. `None` (no dye): white.
+pub(crate) fn dye_tint(name: &str, candy: bool) -> u32 {
+    const MAP: [u32; 16] = [
+        0x191919, 0x993333, 0x667F33, 0x664C33, 0x334CB2, 0x7F3FB2, 0x4C7F99, 0x999999, 0x4C4C4C, 0xF27FA5, 0x7FCC19,
+        0xE5E533, 0x6699D8, 0xB24CD8, 0xD87F33, 0xFFFFFF,
+    ];
+    const CANDY: [u32; 16] = [
+        0x1D1D21, 0xB02E26, 0x5E7C16, 0x835432, 0x3C44AA, 0x8932B8, 0x169C9C, 0x9D9D97, 0x474F52, 0xF38BAA, 0x80C71F,
+        0xFED83D, 0x3AB3DA, 0xC74EBD, 0xF9801D, 0xF9FFFE,
+    ];
+    let rgb = DYE_NAMES.iter().position(|n| *n == name).filter(|i| *i > 0).map_or(0xFFFFFF, |i| if candy { CANDY[i - 1] } else { MAP[i - 1] });
+    0xFF00_0000 | rgb
+}
+
+/// The block's tint (layer 1: the faces with `tintindex` 1), from its `dye` state: a tint source gets no block
+/// entity, so the colour is a block state kept in step with the `color` field (see `tick`).
+struct DyeTint;
+
+impl BlockTintSource for DyeTint {
+    fn color(&self, state: &BlockState, metadata: &dyn BlockMetadata) -> u32 {
+        let name = (*state).property(metadata, "dye").ok().flatten().unwrap_or("none");
+        dye_tint(name, crate::config::bool(crate::config::k::PERSONAL_CANDY_COLORS))
+    }
+}
+
+/// `register_block_tint_sources` and `register_item_tint_sources`: the panel's tint index 1.
+pub(crate) fn register_block_tints(event: &mut RegisterBlockTintSourcesEvent<'_>) {
+    let layers = vec![TintLayer::Vanilla(VanillaTint::Constant(0xFFFF_FFFF)), TintLayer::from(std::sync::Arc::new(DyeTint))];
+    event.sources.register(layers, vec![PANEL.to_owned()]);
+}
+
+pub(crate) fn register_item_tints(event: &mut RegisterItemTintSourcesEvent<'_>) {
+    if let Ok(id) = Identifier::parse("enderio:panel_dye") {
+        event.register(id, |_config| {
+            Ok(|_host: &dyn ClientHost, input: &ItemTintInput<'_>| {
+                let color = custom_data(input.stack).map_or(-1, |d| gi(&d, "color", -1));
+                dye_tint(dye_name(color), crate::config::bool(crate::config::k::PERSONAL_CANDY_COLORS))
+            })
+        });
+    }
+}
+
+/// BlockInventoryPanel.onBlockClicked: a sneaking player's dye colours the panel (setColor; the `color` field, which
+/// `tick` shows as the `dye` block state the tint reads).
 pub(crate) fn left_click(host: &mut dyn ServerHost, event: &LeftClickBlockEvent) {
     let Some(level) = here(&*host) else { return };
     if level.block(&*host, event.pos).is_none_or(|b| b.id(&*host) != Some(PANEL)) {
@@ -1171,5 +1318,27 @@ mod tests {
         assert_eq!(total, 10);
         // An empty reset still goes.
         assert_eq!(encode_lists(0, true, &[]).len(), 1);
+    }
+}
+
+#[cfg(test)]
+mod dye_tests {
+    use super::*;
+
+    #[test]
+    fn dye_states_follow_the_stored_colour() {
+        assert_eq!(dye_name(-1), "none");
+        assert_eq!(dye_name(0), "black");
+        assert_eq!(dye_name(12), "light_blue");
+        assert_eq!(dye_name(15), "white");
+        assert_eq!(dye_name(16), "none");
+    }
+
+    #[test]
+    fn tints_are_map_colours_or_candy_colours() {
+        assert_eq!(dye_tint("none", false), 0xFFFF_FFFF);
+        assert_eq!(dye_tint("red", false), 0xFF99_3333);
+        assert_eq!(dye_tint("red", true), 0xFFB0_2E26);
+        assert_eq!(dye_tint("white", false), 0xFFFF_FFFF);
     }
 }

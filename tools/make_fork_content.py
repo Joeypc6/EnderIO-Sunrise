@@ -116,6 +116,12 @@ def fix_block(name, decl):
         props["explosion_resistance"] = 1200.0
         decl["shapes"] = {"default": [[0.125, 0.0, 0.125, 0.875, 1.0, 0.875]]}
     if name == "inventory_panel":
+        # The dye colour (setColor) as a block state, so the block tint can read it (a tint source gets no block
+        # entity): `none` or one of the sixteen dyes in DyeColor order (src/invpanel/panel.rs DYE_NAMES).
+        decl.setdefault("state_properties", {})["dye"] = {"type": "enum", "values": [
+            "none", "black", "red", "green", "brown", "blue", "purple", "cyan", "silver", "gray", "pink", "lime",
+            "yellow", "light_blue", "magenta", "orange", "white"]}
+        decl.setdefault("default_state", {})["dye"] = "none"
         # BlockInventoryPanel.getBoundingBox: a quarter-block plate on the face it hangs on (its back), by facing.
         decl["shapes"] = {"properties": ["facing"], "values": {
             "down": [[0.0, 0.75, 0.0, 1.0, 1.0, 1.0]], "up": [[0.0, 0.0, 0.0, 1.0, 0.25, 1.0]],

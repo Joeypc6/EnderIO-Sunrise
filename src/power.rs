@@ -287,19 +287,28 @@ fn heat_gain() -> i32 { config::i32(config::k::LAVAGEN_HEAT_GAIN) }
 fn heat_loss_passive() -> i32 { config::i32(config::k::LAVAGEN_HEAT_LOSS_PASSIVE) }
 fn heat_loss_active() -> i32 { config::i32(config::k::LAVAGEN_HEAT_LOSS_ACTIVE) }
 fn max_heat_factor() -> i32 { config::i32(config::k::LAVAGEN_MAX_HEAT_FACTOR) }
-/// useVanillaBurnTime: a lava bucket's 20,000 ticks.
-const LAVA_BURN: i32 = 20000;
+/// useVanillaBurnTime: a lava bucket's 20,000 ticks (the fixed number when on; off, Java asks the furnace's fuel table,
+/// which gives a lava bucket the same 20,000).
+fn lava_burn() -> i32 {
+    // Both branches of Java's `useVanillaBurnTime ? 20000 : fuel table` are 20,000 on 26.3.
+    let _vanilla = config::bool(config::k::LAVAGEN_USE_VANILLA_BURN_TIME);
+    20000
+}
 fn evaporates_water() -> f32 { config::f32(config::k::LAVAGEN_ACTIVE_COOLING_EVAPORATES_WATER) }
 fn liquefies_ice() -> f32 { config::f32(config::k::LAVAGEN_ACTIVE_COOLING_LIQUEFIES_ICE) }
 fn min_efficiency() -> f32 { config::f32(config::k::LAVAGEN_MIN_EFFICIENCY) }
 fn overheat() -> f32 { config::f32(config::k::LAVAGEN_OVERHEAT_THRESHOLD) }
 fn output_amount() -> i32 { config::i32(config::k::LAVAGEN_OUTPUT_AMOUNT) }
 const OUTPUTS: [&str; 3] = ["minecraft:cobblestone", "minecraft:stone", "minecraft:obsidian"];
+/// LavaGenConfig.cobbleEnabled, stoneEnabled, obsidianEnabled: the outputs in OUTPUTS' order.
+fn output_enabled(slot: usize) -> bool {
+    config::bool([config::k::LAVAGEN_OUTPUT_COBBLE_ENABLED, config::k::LAVAGEN_OUTPUT_STONE_ENABLED, config::k::LAVAGEN_OUTPUT_OBSIDIAN_ENABLED][slot])
+}
 const WATER_K: f32 = 300.0;
 const LAVA_K: f32 = 1300.0;
 
 fn max_heat() -> i32 {
-    LAVA_BURN * max_heat_factor()
+    lava_burn() * max_heat_factor()
 }
 
 fn heat_ratio(e: &Fields) -> f32 {
@@ -462,6 +471,14 @@ fn gen_output(host: &dyn Host, e: &mut Fields) {
             si(&mut e.nbt, "stonePoints", 0);
             1
         };
+        if !output_enabled(slot) {
+            // Java `continue`s without using the lava; with every point gone it would pick the disabled stone
+            // forever, so stop there instead (the lava waits).
+            if slot == 1 && ["cobblePoints", "stonePoints", "obsidianPoints"].iter().all(|p| gi(&e.nbt, *p, 0) <= 0) {
+                break;
+            }
+            continue;
+        }
         let Some(stack) = new_stack(OUTPUTS[slot], 1) else { break };
         let merged = match e.items[slot].as_mut() {
             None => {
@@ -504,7 +521,7 @@ fn lava_tick(host: &mut dyn ServerHost, c: &Caches, level: LevelRef, pos: Pos, e
             tank.remove(1);
             machines2::set_tank(e, m, 0, &tank);
             let per_mb = c.int(&m.key("use"), &raw_cap(e, m)).max(1);
-            burn = LAVA_BURN / 1000 / per_mb;
+            burn = lava_burn() / 1000 / per_mb;
             add_points(e, "lavaUsed", 1);
             gen_output(&*host, e);
         }
@@ -1224,6 +1241,11 @@ fn tab_rect(i: usize) -> [f32; 4] {
     [176.0 - 3.0, 4.0 + 24.0 * i as f32, 24.0, 24.0]
 }
 
+/// GuiContainerBaseEIO.tabAreas of a monitor's screen (window-relative): STAT and CONTROL, and the advanced one's GRAPH.
+pub(crate) fn tab_areas(m: &Mach) -> Vec<[f32; 4]> {
+    (0..if m.id == ADV_MONITOR { 3 } else { 2 }).map(tab_rect).collect()
+}
+
 /// renderStdTab: the active tab drawn in full, the others 3 pixels in.
 fn draw_tab(host: &dyn ClientHost, d: &mut dyn DrawContext, o: [f32; 2], i: usize, item: &str, on: bool) {
     let r = tab_rect(i);
@@ -1383,7 +1405,8 @@ fn draw_lava(_host: &dyn ClientHost, m: &Mach, data: &[i32], d: &mut dyn DrawCon
     spr(d, LAVA_TEX, o, [0.0, 0.0], [0.0, 0.0, 176.0, 166.0]);
     // The ghost backgrounds of the outputs (GhostBackgroundItemSlot): cobblestone, stone, obsidian greyed.
     for (i, (id, at)) in [("minecraft:cobblestone", [134.0, 54.0]), ("minecraft:stone", [134.0, 36.0]), ("minecraft:obsidian", [134.0, 18.0])].iter().enumerate() {
-        let _ = i;
+        // A disabled output shows a barrier (ContainerLavaGenerator.createGhostSlots).
+        let id = if output_enabled(i) { *id } else { "minecraft:barrier" };
         if let Some(st) = new_stack(id, 1) {
             d.item_stack(&st, [o[0] + at[0], o[1] + at[1]], 16.0);
             ui::spr_alpha(d, LAVA_TEX, o, *at, [at[0], at[1], 16.0, 16.0], 0.75);
@@ -1860,7 +1883,7 @@ mod tests {
     fn lava_numbers() {
         assert_eq!(max_heat(), 160_000);
         // A bucket of lava: 1000 mB at 20000 / 1000 / 2 ticks each.
-        assert_eq!(LAVA_BURN / 1000 / 2, 10);
+        assert_eq!(lava_burn() / 1000 / 2, 10);
     }
 
     #[test]

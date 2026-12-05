@@ -94,6 +94,7 @@ fn rebuild_routes(sv: &mut Sv<'_>, id: u32) {
             valid_filter(sv, &oc, "outputFilterUpgrades", o.pos, o.d).is_some_and(|f| f.sticky)
         })
         .collect();
+    let physical = crate::config::bool(crate::config::k::ITEM_USE_PHYSCIAL_DISTANCE);
     for i in 0..invs.len() {
         let src = &cons[&invs[i].pos];
         let sd = invs[i].d;
@@ -119,7 +120,14 @@ fn rebuild_routes(sv: &mut Sv<'_>, id: u32) {
         for (j, o) in invs.iter().enumerate() {
             let oc = &cons[&o.pos];
             if (src.self_feed(sd) || j != i) && accepts_output(oc.mode(o.d)) && src.in_color(sd) == oc.out_color(o.d) {
-                t.push((j, sticky_of[j], oc.priority(o.d), dist.get(&o.pos).copied().unwrap_or(9_999_999)));
+                // `usePhyscialDistance`: the squared distance between the two bundles (distanceTo), else the conduit path.
+                let d = if physical {
+                    let (dx, dy, dz) = (i64::from(o.pos[0] - invs[i].pos[0]), i64::from(o.pos[1] - invs[i].pos[1]), i64::from(o.pos[2] - invs[i].pos[2]));
+                    (dx * dx + dy * dy + dz * dz).min(i64::from(i32::MAX)) as i32
+                } else {
+                    dist.get(&o.pos).copied().unwrap_or(9_999_999)
+                };
+                t.push((j, sticky_of[j], oc.priority(o.d), d));
             }
         }
         t.sort_by(|a, b| b.1.cmp(&a.1).then(b.2.cmp(&a.2)).then(a.3.cmp(&b.3)));

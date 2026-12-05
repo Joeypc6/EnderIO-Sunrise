@@ -90,8 +90,7 @@ pub(crate) fn tick(host: &mut dyn ServerHost, pos: Pos, e: &mut mod_api::item::c
         }
         receptors_changed(&sv.dim, pos);
     }
-    let t = gi(&e.nbt, "hz_t", 0).wrapping_add(1);
-    si(&mut e.nbt, "hz_t", t);
+    let t = gi(&e.nbt, "hz_t", 0); // the game time (tick_copy)
     for i in 0..b.len() {
         let base = b[i].def.base;
         if net_of(&sv.dim, pos, base).is_none() {

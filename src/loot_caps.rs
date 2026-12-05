@@ -12,6 +12,7 @@
 //! dedicated 1.12 server wrote it; the chain of lang keys it was built from is kept too (`hz_capname`), so the client's
 //! tooltip shows the name in the player's language.
 
+use crate::config::{self, k};
 use crate::util::*;
 use mod_api::*;
 
@@ -20,15 +21,31 @@ const GLINT: &str = "minecraft:enchantment_glint_override";
 
 // ---- Numbers (RecipeConfig)
 
+// Read when used (`recipe.lootcap.*`; the defaults are 5.5, 1.0, 0.5, 0.1, 5.75, 0.0 and 1.0).
+
 /// RecipeConfig.baseLevelIncrementMax / baseLevelIncrement / baseLevelIncrementChance.
-const BASE_INC_MAX: f32 = 5.5;
-const BASE_INC: f32 = 1.0;
-const BASE_INC_CHANCE: f32 = 0.5;
+fn base_inc_max() -> f32 {
+    config::f32(k::LOOTCAP_BASE_LEVEL_INCREMENT_MAX)
+}
+fn base_inc() -> f32 {
+    config::f32(k::LOOTCAP_BASE_LEVEL_INCREMENT)
+}
+fn base_inc_chance() -> f32 {
+    config::f32(k::LOOTCAP_BASE_LEVEL_INCREMENT_CHANCE)
+}
 /// RecipeConfig.specialityLevelMin / Max / Bias, levelCostFactor.
-const SPEC_MIN: f32 = 0.1;
-const SPEC_MAX: f32 = 5.75;
-const SPEC_BIAS: f32 = 0.0;
-const COST_FACTOR: f32 = 1.0;
+fn spec_min() -> f32 {
+    config::f32(k::LOOTCAP_SPECIALITY_LEVEL_MIN)
+}
+fn spec_max() -> f32 {
+    config::f32(k::LOOTCAP_SPECIALITY_LEVEL_MAX)
+}
+fn spec_bias() -> f32 {
+    config::f32(k::LOOTCAP_SPECIALITY_LEVEL_BIAS)
+}
+fn cost_factor() -> f32 {
+    config::f32(k::LOOTCAP_LEVEL_COST_FACTOR)
+}
 /// The English `loot.capacitor.entry.count` and `loot.capacitor.title.count`.
 const ENTRY_COUNT: i32 = 9;
 const TITLE_COUNT: i32 = 24;
@@ -298,16 +315,18 @@ fn level_raw(stack: &ItemStack) -> f32 {
 fn combine2(rand: &mut dyn RandomSource, a: f32, b: f32) -> f32 {
     let min = if a < b { a } else { b };
     let center = if a < b { b } else { a };
-    let offset_low = (center - min).max(SPEC_MIN);
-    let max = (center + offset_low).min(SPEC_MAX);
+    let offset_low = (center - min).max(spec_min());
+    let max = (center + offset_low).min(spec_max());
     let offset_high = max - center;
-    let g = rand.next_gaussian() as f32 + SPEC_BIAS;
+    let g = rand.next_gaussian() as f32 + spec_bias();
     if g <= 0.0 { min.max(center + g * offset_low) } else { max.min(center + g * offset_high) }
 }
 
 /// The anvil's result: the levels combined, the output, the level cost (None when the pair doesn't combine).
 pub(crate) fn combine(left: &ItemStack, right: &ItemStack) -> Option<(ItemStack, i32)> {
-    if !LOOT_CAPS.contains(&sid(left)) || sid(left) != sid(right) || left.count() > right.count() {
+    // RecipeConfig.enableLootCapCombining; requireSameType: the same kind (id) on both sides, else any two loot capacitors.
+    let same = if config::bool(k::LOOTCAP_REQUIRE_SAME_TYPE) { sid(left) == sid(right) } else { LOOT_CAPS.contains(&sid(right)) };
+    if !config::bool(k::LOOTCAP_ENABLE_LOOT_CAP_COMBINING) || !LOOT_CAPS.contains(&sid(left)) || !same || left.count() > right.count() {
         return None;
     }
     let dl = raw_data(left)?;
@@ -346,12 +365,12 @@ pub(crate) fn combine(left: &ItemStack, right: &ItemStack) -> Option<(ItemStack,
         }
     }
     let mut base = level_raw(left).max(level_raw(right));
-    if base < BASE_INC_MAX - BASE_INC && rand.next_float() <= BASE_INC_CHANCE {
-        base += BASE_INC;
+    if base < base_inc_max() - base_inc() && rand.next_float() <= base_inc_chance() {
+        base += base_inc();
     }
     let mut out = left.clone();
     write_caps(&mut out, &Rolled { base, keys });
-    let cost = (base * base * COST_FACTOR) as i32 * out.count() as i32;
+    let cost = (base * base * cost_factor()) as i32 * out.count() as i32;
     Some((out, cost))
 }
 
@@ -578,6 +597,13 @@ mod tests {
     use super::*;
 
     #[test]
+    fn config_defaults_are_the_old_constants() {
+        assert_eq!((base_inc_max(), base_inc(), base_inc_chance()), (5.5, 1.0, 0.5));
+        assert_eq!((spec_min(), spec_max(), spec_bias(), cost_factor()), (0.1, 5.75, 0.0, 1.0));
+        assert!(config::bool(k::LOOTCAP_ENABLE_LOOT_CAP_COMBINING) && config::bool(k::LOOTCAP_REQUIRE_SAME_TYPE));
+    }
+
+    #[test]
     fn key_types() {
         assert!(KEY_TYPES.windows(2).all(|w| w[0].0 < w[1].0));
         assert_eq!(java_key_type("enderio:block_attractor_obelisk/range"), Some("area"));
@@ -642,7 +668,7 @@ mod tests {
             let a = r.next_float() * 5.0;
             let b = r.next_float() * 5.0;
             let c = combine2(&mut r, a, b);
-            assert!(c >= a.min(b) - 1e-6 && c <= SPEC_MAX + 1e-6, "{a} {b} {c}");
+            assert!(c >= a.min(b) - 1e-6 && c <= spec_max() + 1e-6, "{a} {b} {c}");
         }
     }
 

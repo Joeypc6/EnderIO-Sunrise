@@ -19,27 +19,42 @@
 //! block is not drawn (vanilla's falling block draws its own while it hangs over air).
 //! Grains dropped by the infinity fog's creatures are in fog.rs.
 
+use crate::config::{self, k};
 use crate::util::*;
 use crate::world_fx::{rnd, rnd_int};
 use mod_api::*;
 use std::collections::HashMap;
 use std::sync::Mutex;
 
-/// InfinityConfig.fireMinAge.
-pub(crate) const FIRE_MIN_AGE: i64 = 260;
+/// InfinityConfig.fireMinAge (260 ticks).
+fn fire_min_age() -> i64 {
+    config::int(k::INFINITY_POWDER_FIRE_MIN_AGE)
+}
 /// MaterialCraftingHandler.LOOT_TABLE and FireWater.LOOT_TABLE.
 pub(crate) const TABLE_FIRE: &str = "enderio:infinity";
 pub(crate) const TABLE_FLUID: &str = "enderio:infinityfluid";
 const POWDER: &str = "enderio:grains_of_infinity";
-/// InfinityConfig.enableInDimensions: the overworld (dimension 0).
-const DIMENSION: &str = "minecraft:overworld";
+/// InfinityConfig.isEnabledInDimension: `enableInAllDimensions`, or the dimension's numeric id (0 overworld, -1 nether, 1
+/// end; a full dimension id also goes) in `enableInDimensions` (the overworld by default).
+pub(crate) fn enabled_in_dimension(dim: &str) -> bool {
+    if config::bool(k::INFINITY_POWDER_ENABLE_IN_ALL_DIMENSIONS) {
+        return true;
+    }
+    let number = match dim {
+        "minecraft:overworld" => Some("0"),
+        "minecraft:the_nether" => Some("-1"),
+        "minecraft:the_end" => Some("1"),
+        _ => None,
+    };
+    config::list(k::INFINITY_POWDER_ENABLE_IN_DIMENSIONS).iter().any(|d| Some(d.trim()) == number || d.trim() == dim)
+}
 const BLOCKS: [&str; 3] = ["enderio:infinity_block", "enderio:compressed_infinity_block", "enderio:double_compressed_infinity_block"];
 /// BlockInfinity.COLS (the sparks' colours).
 const COLOURS: [u32; 5] = [65_793, 1_118_481, 2_236_962, 3_355_443, 16_777_215];
 
 /// InfinityConfig.infiniteBlocks.
 pub(crate) fn is_infinite_block(id: &str) -> bool {
-    id == "minecraft:bedrock"
+    config::list(k::INFINITY_POWDER_INFINITE_BLOCKS).iter().any(|b| b.strip_prefix("block:").unwrap_or(b) == id)
 }
 
 pub(crate) fn level_of_block(id: &str) -> Option<i32> {
@@ -105,7 +120,7 @@ fn block_id(host: &dyn Host, level: LevelRef, pos: Pos) -> String {
 /// on the server tick).
 pub(crate) fn neighbor_notify(level: &dyn LevelHost, event: &NeighborNotifyEvent) {
     let dim = event.dimension.key().id();
-    if dim != DIMENSION {
+    if !config::bool(k::INFINITY_POWDER_IN_WORLD_CRAFTING_FIRE_ENABLED) || !enabled_in_dimension(dim) {
         return;
     }
     let fire = level.state_block(event.state) == Some("minecraft:fire");
@@ -138,7 +153,7 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
                     let big = s.fires.len() > 500;
                     s.fires.retain(|_, due| !big && *due >= now);
                 }
-                s.fires.entry((dim.clone(), pos)).or_insert(now + FIRE_MIN_AGE);
+                s.fires.entry((dim.clone(), pos)).or_insert(now + fire_min_age());
             });
         } else if let Some(due) = st(|s| s.fires.remove(&(dim.clone(), pos))) {
             let air = matches!(block_id(&*host, level, pos).as_str(), "minecraft:air" | "minecraft:cave_air" | "minecraft:void_air");
@@ -152,6 +167,8 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
     if let Some((first_dim, _)) = fires.first().map(|f| f.0.clone())
         && let Some(level) = host.level(&first_dim)
         && !fire_ticks(&*host, level)
+        && config::bool(k::INFINITY_POWDER_IN_WORLD_CRAFTING_ENABLED)
+        && enabled_in_dimension(&first_dim)
     {
         let now = level.game_time(&*host).unwrap_or(0);
         for ((dim, pos), due) in fires {
@@ -178,7 +195,7 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
 
 /// FireWater.randomTick over bedrock (world_fx.rs calls it): the fluid's own roll.
 pub(crate) fn fire_water_tick(host: &mut dyn ServerHost, level: LevelRef, dim: &str, pos: Pos) {
-    if dim == DIMENSION {
+    if config::bool(k::INFINITY_POWDER_IN_WORLD_CRAFTING_FIRE_WATER_ENABLED) && enabled_in_dimension(dim) {
         spawn_powder(host, level, pos, TABLE_FLUID);
     }
 }
@@ -209,7 +226,9 @@ pub(crate) fn spawn_powder(host: &mut dyn ServerHost, level: LevelRef, pos: Pos,
             let _ = e.set_fire_immunity(host, true);
             let _ = e.set_remaining_fire_ticks(host, 200);
         }
-        level.play_sound(host, "minecraft:entity.firework_rocket.blast", c, SoundSource::Blocks, 1.0, rnd() * 0.4 + 0.8, None);
+        if config::bool(k::INFINITY_POWDER_MAKES_SOUND) {
+            level.play_sound(host, "minecraft:entity.firework_rocket.blast", c, SoundSource::Blocks, 1.0, rnd() * 0.4 + 0.8, None);
+        }
     }
 }
 
@@ -306,6 +325,14 @@ mod tests {
         }
         assert_eq!(level_of_block("enderio:compressed_infinity_block"), Some(1));
         assert_eq!(level_of_block("minecraft:gravel"), None);
+    }
+
+    #[test]
+    fn defaults_match_the_old_constants() {
+        assert_eq!(fire_min_age(), 260);
+        assert!(is_infinite_block("minecraft:bedrock") && !is_infinite_block("minecraft:stone"));
+        assert!(enabled_in_dimension("minecraft:overworld") && !enabled_in_dimension("minecraft:the_nether"));
+        assert!(config::bool(k::INFINITY_POWDER_MAKES_SOUND) && config::bool(k::INFINITY_POWDER_IN_WORLD_CRAFTING_ENABLED));
     }
 
     #[test]

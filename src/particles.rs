@@ -34,6 +34,10 @@ const ZOMBIES: [&str; 3] = ["zombie_generator", "franken_zombie_generator", "end
 
 /// A machine block's display tick on the client.
 pub(crate) fn animate_tick(host: &mut dyn ClientHost, event: &mut AnimateTickEvent<'_>) {
+    // PersonalConfig.machineParticlesEnabled (the client's own option).
+    if !crate::config::bool(crate::config::k::PERSONAL_MACHINE_PARTICLES_ENABLED) {
+        return;
+    }
     let Some(k) = KEYS.get() else { return };
     let Some(state) = host.block_state_string(event.state) else { return };
     let (id, props) = state.split_once('[').unwrap_or((state.as_str(), ""));

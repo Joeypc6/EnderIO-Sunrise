@@ -250,7 +250,7 @@ fn teleport(host: &mut dyn ServerHost, level: LevelRef, dim: &str, m: Pos, e: &m
         if amount < telepad_fluid_use() {
             // The tank can't be drained from outside, so Java's drain here takes nothing.
             if let Some(p) = player {
-                chat(host, p, "enderio.chat.telepad.noFluid", vec![Text::translate("fluid_type.enderio.ender_distillation", Vec::new())]);
+                chat(host, p, "enderio.chat.telepad.noFluid", vec![Text::translate(&format!("fluid_type.{}", telepad_fluid().replacen(':', ".", 1)), Vec::new())]);
             }
             sb(&mut e.nbt, "wasBlocked", true);
             return;
@@ -373,7 +373,7 @@ impl ResourceHandler<FluidResource> for TelepadFluids {
     }
 
     fn capacity(&self, host: &mut dyn ServerHost, _index: usize, resource: Option<&FluidResource>) -> u32 {
-        if self.read(&*host).is_none() || resource.is_some_and(|r| fluid_id(&*host, r).as_deref() != Some(TELEPAD_FLUID)) {
+        if self.read(&*host).is_none() || resource.is_some_and(|r| fluid_id(&*host, r).as_deref() != Some(telepad_fluid().as_str())) {
             return 0;
         }
         telepad_tank() as u32
@@ -382,7 +382,7 @@ impl ResourceHandler<FluidResource> for TelepadFluids {
     fn insert_at(&self, host: &mut dyn ServerHost, tx: &TransactionContext, _index: usize, resource: &FluidResource, amount: u32) -> Result<u32, TransactionError<Overanswered>> {
         let _ = tx;
         let Some((entity, n)) = self.read(&*host) else { return Ok(0) };
-        if fluid_id(&*host, resource).as_deref() != Some(TELEPAD_FLUID) || resource.to_stack(1).has_components() {
+        if fluid_id(&*host, resource).as_deref() != Some(telepad_fluid().as_str()) || resource.to_stack(1).has_components() {
             return Ok(0);
         }
         let (_, have) = tank(&n);
@@ -391,7 +391,7 @@ impl ResourceHandler<FluidResource> for TelepadFluids {
             return Ok(0);
         }
         let mut c = Compound::new();
-        set_tank(&mut c, TELEPAD_FLUID, have + k);
+        set_tank(&mut c, &telepad_fluid(), have + k);
         Ok(if matches!(entity.merge_keep(host, c), Ok(true)) { k as u32 } else { 0 })
     }
 

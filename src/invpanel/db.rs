@@ -7,21 +7,32 @@
 //!
 //! The panel's power (the internal float refuelled from its Nutrient Distillation) is the caller's [`Fuel`].
 
+use crate::config::{self, k};
 use crate::util::*;
 use mod_api::*;
 use std::collections::{BTreeSet, HashMap};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicU32, Ordering};
 
-// ---- InvpanelConfig defaults
+// ---- InvpanelConfig (read when used)
 
 /// inventoryPanelPowerPerMB.
-pub(crate) const POWER_PER_MB: f32 = 800.0;
+pub(crate) fn power_per_mb() -> f32 {
+    config::f32(k::INVPANEL_INVENTORY_PANEL_POWER_PER_MB)
+}
 /// inventoryPanelScanCostPerSlot.
-pub(crate) const SCAN_COST_PER_SLOT: f32 = 0.1;
-/// inventoryPanelExtractCostPerOperation. (inventoryPanelExtractCostPerItem, 12, is never read: Java's extractItems
-/// charges the per-operation cost once more for each item, and so does this.)
-pub(crate) const EXTRACT_COST_PER_OPERATION: f32 = 32.0;
+pub(crate) fn scan_cost_per_slot() -> f32 {
+    config::f32(k::INVPANEL_INVENTORY_PANEL_SCAN_COST_PER_SLOT)
+}
+/// inventoryPanelExtractCostPerOperation. (inventoryPanelExtractCostPerItem, 12, is never read in Java either:
+/// extractItems charges the per-operation cost once more for each item, and so does this.)
+pub(crate) fn extract_cost_per_operation() -> f32 {
+    config::f32(k::INVPANEL_INVENTORY_PANEL_EXTRACT_COST_PER_OPERATION)
+}
+/// inventoryPanelFree: no fuel tank (capacity 0), always active, the fluid reserve a constant 100 mB.
+pub(crate) fn free() -> bool {
+    config::bool(k::INVPANEL_INVENTORY_PANEL_FREE)
+}
 
 /// The panel's power (TileInventoryPanel.power and its fuel tank's Nutrient Distillation, in mB).
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -31,9 +42,13 @@ pub(crate) struct Fuel {
 }
 
 impl Fuel {
+    /// getFluidReserve: the tank's mB (a constant 100 when `inventoryPanelFree`).
+    fn reserve(&self) -> i32 {
+        if free() { 100 } else { self.fluid }
+    }
     /// getAvailablePower: the fluid's worth.
     pub(crate) fn available(&self) -> f32 {
-        self.fluid as f32 * POWER_PER_MB
+        self.reserve() as f32 * power_per_mb()
     }
     /// usePower: nothing below 0, never below 0.
     pub(crate) fn use_power(&mut self, amount: f32) -> bool {
@@ -46,12 +61,14 @@ impl Fuel {
     }
     /// refuelPower: back to half a mB's worth, whole mB at a time.
     pub(crate) fn refuel(&mut self) {
-        let missing = POWER_PER_MB * 0.5 - self.power;
+        let per_mb = power_per_mb();
+        let missing = per_mb * 0.5 - self.power;
         if missing > 0.0 {
-            let amount = ((missing / POWER_PER_MB).ceil() as i32).min(self.fluid);
+            let amount = ((missing / per_mb).ceil() as i32).min(self.reserve());
             if amount > 0 {
-                self.fluid -= amount;
-                self.power += amount as f32 * POWER_PER_MB;
+                // useNutrient drains the tank, which has no capacity when free.
+                self.fluid = (self.fluid - amount).max(0);
+                self.power += amount as f32 * per_mb;
             }
         }
     }
@@ -59,17 +76,22 @@ impl Fuel {
 
 /// extractItems' limit on the count by the power there is: (allowed, or 0 when there is too little).
 pub(crate) fn extract_allowance(fuel: &Fuel, count: u32) -> u32 {
-    let available = fuel.power + fuel.available() - EXTRACT_COST_PER_OPERATION;
+    let cost = extract_cost_per_operation();
+    let available = fuel.power + fuel.available() - cost;
     if available <= 0.0 {
         return 0;
     }
-    let most = (available / EXTRACT_COST_PER_OPERATION).floor();
+    // Java divides only when the cost is above 0.
+    if cost <= 0.0 {
+        return count;
+    }
+    let most = (available / cost).floor();
     if most < count as f32 { most.max(0.0) as u32 } else { count }
 }
 
 /// What an extraction of `extracted` items costs (32 + 32 per item, as Java's extractItems charges it).
 pub(crate) fn extract_cost(extracted: u32) -> f32 {
-    EXTRACT_COST_PER_OPERATION + extracted as f32 * EXTRACT_COST_PER_OPERATION
+    extract_cost_per_operation() * (1.0 + extracted as f32)
 }
 
 /// AbstractInventory.markScanned: the next scan 30 to 1,200 ticks on (one tick for every 9 slots).
@@ -371,7 +393,7 @@ pub(crate) fn tick(host: &mut dyn ServerHost, dim: &str, net: u32, fuel: &mut Fu
         db.invs[i].next_scan = now + rescan_delay(db.invs[i].slots.len());
         db.tick_pause += scan_pause(slots);
     });
-    fuel.use_power(slots as f32 * SCAN_COST_PER_SLOT);
+    fuel.use_power(slots as f32 * scan_cost_per_slot());
 }
 
 /// InventoryDatabaseServer.extractItems / ItemEntry.extractItems: up to `count` of entry `id` out of the slots that

@@ -11,6 +11,7 @@
 //! its fake player as the breaker (`LevelRef::block_drops`); tilling and bone meal are the fake player's use of a hoe
 //! or bone meal on the block (FarmLogic's farmerJoe).
 
+use crate::config::{self, k};
 use crate::machine::*;
 use crate::machines2;
 use crate::recipes::*;
@@ -28,29 +29,61 @@ const FERT_SLOTS: [usize; 2] = [3, 4];
 const SEED_SLOTS: [usize; 4] = [5, 6, 7, 8];
 const CAP_SLOT: usize = 15;
 
-// ---- FarmConfig and FarmingConfig (the defaults; this port has no config files)
+// ---- FarmConfig and FarmingConfig (`config::k::FARM_*`, `FARMING_*`; read when used)
 
-const BONEMEAL_DELAY_SUCCESS: i32 = 16;
-const BONEMEAL_DELAY_FAIL: i32 = 4;
-const BONEMEAL_CHANCE: f32 = 0.75;
-const BONEMEAL_ENERGY_SUCCESS: i32 = 160;
-const BONEMEAL_ENERGY_FAIL: i32 = 80;
-const HARVEST_AXE_ENERGY: i32 = 1000;
-const HARVEST_ENERGY: i32 = 500;
-const PLANT_ENERGY: i32 = 0;
-const TILL_ENERGY: i32 = 0;
-/// farmToolDamageChance 1.0: every action wears the tool.
-const TOOL_DAMAGE_CHANCE: f32 = 1.0;
-const SAPLING_RESERVE: i32 = 8;
-/// FarmConfig.waterTankSize.
-pub(crate) const TANK_SIZE: i32 = 2000;
-const WATER_PER_FARMLAND: i32 = 1;
-const WATER_CAREFUL_CARE: i32 = 0;
-const RAIN_WATER_CHANCE: f32 = 1.0;
-const RAIN_WATER_AMOUNT: i32 = 100;
-/// FarmHarvestingTarget: the farm area plus 7 sideways, 30 up from the farm.
-const TREE_EXTRA_RADIUS: i32 = 7;
-const TREE_HEIGHT: i32 = 30;
+fn bonemeal_delay_success() -> i32 {
+    config::i32(k::FARM_FARM_BONEMEAL_DELAY_SUCCESS)
+}
+fn bonemeal_delay_fail() -> i32 {
+    config::i32(k::FARM_FARM_BONEMEAL_DELAY_FAIL)
+}
+fn bonemeal_chance() -> f32 {
+    config::f32(k::FARM_FARM_BONEMEAL_CHANCE)
+}
+fn bonemeal_energy_success() -> i32 {
+    config::i32(k::FARM_FARM_BONEMEAL_ENERGY_USE_SUCCESS)
+}
+fn bonemeal_energy_fail() -> i32 {
+    config::i32(k::FARM_FARM_BONEMEAL_ENERGY_USE_FAIL)
+}
+fn harvest_axe_energy() -> i32 {
+    config::i32(k::FARM_FARM_HARVEST_AXE_ENERGY_USE)
+}
+fn harvest_energy() -> i32 {
+    config::i32(k::FARM_FARM_HARVEST_ENERGY_USE)
+}
+fn plant_energy() -> i32 {
+    config::i32(k::FARM_FARM_PLANT_ENERGY_USE)
+}
+fn till_energy() -> i32 {
+    config::i32(k::FARM_FARM_TILL_ENERGY_USE)
+}
+/// farmToolDamageChance (1.0: every action wears the tool).
+fn tool_damage_chance() -> f32 {
+    config::f32(k::FARM_FARM_TOOL_DAMAGE_CHANCE)
+}
+fn sapling_reserve() -> i32 {
+    config::i32(k::FARM_FARM_SAPLING_RESERVE_AMOUNT).max(1)
+}
+fn water_per_farmland() -> i32 {
+    config::i32(k::FARM_WATER_PER_FARMLAND)
+}
+fn water_careful_care() -> i32 {
+    config::i32(k::FARM_WATER_CAREFUL_CARE)
+}
+fn rain_water_chance() -> f32 {
+    config::f32(k::FARM_RAIN_WATER_CHANCE)
+}
+fn rain_water_amount() -> i32 {
+    config::i32(k::FARM_RAIN_WATER_AMOUNT)
+}
+/// FarmHarvestingTarget: the farm area plus `harvestRadius` sideways, `harvestHeight` up from the farm.
+fn tree_extra_radius() -> i32 {
+    config::i32(k::FARMING_HARVEST_RADIUS)
+}
+fn tree_height() -> i32 {
+    config::i32(k::FARMING_HARVEST_HEIGHT)
+}
 
 /// FarmLogic's FARMER_PROFILE: c1ddfd7f-120a-4437-8b64-38660d3ec62d, "[EioFarmer]".
 const FARMER_UUID: u128 = 0xc1dd_fd7f_120a_4437_8b64_3866_0d3e_c62d;
@@ -188,7 +221,8 @@ pub(crate) fn in_block_tag(host: &dyn Host, block: &str, tag: &str) -> bool {
 fn tool_matches(host: &dyn Host, t: Tool, s: &ItemStack) -> bool {
     let id = sid(s);
     match t {
-        Tool::Hoe => in_item_tag(host, s.item(), "minecraft:hoes"),
+        // FarmersRegistry.registerHoes("tconstruct", "mattock"): the Tinkers mattock counts as a hoe.
+        Tool::Hoe => id == "tconstruct:mattock" || in_item_tag(host, s.item(), "minecraft:hoes"),
         Tool::Axe => id == "enderio:dark_steel_axe" || in_item_tag(host, s.item(), "minecraft:axes"),
         Tool::Treetap => id == "enderio:dark_steel_treetap",
         Tool::Shears => matches!(id, "minecraft:shears" | "enderio:dark_steel_shears") || in_item_tag(host, s.item(), "c:tools/shears"),
@@ -534,7 +568,7 @@ impl Farm<'_> {
     /// isLowOnSaplings: 90 x (reserve - saplings in store) / reserve.
     fn low_on_saplings(&self, p: Pos) -> i32 {
         let n = self.seed_type(p).map_or(0, |s| s.count() as i32);
-        90 * (SAPLING_RESERVE - n) / SAPLING_RESERVE
+        90 * (sapling_reserve() - n) / sapling_reserve()
     }
 
     // -- tools
@@ -570,11 +604,11 @@ impl Farm<'_> {
 
     fn energy_use(a: Action, t: Tool) -> i32 {
         match a {
-            Action::Fertilize => BONEMEAL_ENERGY_SUCCESS,
-            Action::Harvest if t == Tool::Axe => HARVEST_AXE_ENERGY,
-            Action::Harvest => HARVEST_ENERGY,
-            Action::Plant => PLANT_ENERGY,
-            Action::Till => TILL_ENERGY,
+            Action::Fertilize => bonemeal_energy_success(),
+            Action::Harvest if t == Tool::Axe => harvest_axe_energy(),
+            Action::Harvest => harvest_energy(),
+            Action::Plant => plant_energy(),
+            Action::Till => till_energy(),
         }
     }
 
@@ -603,7 +637,7 @@ impl Farm<'_> {
             return;
         }
         let Some((slot, s)) = self.get_tool(t) else { return };
-        if self.rand() > TOOL_DAMAGE_CHANCE {
+        if self.rand() > tool_damage_chance() {
             return;
         }
         if machines2::max_damage(&*self.host, &s) == 0 {
@@ -651,9 +685,14 @@ impl Farm<'_> {
             return;
         }
         if let Some(rest) = left {
-            let mut q = queue(&*self.host, &self.e.nbt);
-            q.push(rest);
-            set_queue(&*self.host, &mut self.e.nbt, &q);
+            if config::bool(k::FARM_USE_OUTPUT_QUEUE) {
+                let mut q = queue(&*self.host, &self.e.nbt);
+                q.push(rest);
+                set_queue(&*self.host, &mut self.e.nbt, &q);
+            } else {
+                // Block.spawnAsEntity at the drop's position.
+                let _ = self.level.spawn_item(self.host, f64::from(at[0]) + 0.5, f64::from(at[1]) + 0.5, f64::from(at[2]) + 0.5, rest, 10);
+            }
         }
     }
 
@@ -1167,9 +1206,9 @@ impl Farm<'_> {
         let mut has_hoe = self.has_tool(Tool::Hoe);
         let no_shearing = self.low_on_saplings(bc);
         let mut shear_count = 0i32;
-        let r = self.size + TREE_EXTRA_RADIUS;
+        let r = self.size + tree_extra_radius();
         let (fx, fy, fz) = (self.pos[0], self.pos[1], self.pos[2]);
-        let in_bounds = |p: Pos| (fx - r..=fx + r).contains(&p[0]) && (fy..=fy + TREE_HEIGHT).contains(&p[1]) && (fz - r..=fz + r).contains(&p[2]);
+        let in_bounds = |p: Pos| (fx - r..=fx + r).contains(&p[0]) && (fy..=fy + tree_height()).contains(&p[1]) && (fz - r..=fz + r).contains(&p[2]);
         let mut result = vec![bc];
         let mut seen: HashSet<Pos> = HashSet::from([bc]);
         let mut candidates = std::collections::VecDeque::from([bc]);
@@ -1413,7 +1452,7 @@ impl Farm<'_> {
             l.bonemeal_cd = Some(v - 1);
             v
         });
-        if cd > 0 || self.rand() > BONEMEAL_CHANCE || !self.check_action(Action::Fertilize, Tool::Hand) {
+        if cd > 0 || self.rand() > bonemeal_chance() || !self.check_action(Action::Fertilize, Tool::Hand) {
             return;
         }
         if open {
@@ -1424,11 +1463,11 @@ impl Farm<'_> {
         if applied {
             self.e.items[3] = held;
             self.sparkle(&[p]);
-            with_live(&dim, pos, |l| l.bonemeal_cd = Some(BONEMEAL_DELAY_SUCCESS));
+            with_live(&dim, pos, |l| l.bonemeal_cd = Some(bonemeal_delay_success()));
             self.register_action(Action::Fertilize, Tool::Hand, None);
         } else {
-            use_power(self.c, self.e, self.m, BONEMEAL_ENERGY_FAIL);
-            with_live(&dim, pos, |l| l.bonemeal_cd = Some(BONEMEAL_DELAY_FAIL));
+            use_power(self.c, self.e, self.m, bonemeal_energy_fail());
+            with_live(&dim, pos, |l| l.bonemeal_cd = Some(bonemeal_delay_fail()));
         }
         for s in other {
             self.handle_extra(s, Some(p));
@@ -1444,7 +1483,15 @@ impl Farm<'_> {
                 self.handle_extra(s, None);
             }
         }
-        !queue(&*self.host, &self.e.nbt).is_empty()
+        if config::bool(k::FARM_USE_OUTPUT_QUEUE) {
+            return !queue(&*self.host, &self.e.nbt).is_empty();
+        }
+        // Without the queue: full when no output slot is empty (or, with `farmStopOnNoOutputSlots` off, none has room).
+        let stop = config::bool(k::FARM_FARM_STOP_ON_NO_OUTPUT_SLOTS);
+        !OUTPUTS.iter().any(|&i| match &self.e.items[i] {
+            None => true,
+            Some(st) => !stop && (st.count() as i32) < max_stack(&*self.host, st) as i32,
+        })
     }
 
     /// doBoost (enableCarefulCare): FARM_BOOST / 100 extra random ticks a work tick on the area's positions, in a
@@ -1452,7 +1499,7 @@ impl Farm<'_> {
     fn do_boost(&mut self) {
         let mut boost = self.c.float(&key("boost"), &raw_cap(self.e, self.m)) / 100.0;
         let tank = machines2::tanks(self.e, self.m).first().cloned();
-        if WATER_CAREFUL_CARE != 0 && tank.as_ref().is_some_and(|t| t.amount <= 0) {
+        if water_careful_care() != 0 && tank.as_ref().is_some_and(|t| t.amount <= 0) {
             self.note(Note::NoWater);
             return;
         }
@@ -1460,6 +1507,14 @@ impl Farm<'_> {
             let p = self.next_boost();
             if (boost >= 1.0 || self.rand() < boost) && self.level.is_loaded(&*self.host, p) {
                 self.level.block_random_tick(self.host, p);
+                // `tank.drainInternal(waterCarefulCare)` (Java drains for a block that ticks randomly; every boosted position here).
+                let care = water_careful_care();
+                if care > 0
+                    && let Some(mut t) = machines2::tanks(self.e, self.m).first().cloned()
+                {
+                    t.remove(care);
+                    machines2::set_tank(self.e, self.m, 0, &t);
+                }
             }
             boost -= 1.0;
         }
@@ -1537,7 +1592,9 @@ pub(crate) fn tick(host: &mut dyn ServerHost, c: &Caches, level: LevelRef, pos: 
                     remove_note(f.e, Note::OutputFull);
                     f.do_tick();
                 }
-                f.do_boost();
+                if config::bool(k::FARM_ENABLE_CAREFUL_CARE) {
+                    f.do_boost();
+                }
             }
         } else {
             set_single(f.e, Note::NoPower);
@@ -1604,15 +1661,17 @@ fn watering(host: &mut dyn ServerHost, level: LevelRef, pos: Pos, dim: &str, e: 
             whole as i32
         });
         if due > 0 {
-            if has_water || WATER_PER_FARMLAND == 0 {
+            if has_water || water_per_farmland() == 0 {
                 if let Some(t) = tank.as_mut() {
-                    t.remove(due * WATER_PER_FARMLAND);
+                    t.remove(due * water_per_farmland());
                     machines2::set_tank(e, m, 0, t);
                 }
                 // waterFarmlandParticles, over a farmland block of the area.
-                let pick = level_random(host, level, |rnd| rnd.next_int_bound(n as i32)).unwrap_or(0) as usize;
-                if let Some(p) = with_live(dim, pos, |l| l.farmland.get(pick).copied()) {
-                    water_particles(host, level, up(up(p)));
+                if config::bool(k::FARM_WATER_FARMLAND_PARTICLES) {
+                    let pick = level_random(host, level, |rnd| rnd.next_int_bound(n as i32)).unwrap_or(0) as usize;
+                    if let Some(p) = with_live(dim, pos, |l| l.farmland.get(pick).copied()) {
+                        water_particles(host, level, up(up(p)));
+                    }
                 }
                 if tank.as_ref().is_some_and(|t| t.amount > 0) {
                     remove_note(e, Note::NoWater);
@@ -1622,7 +1681,7 @@ fn watering(host: &mut dyn ServerHost, level: LevelRef, pos: Pos, dim: &str, e: 
             }
         }
     }
-    let wet = can && (WATER_PER_FARMLAND == 0 || tank.as_ref().is_some_and(|t| t.amount > 0));
+    let wet = can && (water_per_farmland() == 0 || tank.as_ref().is_some_and(|t| t.amount > 0));
     let held = with_live(dim, pos, |l| l.ticket);
     match (wet, held) {
         (true, Some((_, b))) if b == bounds => {}
@@ -1657,12 +1716,12 @@ fn rain(host: &mut dyn ServerHost, level: LevelRef, pos: Pos, e: &mut Fields, m:
     if !hit || !level.is_raining_at(&*host, up(pos)).unwrap_or(false) {
         return;
     }
-    if next_float(host) >= RAIN_WATER_CHANCE {
+    if next_float(host) >= rain_water_chance() {
         return;
     }
     if let Some(mut t) = machines2::tanks(e, m).first().cloned() {
         t.fluid = Some("minecraft:water".into());
-        t.amount = (t.amount + RAIN_WATER_AMOUNT).min(t.capacity);
+        t.amount = (t.amount + rain_water_amount()).min(t.capacity);
         machines2::set_tank(e, m, 0, &t);
     }
 }
@@ -1928,6 +1987,9 @@ pub(crate) fn draw_world(host: &dyn ClientHost, draw: &mut dyn WorldDrawContext)
         g.retain(|(.., t)| t.elapsed().as_millis() < 250);
         g.iter().map(|(p, n, _)| (*p, *n)).collect()
     };
+    if config::bool(k::FARM_DISABLE_FARM_NOTIFICATION) {
+        return;
+    }
     for (pos, n) in seen {
         let mut offset = 0.0;
         for (i, (k, english)) in NOTE_KEYS.iter().enumerate() {

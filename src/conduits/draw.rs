@@ -205,7 +205,7 @@ fn io_ring(out: &mut Vec<Quad>, dir: usize, off: [f32; 3], sprite: &'static str,
         1 => (-std::f64::consts::FRAC_PI_2, [0.0, 0.0, 1.0]),
         _ => (std::f64::consts::FRAC_PI_2, [0.0, 0.0, 1.0]),
     };
-    let o = f64::from(HWIDTH) * 0.9 * 0.9 + 0.05;
+    let o = f64::from(hwidth()) * 0.9 * 0.9 + 0.05;
     let v = dir_vec(dir);
     let m = (0.5 - o) as f32;
     let t = [v[0] * m + off[0], v[1] * m + off[1], v[2] * m + off[2]];

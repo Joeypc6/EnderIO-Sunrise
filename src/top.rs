@@ -41,6 +41,7 @@ fn register_jade() {
     ::jade::register_option("plugin_enderio.xp", "Ender IO XP", bool(k::TOP_SHOW_XPBY_DEFAULT));
     ::jade::register_option("plugin_enderio.item_count", "Ender IO Item Count", bool(k::TOP_SHOW_ITEM_COUNT_DEFAULT));
     ::jade::register_option("plugin_enderio.channels", "Ender IO Channels", bool(k::TOP_SHOW_CHANNELS_BY_DEFAULT));
+    ::jade::register_option("plugin_enderio.progress", "Ender IO Progress", bool(k::TOP_SHOW_PROGRESS_BY_DEFAULT));
     ::jade::register_mod_name("enderio", "Ender IO");
     ::jade::register_server(lines);
     ::jade::register_progress(progress);
@@ -59,6 +60,10 @@ fn fields(host: &dyn Host, req: &::jade::Request, slots: usize) -> Option<Fields
 /// mkProgressLine with progress: the bar, "<n> %".
 #[cfg(feature = "jade")]
 fn progress(host: &mut dyn ServerHost, req: &::jade::Request) -> Vec<(f32, Option<String>)> {
+    // TopConfig.showProgressByDefault: the progress line, an option here as the other lines.
+    if !::jade::plugin_on(&*host, "plugin_enderio.progress") {
+        return Vec::new();
+    }
     let Some(m) = mach(&req.block) else { return Vec::new() };
     let Some(e) = fields(&*host, req, m.slots) else { return Vec::new() };
     let p = match m.kind {

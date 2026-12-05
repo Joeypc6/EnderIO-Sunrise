@@ -329,6 +329,16 @@ pub(crate) fn shapeless_size(n: usize) -> usize {
 /// The recipe's cells in JEI's 3x3 layout.
 fn layout(r: &Recipe) -> Option<Vec<Option<Ingredient>>> {
     let mut out: Vec<Option<Ingredient>> = vec![None; 9];
+    for (grid, _, ing) in cells(r)? {
+        out[grid] = Some(ing);
+    }
+    Some(out)
+}
+
+/// The recipe's ingredients as (index in JEI's 3x3 layout, index in `RecipeTransferCheck`'s cell order, ingredient):
+/// that order is width by height for a shaped recipe, else the ingredients in order.
+pub(crate) fn cells(r: &Recipe) -> Option<Vec<(usize, usize, Ingredient)>> {
+    let mut out = Vec::new();
     match r.kind.as_str() {
         "minecraft:crafting_shaped" => {
             let rows: Vec<String> = r.json.get("pattern")?.as_array()?.iter().filter_map(|v| v.as_str().map(str::to_owned)).collect();
@@ -345,7 +355,7 @@ fn layout(r: &Recipe) -> Option<Vec<Option<Ingredient>>> {
                     if c == ' ' {
                         continue;
                     }
-                    out[crafting_index(y * width + x, width, height)] = Some(ings.next()?.clone());
+                    out.push((crafting_index(y * width + x, width, height), y * width + x, ings.next()?.clone()));
                 }
             }
         }
@@ -356,7 +366,7 @@ fn layout(r: &Recipe) -> Option<Vec<Option<Ingredient>>> {
             }
             let s = shapeless_size(n);
             for (i, ing) in r.ingredients.iter().enumerate() {
-                out[crafting_index(i, s, s)] = Some(ing.clone());
+                out.push((crafting_index(i, s, s), i, ing.clone()));
             }
         }
         _ => return None,

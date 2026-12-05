@@ -13,51 +13,123 @@ use mod_api::*;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::Mutex;
 
-// ---- Numbers (DarkSteelConfig)
+// ---- Numbers (DarkSteelConfig): read from the config at each use, so a reload or a server sync is followed.
+
+use crate::config::{self, k};
 
 /// darkSteelSwordPowerUsePerHit.
-pub(crate) const SWORD_POWER_PER_HIT: i32 = 750;
-/// darkSteelSwordDamageBonusEmpowered1..5 and darkSteelSwordSpeedBonusEmpowered1..5.
-const SWORD_DAMAGE: [f64; 5] = [1.0, 2.0, 3.0, 4.0, 5.0];
-const SWORD_SPEED: [f64; 5] = [0.4, 0.45, 0.5, 0.55, 0.6];
+pub(crate) fn sword_power_per_hit() -> i32 {
+    config::i32(k::SWORD_POWER_USE_PER_HIT)
+}
+/// darkSteelSwordDamageBonusEmpowered1..5 (by Empowered level 0..4).
+fn sword_damage(l: usize) -> f64 {
+    config::f64(
+        [k::SWORD_DAMAGE_BONUS_EMPOWERED1, k::SWORD_DAMAGE_BONUS_EMPOWERED2, k::SWORD_DAMAGE_BONUS_EMPOWERED3, k::SWORD_DAMAGE_BONUS_EMPOWERED4, k::SWORD_DAMAGE_BONUS_EMPOWERED5][l.min(4)],
+    )
+}
+/// darkSteelSwordSpeedBonusEmpowered1..5.
+fn sword_speed(l: usize) -> f64 {
+    config::f64([k::SWORD_SPEED_BONUS_EMPOWERED1, k::SWORD_SPEED_BONUS_EMPOWERED2, k::SWORD_SPEED_BONUS_EMPOWERED3, k::SWORD_SPEED_BONUS_EMPOWERED4, k::SWORD_SPEED_BONUS_EMPOWERED5][l.min(4)])
+}
 /// darkSteelSwordEnderPearlDropChance and ...PerLooting.
-const PEARL_CHANCE: f64 = 1.05;
-const PEARL_CHANCE_PER_LOOTING: f64 = 0.5;
+fn pearl_chance() -> f64 {
+    config::f64(k::SWORD_ENDER_PEARL_DROP_CHANCE)
+}
+fn pearl_chance_per_looting() -> f64 {
+    config::f64(k::SWORD_ENDER_PEARL_DROP_CHANCE_PER_LOOTING)
+}
 /// pickPowerUseObsidian, pickEfficiencyObsidian, pickApplyObsidianEfficiencyAtHardness, pickEfficiencyBoostWhenPowered.
-const PICK_OBSIDIAN_POWER: i32 = 10_000;
-const PICK_OBSIDIAN_EFFICIENCY: f32 = 50.0;
-const PICK_OBSIDIAN_HARDNESS: f32 = 40.0;
-const EFFICIENCY_BOOST: f32 = 2.0;
-/// axePowerUsePerDamagePointMultiHarvest, axeSpeedPenaltyMultiHarvest, axeHarvestRadius, axeHarvestHeight.
-const AXE_MULTI_POWER: i32 = 1_500;
-const AXE_SPEED_PENALTY: f32 = 4.0;
-const HARVEST_RADIUS: i32 = 12;
-const HARVEST_HEIGHT: i32 = 30;
+fn pick_obsidian_power() -> i32 {
+    config::i32(k::PICKAXE_POWER_USE_OBSIDIAN)
+}
+fn pick_obsidian_efficiency() -> f32 {
+    config::f32(k::PICKAXE_EFFICIENCY_OBSIDIAN)
+}
+fn pick_obsidian_hardness() -> f32 {
+    config::f32(k::PICKAXE_OBSIDIAN_EFFICIENCY_AT_HARDNESS)
+}
+fn pick_efficiency_boost() -> f32 {
+    config::f32(k::PICKAXE_EFFICIENCY_BOOST_WHEN_POWERED)
+}
+/// axePowerUsePerDamagePointMultiHarvest, axeSpeedPenaltyMultiHarvest, axeEfficiencyBoostWhenPowered, axeHarvestRadius,
+/// axeHarvestHeight.
+fn axe_multi_power() -> i32 {
+    config::i32(k::AXE_POWER_USE_PER_DAMAGE_POINT_MULTI_HARVEST)
+}
+fn axe_speed_penalty() -> f32 {
+    config::f32(k::AXE_SPEED_PENALTY_MULTI_HARVEST)
+}
+fn axe_efficiency_boost() -> f32 {
+    config::f32(k::AXE_EFFICIENCY_BOOST_WHEN_POWERED)
+}
+fn harvest_radius() -> i32 {
+    config::i32(k::AXE_HARVEST_RADIUS)
+}
+fn harvest_height() -> i32 {
+    config::i32(k::AXE_HARVEST_HEIGHT)
+}
 /// crookEnergyPerDamageMulti, crookExtraDropsUnpowered, crookExtraDropsPowered.
-const CROOK_MULTI_POWER: i32 = 150;
-const CROOK_EXTRA_UNPOWERED: i32 = 3;
-const CROOK_EXTRA_POWERED: i32 = 5;
+fn crook_multi_power() -> i32 {
+    config::i32(k::CROOK_ENERGY_PER_DAMAGE_MULTI)
+}
+fn crook_extra_unpowered() -> i32 {
+    config::i32(k::CROOK_EXTRA_DROPS_UNPOWERED)
+}
+fn crook_extra_powered() -> i32 {
+    config::i32(k::CROOK_EXTRA_DROPS_POWERED)
+}
 /// shearsPowerUsePerDamagePoint, shearsEfficiencyBoostWhenPowered, shearsBlockAreaBoostWhenPowered,
 /// shearsEntityAreaBoostWhenPowered.
-const SHEARS_POWER: i32 = 250;
-const SHEARS_EFFICIENCY: f32 = 2.0;
-const SHEARS_BLOCK_AREA: i32 = 4;
-const SHEARS_ENTITY_AREA: f64 = 5.0;
+fn shears_power() -> i32 {
+    config::i32(k::SHEARS_POWER_USE_PER_DAMAGE_POINT)
+}
+fn shears_efficiency() -> f32 {
+    config::f32(k::SHEARS_EFFICIENCY_BOOST_WHEN_POWERED)
+}
+fn shears_block_area() -> i32 {
+    config::i32(k::SHEARS_BLOCK_AREA_BOOST_WHEN_POWERED)
+}
+fn shears_entity_area() -> f64 {
+    config::f64(k::SHEARS_ENTITY_AREA_BOOST_WHEN_POWERED)
+}
 /// explosiveUpgradeEnergyPerBlock, explosiveUpgradeDurabilityChance.
-const TNT_POWER: i32 = 20;
-const TNT_WEAR_CHANCE: f64 = 0.3;
+fn tnt_power() -> i32 {
+    config::i32(k::EXPLOSIVE_ENERGY_PER_BLOCK)
+}
+fn tnt_wear_chance() -> f64 {
+    config::f64(k::EXPLOSIVE_DURABILITY_CHANCE)
+}
 /// directEnergyCost.
-const DIRECT_POWER: i32 = 100;
-/// bowPowerUsePerDraw, bowPowerUsePerHoldTick; the draw times, forces and FOV multipliers by Empowered level + 1
-/// (0 = unpowered).
-const BOW_POWER_PER_DRAW: i32 = 750;
-const BOW_POWER_PER_HOLD_TICK: i32 = 5;
-const DARK_BOW_DRAW: [i32; 6] = [30, 20, 18, 16, 14, 12];
-const DARK_BOW_FORCE: [f32; 6] = [1.1, 1.2, 1.3, 1.4, 1.5, 1.6];
-const DARK_BOW_FOV: [f32; 6] = [0.25, 0.3, 0.35, 0.4, 0.45, 0.5];
-const END_BOW_DRAW: [i32; 6] = [20, 15, 12, 11, 10, 9];
-const END_BOW_FORCE: [f32; 6] = [1.25, 1.35, 1.45, 1.55, 1.65, 1.75];
-const END_BOW_FOV: [f32; 6] = [0.3, 0.35, 0.4, 0.45, 0.5, 0.55];
+fn direct_power() -> i32 {
+    config::i32(k::DIRECT_ENERGY_COST)
+}
+/// bowPowerUsePerDraw, bowPowerUsePerHoldTick.
+fn bow_power_per_draw() -> i32 {
+    config::i32(k::BOW_ENERGY_USE_PER_DRAW)
+}
+fn bow_power_per_hold_tick() -> i32 {
+    config::i32(k::BOW_ENERGY_USE_PER_HOLD_TICK)
+}
+
+/// One bow's draw times, forces, FOV multipliers and damage bonuses, by Empowered level + 1 (0 = unpowered).
+struct BowKeys {
+    draw: [&'static str; 6],
+    force: [&'static str; 6],
+    fov: [&'static str; 6],
+    damage: [&'static str; 6],
+}
+const DARK_BOW: BowKeys = BowKeys {
+    draw: [k::DARK_BOW_DRAW_SPEED_UNPOWERED, k::DARK_BOW_DRAW_SPEED1, k::DARK_BOW_DRAW_SPEED2, k::DARK_BOW_DRAW_SPEED3, k::DARK_BOW_DRAW_SPEED4, k::DARK_BOW_DRAW_SPEED5],
+    force: [k::DARK_BOW_FORCE_UNPOWERED, k::DARK_BOW_FORCE1, k::DARK_BOW_FORCE2, k::DARK_BOW_FORCE3, k::DARK_BOW_FORCE4, k::DARK_BOW_FORCE5],
+    fov: [k::DARK_BOW_FOV_UNPOWERED, k::DARK_BOW_FOV1, k::DARK_BOW_FOV2, k::DARK_BOW_FOV3, k::DARK_BOW_FOV4, k::DARK_BOW_FOV5],
+    damage: [k::DARK_BOW_DAMAGE_UNPOWERED, k::DARK_BOW_DAMAGE1, k::DARK_BOW_DAMAGE2, k::DARK_BOW_DAMAGE3, k::DARK_BOW_DAMAGE4, k::DARK_BOW_DAMAGE5],
+};
+const END_BOW: BowKeys = BowKeys {
+    draw: [k::END_BOW_DRAW_SPEED_UNPOWERED, k::END_BOW_DRAW_SPEED1, k::END_BOW_DRAW_SPEED2, k::END_BOW_DRAW_SPEED3, k::END_BOW_DRAW_SPEED4, k::END_BOW_DRAW_SPEED5],
+    force: [k::END_BOW_FORCE_UNPOWERED, k::END_BOW_FORCE1, k::END_BOW_FORCE2, k::END_BOW_FORCE3, k::END_BOW_FORCE4, k::END_BOW_FORCE5],
+    fov: [k::END_BOW_FOV_UNPOWERED, k::END_BOW_FOV1, k::END_BOW_FOV2, k::END_BOW_FOV3, k::END_BOW_FOV4, k::END_BOW_FOV5],
+    damage: [k::END_BOW_DAMAGE_UNPOWERED, k::END_BOW_DAMAGE1, k::END_BOW_DAMAGE2, k::END_BOW_DAMAGE3, k::END_BOW_DAMAGE4, k::END_BOW_DAMAGE5],
+};
 
 /// The tool material's efficiency (EquipmentData: 8 for Dark Steel, 12 for End Steel).
 fn efficiency(it: &DsItem) -> f32 {
@@ -71,9 +143,10 @@ struct Server {
     /// hitByDarkSteelSword: the entities a powered sword hit can't teleport.
     hit: HashSet<u32>,
     /// A shot's force multiplier for the arrow the shooter's bow is about to spawn.
-    shots: HashMap<u32, (f32, i64)>,
+    shots: HashMap<u32, (f32, f64, i64)>,
     /// Direct: drops to put into a player's inventory at the next tick (player, stacks, where they fall otherwise).
-    direct: Vec<(u128, Vec<ItemStack>, [f64; 3])>,
+    /// (player, stacks, where they fall otherwise, whether the main hand pays 100 energy a stack)
+    direct: Vec<(u128, Vec<ItemStack>, [f64; 3], bool)>,
     /// The break that started the area work (the extra breaks don't start their own).
     busy: bool,
 }
@@ -113,7 +186,7 @@ fn hardness(host: &dyn Host, level: LevelRef, pos: Pos) -> f32 {
     level.block_state(host, pos).and_then(|s| host.block_states().destroy_speed(s)).unwrap_or(0.0)
 }
 
-fn enchant_level(s: &ItemStack, id: &str) -> i32 {
+pub(crate) fn enchant_level(s: &ItemStack, id: &str) -> i32 {
     let Some(Tag::Compound(c)) = component(s, "minecraft:enchantments") else { return 0 };
     let levels = match c.get(&js("levels")) {
         Some(Tag::Compound(l)) => l.clone(),
@@ -147,15 +220,15 @@ pub(crate) fn attribute_modifiers(s: &ItemStack, m: &mut ItemAttributeModifiers)
         return;
     }
     let Some(h) = holder(s) else { return };
-    if h.energy < SWORD_POWER_PER_HIT {
+    if h.energy < sword_power_per_hit() {
         return;
     }
     let l = h.level.clamp(0, 4) as usize;
     if let (Some(a), Some(id)) = (ident("minecraft:attack_damage"), ident("enderio:empowered_attack")) {
-        m.replace(a, AttributeModifier::new(id, SWORD_DAMAGE[l], AttributeOperation::AddValue), EquipmentSlotGroup::MainHand);
+        m.replace(a, AttributeModifier::new(id, sword_damage(l), AttributeOperation::AddValue), EquipmentSlotGroup::MainHand);
     }
     if let (Some(a), Some(id)) = (ident("minecraft:attack_speed"), ident("enderio:empowered_attack_speed")) {
-        m.replace(a, AttributeModifier::new(id, SWORD_SPEED[l], AttributeOperation::AddValue), EquipmentSlotGroup::MainHand);
+        m.replace(a, AttributeModifier::new(id, sword_speed(l), AttributeOperation::AddValue), EquipmentSlotGroup::MainHand);
     }
 }
 
@@ -203,8 +276,8 @@ pub(crate) fn hurt_enemy(host: &mut dyn ServerHost, event: &mut HurtEnemyEvent<'
         return;
     }
     let Some(p) = host.players().acting_player() else { return };
-    if energy_of(&s) >= SWORD_POWER_PER_HIT {
-        armor::use_energy(host, p, EquipmentSlot::MainHand, SWORD_POWER_PER_HIT);
+    if energy_of(&s) >= sword_power_per_hit() {
+        armor::use_energy(host, p, EquipmentSlot::MainHand, sword_power_per_hit());
         sv(|st| st.hit.insert(event.entity));
     }
 }
@@ -280,7 +353,7 @@ pub(crate) fn living_drops(host: &mut dyn ServerHost, event: &mut LivingDropsEve
         _ => 0,
     };
     let fake = p.is_fake(&*host).unwrap_or(false);
-    let powered = holder(&sword).filter(|h| h.energy >= SWORD_POWER_PER_HIT).map(|h| h.level);
+    let powered = holder(&sword).filter(|h| h.energy >= sword_power_per_hit()).map(|h| h.level);
     let chance = skulls::chance(kind, looting, Some((it.tier, powered)), fake);
     let n = chance as i32 + i32::from(rand() < chance.fract());
     if n > 0
@@ -316,9 +389,9 @@ pub(crate) fn pearl_count(looting: i32, rand: &mut dyn FnMut() -> f64) -> i32 {
             n += 1;
         }
     };
-    roll(PEARL_CHANCE);
+    roll(pearl_chance());
     for _ in 0..looting {
-        roll(PEARL_CHANCE_PER_LOOTING);
+        roll(pearl_chance_per_looting());
     }
     n
 }
@@ -341,7 +414,7 @@ fn direct_drops(host: &mut dyn ServerHost, p: PlayerRef, event: &mut LivingDrops
     }
     let at = host.entity(event.entity).and_then(|e| e.position(&*host)).unwrap_or([0.0; 3]);
     event.drops.clear();
-    sv(|s| s.direct.push((uuid, stacks, at)));
+    sv(|s| s.direct.push((uuid, stacks, at, true)));
 }
 
 /// blockDropEvent: a block broken with a Direct tool drops into the inventory, 100 energy a stack.
@@ -363,14 +436,14 @@ pub(crate) fn block_drops(level: &dyn LevelHost, event: &mut BlockDropsEvent<'_>
     }
     event.drops.clear();
     let p = pa(event.pos);
-    sv(|s| s.direct.push((uuid, stacks, [f64::from(p[0]) + 0.5, f64::from(p[1]) + 0.5, f64::from(p[2]) + 0.5])));
+    sv(|s| s.direct.push((uuid, stacks, [f64::from(p[0]) + 0.5, f64::from(p[1]) + 0.5, f64::from(p[2]) + 0.5], true)));
 }
 
 /// fakeItemPickup for the queued drops: what the inventory takes is paid for (a stack each); the rest falls where
 /// it would have.
 pub(crate) fn server_tick(host: &mut dyn ServerHost) {
     let queued = sv(|s| std::mem::take(&mut s.direct));
-    for (uuid, stacks, at) in queued {
+    for (uuid, stacks, at, charge) in queued {
         let Some(p) = host.player(uuid) else { continue };
         let mut picked = 0;
         for s in stacks {
@@ -385,8 +458,8 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
                 let _ = level.spawn_item(host, at[0], at[1], at[2], r, 10);
             }
         }
-        if picked > 0 {
-            armor::use_energy(host, p, EquipmentSlot::MainHand, picked * DIRECT_POWER);
+        if charge && picked > 0 {
+            armor::use_energy(host, p, EquipmentSlot::MainHand, picked * direct_power());
         }
     }
     sv(|s| {
@@ -397,7 +470,42 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
     });
 }
 
+/// DirectUpgrade.doDirect without the energy: Tinkers' enderpickup trait (TraitPickup) queues block drops here.
+pub(crate) fn queue_direct(uuid: u128, stacks: Vec<ItemStack>, at: [f64; 3]) {
+    sv(|s| s.direct.push((uuid, stacks, at, false)));
+}
+
 // ---- Break speed (getDestroySpeed and the tools' BreakSpeed handlers)
+
+/// The materials' `miningLevel` (Dark Steel 4, End Steel 5: getHarvestLevel of the pickaxe and axe). 26.x tools end
+/// at netherite (Java level 4), so a level of 4 or more is the item's own rules; a lower one takes away the blocks of
+/// that level's `incorrect_for_*_tool` tag (0 wood, 1 stone, 2 iron, 3 diamond).
+pub(crate) fn harvest_check(side: HostSide, event: &mut PlayerHarvestCheckEvent) {
+    if !event.can_harvest {
+        return;
+    }
+    let (host, p): (&dyn Host, Option<PlayerRef>) = match &side {
+        HostSide::Server(h) => (&**h as &dyn Host, h.players().server_players().into_iter().find(|p| p.entity().id() == event.player)),
+        HostSide::Client(h) => (&**h as &dyn Host, h.local_player().filter(|p| p.entity().id() == event.player)),
+    };
+    let Some(p) = p else { return };
+    let Some((_, it)) = held_ds(host, p) else { return };
+    if !matches!(it.kind, Kind::Pickaxe | Kind::Axe) {
+        return;
+    }
+    let mining = config::int(if it.tier >= 2 { k::END_STEEL_MINING_LEVEL } else { k::DARK_STEEL_MINING_LEVEL });
+    let tag = match mining {
+        i64::MIN..=0 => "minecraft:incorrect_for_wooden_tool",
+        1 => "minecraft:incorrect_for_stone_tool",
+        2 => "minecraft:incorrect_for_iron_tool",
+        3 => "minecraft:incorrect_for_diamond_tool",
+        _ => return,
+    };
+    let Some(level) = p.entity().level(host) else { return };
+    if in_block_tag(host, level, event.pos, tag) {
+        event.can_harvest = false;
+    }
+}
 
 pub(crate) fn break_speed(side: HostSide, event: &mut PlayerBreakSpeedEvent) {
     let (host, p): (&dyn Host, Option<PlayerRef>) = match &side {
@@ -414,29 +522,29 @@ pub(crate) fn break_speed(side: HostSide, event: &mut PlayerBreakSpeedEvent) {
     let eff = efficiency(it);
     match it.kind {
         Kind::Pickaxe => {
-            let obsidian = energy > PICK_OBSIDIAN_POWER
-                && (block_id(host, level, pos) == "minecraft:obsidian" || hardness(host, level, pos) >= PICK_OBSIDIAN_HARDNESS);
+            let obsidian = energy > pick_obsidian_power()
+                && (block_id(host, level, pos) == "minecraft:obsidian" || hardness(host, level, pos) >= pick_obsidian_hardness());
             if obsidian {
-                event.new_speed = event.original_speed / eff.max(1.0) * (eff + EFFICIENCY_BOOST + PICK_OBSIDIAN_EFFICIENCY);
+                event.new_speed = event.original_speed / eff.max(1.0) * (eff + pick_efficiency_boost() + pick_obsidian_efficiency());
             } else if powered && event.original_speed >= eff {
-                event.new_speed = event.original_speed * (eff + EFFICIENCY_BOOST) / eff;
+                event.new_speed = event.original_speed * (eff + pick_efficiency_boost()) / eff;
             } else if in_block_tag(host, level, pos, "c:glass_blocks") && event.original_speed < eff {
                 // Material.GLASS: the pickaxe's full efficiency.
                 event.new_speed = eff;
             }
         }
         Kind::Axe => {
-            if !sneaking(host, p) && energy > AXE_MULTI_POWER && in_block_tag(host, level, pos, "minecraft:logs") {
-                event.new_speed = event.original_speed / AXE_SPEED_PENALTY;
+            if !sneaking(host, p) && energy > axe_multi_power() && in_block_tag(host, level, pos, "minecraft:logs") {
+                event.new_speed = event.original_speed / axe_speed_penalty();
             } else if in_block_tag(host, level, pos, "minecraft:leaves") {
                 event.new_speed = 6.0;
             } else if powered && event.original_speed >= eff {
-                event.new_speed = event.original_speed * (eff + EFFICIENCY_BOOST) / eff;
+                event.new_speed = event.original_speed * (eff + axe_efficiency_boost()) / eff;
             }
         }
         Kind::Shears => {
-            if event.original_speed > 2.0 && energy > SHEARS_POWER {
-                event.new_speed = event.original_speed * SHEARS_EFFICIENCY;
+            if event.original_speed > 2.0 && energy > shears_power() {
+                event.new_speed = event.original_speed * shears_efficiency();
             }
         }
         Kind::Crook => {
@@ -463,10 +571,10 @@ pub(crate) fn break_block(host: &mut dyn ServerHost, event: &mut BreakBlockEvent
         Kind::Pickaxe => {
             let energy = energy_of(&s);
             if hardness(&*host, level, pos) != 0.0
-                && energy > PICK_OBSIDIAN_POWER
-                && (block_id(&*host, level, pos) == "minecraft:obsidian" || hardness(&*host, level, pos) >= PICK_OBSIDIAN_HARDNESS)
+                && energy > pick_obsidian_power()
+                && (block_id(&*host, level, pos) == "minecraft:obsidian" || hardness(&*host, level, pos) >= pick_obsidian_hardness())
             {
-                armor::use_energy(host, p, EquipmentSlot::MainHand, PICK_OBSIDIAN_POWER);
+                armor::use_energy(host, p, EquipmentSlot::MainHand, pick_obsidian_power());
             }
             if !sneaking(&*host, p) && has_kind(&s, U::Tnt) && find(U::Tnt, 0).is_some_and(|u| active(&*host, p, u)) {
                 explode(host, p, level, pos, &s);
@@ -476,13 +584,13 @@ pub(crate) fn break_block(host: &mut dyn ServerHost, event: &mut BreakBlockEvent
             if !sneaking(&*host, p) && energy::empowered_level(&s).is_some() && in_block_tag(&*host, level, pos, "minecraft:logs") {
                 let wood = block_id(&*host, level, pos);
                 let targets = tree(&*host, level, pos, &|h: &dyn Host, q: Pos| block_id(h, level, q) == wood || in_block_tag(h, level, q, "minecraft:leaves"));
-                multi_harvest(host, p, level, pos, targets, AXE_MULTI_POWER, |h, q| in_block_tag(h, level, q, "minecraft:logs"));
+                multi_harvest(host, p, level, pos, targets, axe_multi_power(), |h, q| in_block_tag(h, level, q, "minecraft:logs"));
             }
         }
         Kind::Crook => {
             if !sneaking(&*host, p) && energy::empowered_level(&s).is_some() && in_block_tag(&*host, level, pos, "minecraft:leaves") {
                 let targets = tree(&*host, level, pos, &|h: &dyn Host, q: Pos| in_block_tag(h, level, q, "minecraft:leaves"));
-                multi_harvest(host, p, level, pos, targets, CROOK_MULTI_POWER, |_, _| true);
+                multi_harvest(host, p, level, pos, targets, crook_multi_power(), |_, _| true);
             }
             if in_block_tag(&*host, level, pos, "minecraft:leaves") && enchant_level(&s, "minecraft:silk_touch") == 0 {
                 crook_extra(host, p, level, pos, &s);
@@ -500,7 +608,7 @@ fn tree(host: &dyn Host, level: LevelRef, start: Pos, target: &dyn Fn(&dyn Host,
     let mut out = vec![start];
     let mut seen: HashSet<Pos> = HashSet::from([start]);
     let mut next: VecDeque<Pos> = VecDeque::from([start]);
-    let inside = |q: Pos| (q[0] - start[0]).abs() <= HARVEST_RADIUS && (q[2] - start[2]).abs() <= HARVEST_RADIUS && q[1] >= start[1] && q[1] <= start[1] + HARVEST_HEIGHT;
+    let inside = |q: Pos| (q[0] - start[0]).abs() <= harvest_radius() && (q[2] - start[2]).abs() <= harvest_radius() && q[1] >= start[1] && q[1] <= start[1] + harvest_height();
     while let Some(c) = next.pop_front() {
         for dx in -1..=1 {
             for dy in -1..=1 {
@@ -560,7 +668,7 @@ fn multi_harvest(host: &mut dyn ServerHost, p: PlayerRef, level: LevelRef, origi
 
 /// ItemDarkSteelCrook.onHarvest: leaves broken with the crook drop again, 3 more rolls (5 powered).
 fn crook_extra(host: &mut dyn ServerHost, p: PlayerRef, level: LevelRef, pos: Pos, s: &ItemStack) {
-    let loops = if energy_of(s) > 1 { CROOK_EXTRA_POWERED } else { CROOK_EXTRA_UNPOWERED };
+    let loops = if energy_of(s) > 1 { crook_extra_powered() } else { crook_extra_unpowered() };
     let id = block_id(&*host, level, pos);
     let Some((ns, path)) = id.split_once(':') else { return };
     let table = format!("{ns}:blocks/{path}");
@@ -578,11 +686,11 @@ fn crook_extra(host: &mut dyn ServerHost, p: PlayerRef, level: LevelRef, pos: Po
 /// pays 250 a block; each is sheared with the shears (their drops, their wear).
 fn shear_area(host: &mut dyn ServerHost, p: PlayerRef, level: LevelRef, pos: Pos, s: &ItemStack) {
     let stored = energy_of(s);
-    if stored < SHEARS_POWER {
+    if stored < shears_power() {
         return;
     }
     let mut targets = Vec::new();
-    let r = SHEARS_BLOCK_AREA;
+    let r = shears_block_area();
     for dx in -r..=r {
         for dy in -r..=r {
             for dz in -r..=r {
@@ -594,7 +702,7 @@ fn shear_area(host: &mut dyn ServerHost, p: PlayerRef, level: LevelRef, pos: Pos
         }
     }
     targets.sort_by_key(|q| dist2(*q, pos));
-    let max = (stored / SHEARS_POWER) as usize;
+    let max = (stored / shears_power()) as usize;
     for q in targets.into_iter().take(max.saturating_sub(1)) {
         let tool = main_hand(&*host, p);
         if level.destroy_block(host, q, true, tool.as_ref(), Some(p.entity()), false).ok().flatten().is_some() {
@@ -622,13 +730,13 @@ fn shearable(host: &dyn Host, level: LevelRef, q: Pos) -> bool {
 /// real shears take the wear).
 pub(crate) fn shear_mobs(host: &mut dyn ServerHost, p: PlayerRef, target: u32, s: &ItemStack) {
     let stored = energy_of(s);
-    if stored < SHEARS_POWER {
+    if stored < shears_power() {
         return;
     }
     let Some(t) = host.entity(target) else { return };
     let Some(level) = t.level(&*host) else { return };
     let Some(c) = t.position(&*host) else { return };
-    let r = SHEARS_ENTITY_AREA;
+    let r = shears_entity_area();
     let mut found = Vec::new();
     let _ = level.visit_entities_in(&*host, [c[0] - r, c[1] - r, c[2] - r], [c[0] + r, c[1] + r, c[2] + r], &mut |e| {
         if e != t {
@@ -646,7 +754,7 @@ pub(crate) fn shear_mobs(host: &mut dyn ServerHost, p: PlayerRef, target: u32, s
         let db = b.distance_to_sqr(&*host, c).unwrap_or(f64::MAX);
         da.total_cmp(&db)
     });
-    let max = (stored / SHEARS_POWER) as usize;
+    let max = (stored / shears_power()) as usize;
     let Some(fake) = host.fake_player(level, SHEARS_FAKE_UUID, "[Dark Shears]") else { return };
     let eye = p.entity().eye_position(&*host).unwrap_or(c);
     for e in found.into_iter().take(max.saturating_sub(1)) {
@@ -728,6 +836,24 @@ pub(crate) fn aoe_box(pos: Pos, face: Direction, (xz, y, xyz): (i32, i32, i32), 
     (min, max)
 }
 
+/// ExplosiveTargets (explosiveUpgradeTargets: DEFAULT, NO_INVENTORY, CUSTOM, DEFAULT_AND_CUSTOM, ALL), with the
+/// explosiveUpgradeCustomStone / ...CustomDirt lists (block ids; a Things entry), read at each use. `has_entity` is
+/// whether the block has a block entity (NO_INVENTORY: `!hasTileEntity`).
+fn explosive_matches(id: &str, spoon: bool, has_entity: impl FnOnce() -> bool) -> bool {
+    let mode = config::text(k::EXPLOSIVE_TARGETS);
+    let custom = |id: &str, spoon: bool| {
+        let has = |key: &str| config::list(key).iter().any(|e| e.trim() == id);
+        has(k::EXPLOSIVE_CUSTOM_STONE) || (spoon && has(k::EXPLOSIVE_CUSTOM_DIRT))
+    };
+    match mode.trim().to_ascii_uppercase().as_str() {
+        "NO_INVENTORY" => !has_entity(),
+        "CUSTOM" => custom(id, spoon),
+        "DEFAULT_AND_CUSTOM" => explosive_target(id, spoon) || custom(id, spoon),
+        "ALL" => true,
+        _ => explosive_target(id, spoon),
+    }
+}
+
 /// ExplosiveTargets.DEFAULT: the stones, and with the spoon the dirts.
 fn explosive_target(id: &str, spoon: bool) -> bool {
     const STONES: [&str; 24] = [
@@ -765,13 +891,13 @@ fn explode(host: &mut dyn ServerHost, p: PlayerRef, level: LevelRef, pos: Pos, s
                     continue;
                 }
                 let Some(tool) = main_hand(&*host, p) else { break 'all };
-                if energy_of(&tool) < TNT_POWER {
+                if energy_of(&tool) < tnt_power() {
                     break 'all;
                 }
                 let id = block_id(&*host, level, q);
                 let h = hardness(&*host, level, q);
                 let h = if h >= 0.0 { h } else { f32::MAX };
-                if !explosive_target(&id, spoon) || reference < h {
+                if !explosive_matches(&id, spoon, || host.block_entity(level, q).is_some()) || reference < h {
                     continue;
                 }
                 let Some(state) = level.block_state(&*host, q) else { continue };
@@ -781,8 +907,8 @@ fn explode(host: &mut dyn ServerHost, p: PlayerRef, level: LevelRef, pos: Pos, s
                 if level.destroy_block(host, q, true, Some(&tool), Some(p.entity()), false).ok().flatten().is_none() {
                     continue;
                 }
-                armor::use_energy(host, p, EquipmentSlot::MainHand, TNT_POWER);
-                if rand() < TNT_WEAR_CHANCE {
+                armor::use_energy(host, p, EquipmentSlot::MainHand, tnt_power());
+                if rand() < tnt_wear_chance() {
                     let _ = LivingRef::new(p.entity()).hurt_and_break(host, EquipmentSlot::MainHand, 1);
                 }
                 done = true;
@@ -877,7 +1003,7 @@ pub(crate) fn use_on(host: &mut dyn ServerHost, event: &mut UseOnEvent<'_>) -> O
     let air_above = block_id(&*host, level, above) == "minecraft:air";
     let id = block_id(&*host, level, pos);
     let (to, sound) = match it.kind {
-        Kind::Pickaxe if has_kind(event.stack, U::Spoon) && air_above && id == "minecraft:grass_block" => ("minecraft:dirt_path", "minecraft:item.shovel.flatten"),
+        Kind::Pickaxe if has_kind(event.stack, U::Spoon) && config::bool(k::SPOON_ENABLE_PATH_MAKING) && air_above && id == "minecraft:grass_block" => ("minecraft:dirt_path", "minecraft:item.shovel.flatten"),
         Kind::Axe | Kind::Crook if has_kind(event.stack, U::Hoe) && air_above => match id.as_str() {
             "minecraft:grass_block" | "minecraft:dirt_path" | "minecraft:dirt" => ("minecraft:farmland", "minecraft:item.hoe.till"),
             "minecraft:coarse_dirt" => ("minecraft:dirt", "minecraft:item.hoe.till"),
@@ -909,13 +1035,27 @@ fn face_of(n: [i32; 3]) -> BlockFace {
 
 // ---- The bow (ItemDarkSteelBow)
 
-fn bow_tables(it: &DsItem) -> (&'static [i32; 6], &'static [f32; 6], &'static [f32; 6]) {
-    if it.tier >= 2 { (&END_BOW_DRAW, &END_BOW_FORCE, &END_BOW_FOV) } else { (&DARK_BOW_DRAW, &DARK_BOW_FORCE, &DARK_BOW_FOV) }
+fn bow_keys(it: &DsItem) -> &'static BowKeys {
+    if it.tier >= 2 { &END_BOW } else { &DARK_BOW }
+}
+impl BowKeys {
+    fn draw_time(&self, i: usize) -> i32 {
+        config::i32(self.draw[i]).max(1)
+    }
+    fn force(&self, i: usize) -> f32 {
+        config::f32(self.force[i])
+    }
+    fn fov(&self, i: usize) -> f32 {
+        config::f32(self.fov[i])
+    }
+    fn damage(&self, i: usize) -> f64 {
+        config::f64(self.damage[i])
+    }
 }
 
 /// The index into the bow's tables: the Empowered level + 1 while it holds a draw's energy, else 0 (getDrawTime).
 fn bow_index(s: &ItemStack) -> usize {
-    holder(s).filter(|h| h.energy >= BOW_POWER_PER_DRAW).map_or(0, |h| (h.level + 1).clamp(0, 5) as usize)
+    holder(s).filter(|h| h.energy >= bow_power_per_draw()).map_or(0, |h| (h.level + 1).clamp(0, 5) as usize)
 }
 
 /// getRequiredPower: 750 for a full draw (its share for less), 5 a tick held past it.
@@ -924,9 +1064,9 @@ pub(crate) fn bow_power(draw: i32, draw_time: i32) -> i32 {
         return 0;
     }
     let ratio = (draw as f32 / draw_time as f32).min(1.0);
-    let mut p = (BOW_POWER_PER_DRAW as f32 * ratio).ceil() as i32;
+    let mut p = (bow_power_per_draw() as f32 * ratio).ceil() as i32;
     if draw > draw_time {
-        p += (draw - draw_time) * BOW_POWER_PER_HOLD_TICK;
+        p += (draw - draw_time) * bow_power_per_hold_tick();
     }
     p
 }
@@ -935,14 +1075,14 @@ pub(crate) fn bow_power(draw: i32, draw_time: i32) -> i32 {
 /// kept for the arrow it spawns, the energy paid.
 pub(crate) fn arrow_loose(host: &mut dyn ServerHost, event: &mut ArrowLooseEvent<'_>) {
     let Some(it) = item_of(event.stack).filter(|i| i.kind == Kind::Bow) else { return };
-    let (draws, forces, _) = bow_tables(it);
+    let keys = bow_keys(it);
     let i = bow_index(event.stack);
-    let draw_time = draws[i];
+    let draw_time = keys.draw_time(i);
     let held = event.charge;
     event.charge = ((held as f32) * 20.0 / draw_time as f32).round() as i32;
     let Some(p) = host.players().acting_player() else { return };
     let now = p.entity().level(&*host).and_then(|l| l.game_time(&*host)).unwrap_or(0);
-    sv(|s| s.shots.insert(p.entity().id(), (forces[i], now)));
+    sv(|s| s.shots.insert(p.entity().id(), (keys.force(i), keys.damage(i), now)));
     if holder(event.stack).is_some() && !p.is_creative(&*host).unwrap_or(false) {
         let hand = LivingRef::new(p.entity()).used_item_hand(&*host).unwrap_or(Hand::Main);
         let slot = if hand == Hand::Main { EquipmentSlot::MainHand } else { EquipmentSlot::OffHand };
@@ -968,13 +1108,20 @@ pub(crate) fn arrow_joined(host: &mut dyn ServerHost, event: &EntityJoinLevelEve
     let e = event.subject;
     let Some(owner) = e.owner(&*host) else { return };
     let now = e.level(&*host).and_then(|l| l.game_time(&*host)).unwrap_or(0);
-    let Some((force, at)) = sv(|s| s.shots.remove(&owner.id())) else { return };
+    let Some((force, damage, at)) = sv(|s| s.shots.remove(&owner.id())) else { return };
     if now - at > 1 {
         return;
     }
     if let Some(v) = e.delta_movement(&*host) {
         let f = f64::from(force);
         let _ = e.set_delta_movement(host, [v[0] * f, v[1] * f, v[2] * f]);
+    }
+    // getDamageBonus: the bow's damage bonus for its Empowered level is added to the arrow's base damage.
+    if damage != 0.0
+        && let Some(proj) = host.projectile(e)
+        && let Some(base) = proj.base_damage(&*host)
+    {
+        let _ = proj.set_base_damage(host, base + damage);
     }
 }
 
@@ -986,8 +1133,8 @@ pub(crate) fn bow_pull(input: &ItemModelPropertyInput<'_>) -> f32 {
     if !owner.using_this_item {
         return 0.0;
     }
-    let (draws, _, _) = bow_tables(it);
-    (owner.use_duration - owner.use_item_remaining_ticks) as f32 / draws[bow_index(input.stack)] as f32
+    let draw_time = bow_keys(it).draw_time(bow_index(input.stack));
+    (owner.use_duration - owner.use_item_remaining_ticks) as f32 / draw_time as f32
 }
 
 /// onFovUpdateEvent: drawing the bow zooms in by its FOV multiplier.
@@ -996,16 +1143,16 @@ pub(crate) fn bow_fov(host: &dyn ClientHost, event: &mut ComputeFovModifierEvent
     let Some(s) = living.with_hand_item(host, Hand::Main, |s| s.project()).flatten() else { return };
     let Some(it) = item_of(&s).filter(|i| i.kind == Kind::Bow) else { return };
     let Some(left) = living.item_use_remaining(host).filter(|r| *r > 0) else { return };
-    let (draws, _, fovs) = bow_tables(it);
+    let keys = bow_keys(it);
     let i = bow_index(&s);
     let duration = 72_000 - left;
-    let mut ratio = duration as f32 / draws[i] as f32;
+    let mut ratio = duration as f32 / keys.draw_time(i) as f32;
     if ratio > 1.0 {
         ratio = 1.0;
     } else {
         ratio *= ratio;
     }
-    event.modifier = 1.0 - ratio * fovs[i];
+    event.modifier = 1.0 - ratio * keys.fov(i);
 }
 
 // ---- The tools' right click (onItemRightClick: sneaking opens the upgrade screen)
@@ -1113,6 +1260,40 @@ mod tests {
         assert_eq!(bow_power(10, 20), 375);
         assert_eq!(bow_power(20, 20), 750);
         assert_eq!(bow_power(30, 20), 800);
+    }
+
+    /// The config defaults are the constants these numbers were before they were read from the config.
+    #[test]
+    fn config_defaults_match_the_old_constants() {
+        assert_eq!(sword_power_per_hit(), 750);
+        let damage: Vec<f64> = (0..5).map(sword_damage).collect();
+        assert_eq!(damage, [1.0, 2.0, 3.0, 4.0, 5.0]);
+        let speed: Vec<f64> = (0..5).map(sword_speed).collect();
+        assert_eq!(speed, [0.4, 0.45, 0.5, 0.55, 0.6]);
+        assert_eq!((pearl_chance(), pearl_chance_per_looting()), (1.05, 0.5));
+        assert_eq!((pick_obsidian_power(), pick_obsidian_efficiency(), pick_obsidian_hardness(), pick_efficiency_boost()), (10_000, 50.0, 40.0, 2.0));
+        assert_eq!((axe_multi_power(), axe_speed_penalty(), axe_efficiency_boost(), harvest_radius(), harvest_height()), (1_500, 4.0, 2.0, 12, 30));
+        assert_eq!((crook_multi_power(), crook_extra_unpowered(), crook_extra_powered()), (150, 3, 5));
+        assert_eq!((shears_power(), shears_efficiency(), shears_block_area(), shears_entity_area()), (250, 2.0, 4, 5.0));
+        assert_eq!((tnt_power(), tnt_wear_chance(), direct_power()), (20, 0.3, 100));
+        assert_eq!((bow_power_per_draw(), bow_power_per_hold_tick()), (750, 5));
+        let dark = &DARK_BOW;
+        assert_eq!((0..6).map(|i| dark.draw_time(i)).collect::<Vec<_>>(), [30, 20, 18, 16, 14, 12]);
+        assert_eq!((0..6).map(|i| dark.force(i)).collect::<Vec<_>>(), [1.1, 1.2, 1.3, 1.4, 1.5, 1.6]);
+        assert_eq!((0..6).map(|i| dark.fov(i)).collect::<Vec<_>>(), [0.25, 0.3, 0.35, 0.4, 0.45, 0.5]);
+        let end = &END_BOW;
+        assert_eq!((0..6).map(|i| end.draw_time(i)).collect::<Vec<_>>(), [20, 15, 12, 11, 10, 9]);
+        assert_eq!((0..6).map(|i| end.force(i)).collect::<Vec<_>>(), [1.25, 1.35, 1.45, 1.55, 1.65, 1.75]);
+        assert_eq!((0..6).map(|i| end.fov(i)).collect::<Vec<_>>(), [0.3, 0.35, 0.4, 0.45, 0.5, 0.55]);
+        assert!((0..6).all(|i| dark.damage(i) == 0.0 && end.damage(i) == 0.0));
+    }
+
+    #[test]
+    fn explosive_target_modes_default() {
+        // explosiveUpgradeTargets defaults to DEFAULT: the stones, the dirts with the spoon, no entity check.
+        assert!(explosive_matches("minecraft:stone", false, || panic!("not asked")));
+        assert!(!explosive_matches("minecraft:dirt", false, || panic!("not asked")));
+        assert!(explosive_matches("minecraft:dirt", true, || panic!("not asked")));
     }
 
     #[test]

@@ -484,8 +484,11 @@ pub(crate) fn legacy_text(line: &str) -> Text {
 /// are written (one the world changed meanwhile through the host keeps that change); data slots keep their count,
 /// as the game took a tick's values and not a new length. Saved changes mark the chunk (`setChanged`), as the
 /// payload's write-back did.
+///
+/// `hz_t` (the block entity's tick counter for every-N-ticks work) is the level's game time, put into both copies so
+/// it never counts as a change: an idle block entity then writes nothing back and isn't marked changed each tick.
 pub(crate) fn tick_copy(event: &mut BlockEntityTickEvent<'_>, tick: impl FnOnce(&mut dyn ServerHost, Pos, &mut mod_api::item::containers::ModBlockEntityFields)) {
-    scope_copy(&mut event.subject, tick);
+    scope_copy_clock(&mut event.subject, true, tick);
 }
 
 /// A block entity's saved compound, slots and menu data, copied from a read-only view.
@@ -500,11 +503,20 @@ pub(crate) fn view_fields(view: &mod_api::BlockEntityDataView<'_>) -> mod_api::i
 /// `tick_copy` for any hook that hands a [`BlockEntityScope`] (menu buttons, shift-clicks): `f` works on a copy of
 /// the entity's fields with the server host, and what it changed is written back. `None` if the entity is gone.
 pub(crate) fn scope_copy<R>(subject: &mut mod_api::BlockEntityScope<'_>, f: impl FnOnce(&mut dyn ServerHost, Pos, &mut mod_api::item::containers::ModBlockEntityFields) -> R) -> Option<R> {
-    let (pos, handle, before) = subject.with_view(|view| {
+    scope_copy_clock(subject, false, f)
+}
+
+fn scope_copy_clock<R>(subject: &mut mod_api::BlockEntityScope<'_>, clock: bool, f: impl FnOnce(&mut dyn ServerHost, Pos, &mut mod_api::item::containers::ModBlockEntityFields) -> R) -> Option<R> {
+    let (pos, handle, mut before) = subject.with_view(|view| {
         let items = (0..view.item_slots() as u32).map(|i| view.item_slot(i).and_then(|s| s.to_owned())).collect();
         let fields = mod_api::item::containers::ModBlockEntityFields { nbt: view.nbt().clone(), items, data: view.data_slots().to_vec() };
         (view.position(), view.handle(), fields)
     })?;
+    if clock {
+        let host = subject.host();
+        let t = here(&*host).and_then(|l| l.game_time(&*host)).unwrap_or(0);
+        si(&mut before.nbt, "hz_t", t as i32);
+    }
     let mut after = before.clone();
     let out = f(subject.host(), pos, &mut after);
     if after == before {

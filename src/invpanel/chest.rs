@@ -190,8 +190,7 @@ fn tick(host: &mut dyn ServerHost, pos: Pos, e: &mut crate::machine::Fields) {
         si(&mut e.nbt, "hz_active", i32::from(powered));
         set_prop_in(host, level, pos, "active", if powered { "true" } else { "false" });
     }
-    let t = gi(&e.nbt, "hz_t", 0).wrapping_add(1);
-    si(&mut e.nbt, "hz_t", t);
+    let t = gi(&e.nbt, "hz_t", 0); // the game time (tick_copy)
     if powered && t % 20 == 0 {
         side_io(host, level, pos, n, face_modes(&e.nbt));
     }

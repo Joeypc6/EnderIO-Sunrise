@@ -166,9 +166,9 @@ fn tank_defs(m: &Mach) -> Vec<(&'static str, i32, bool, bool)> {
         // TileWeatherObelisk's inputTank: WeatherConfig.tankSize, never drained from outside.
         Kind::Weather => vec![("inputTank", config::i32(config::k::WEATHER_TANK_SIZE), true, false)],
         // TileFarmStation: FarmConfig.waterTankSize, water only (SmartTank(WATER)), filled from outside.
-        Kind::Farm => vec![("tank", crate::farm::TANK_SIZE, true, false)],
+        Kind::Farm => vec![("tank", config::i32(config::k::FARM_WATER_TANK_SIZE), true, false)],
         // TileInventoryPanel: a 2,000 mB Nutrient Distillation tank, filled from outside, never drained (setCanDrain false).
-        Kind::InvPanel => vec![("fuelTank", 2000, true, false)],
+        Kind::InvPanel => vec![("fuelTank", if config::bool(config::k::INVPANEL_INVENTORY_PANEL_FREE) { 0 } else { 2000 }, true, false)],
         // TileNiard's inputTank: 2000 mB, setCanDrain(false).
         Kind::Niard => vec![("inputTank", crate::niard::TANK, true, false)],
         _ => Vec::new(),
@@ -318,6 +318,8 @@ pub(crate) struct EnchRecipe {
 }
 
 pub(crate) struct TankRecipe {
+    /// The recipe's id (JEI's card id).
+    pub uid: String,
     pub fill: bool,
     pub logic: String,
     pub input: Ing,
@@ -448,6 +450,7 @@ pub(crate) fn build_recipes(host: &dyn Host) -> Recipes {
         let f = j.get("fluid").cloned().unwrap_or_default();
         let output = j.get("output").and_then(|o| result(host, o));
         c.tank.push(TankRecipe {
+            uid: r.id.clone(),
             fill: st(j, "mode") == "fill",
             logic,
             input,
@@ -786,7 +789,7 @@ pub(crate) fn slot_rule(c: &Caches, m: &Mach, slot: usize, stack: &ItemStack) ->
         Kind::Tank => slot < 3,
         Kind::Charger => slot == 0,
         Kind::Painter => match slot {
-            0 => facade_like(id) || TEMPLATES.iter().any(|(r, t, _)| *r == id || t.contains(&id)),
+            0 => facade_like(id) || crate::layers::is_paintable_helmet(id) || TEMPLATES.iter().any(|(r, t, _)| *r == id || t.contains(&id)),
             1 => true,
             _ => false,
         },
@@ -1062,6 +1065,12 @@ const MONSTERS: [&str; 39] = [
     "vindicator", "warden", "witch", "wither", "wither_skeleton", "zoglin", "zombie", "zombie_villager",
     "zombified_piglin", "enderman",
 ];
+/// The vanilla mobs (MONSTERS and ANIMALS), as full ids, sorted.
+pub(crate) fn all_souls() -> Vec<String> {
+    let mut v: Vec<String> = MONSTERS.iter().chain(ANIMALS.iter()).map(|m| format!("minecraft:{m}")).collect();
+    v.sort();
+    v
+}
 const ANIMALS: [&str; 41] = [
     "allay", "armadillo", "axolotl", "bat", "bee", "camel", "cat", "chicken", "cod", "cow", "dolphin", "donkey", "fox",
     "frog", "glow_squid", "goat", "horse", "llama", "mooshroom", "mule", "ocelot", "panda", "parrot", "pig",
@@ -1203,8 +1212,9 @@ pub(crate) fn next_task(host: &dyn Host, c: &Caches, e: &Fields, m: &Mach, seed:
             let target = at(0)?;
             let paint = at(1)?;
             let out = paint_result(host, &target, &paint)?;
-            // RecipeConfig.energyPerTask: 2000 µI a painting; one target, no paint.
-            let mut t = Task::new(6, "painter", 2000.0, seed);
+            // RecipeConfig.energyPerTask (2000 µI) a painting, times the template's factor (cobblestone, reinforced
+            // obsidian, workbench); one target, no paint.
+            let mut t = Task::new(6, "painter", painter_energy(sid(&target), sid(&out)), seed);
             t.results = vec![out];
             Some((t, vec![(0, 1)]))
         }
@@ -1268,13 +1278,13 @@ pub(crate) fn can_work(host: &dyn Host, e: &Fields, m: &Mach) -> bool {
     at(6).is_some_and(|s| k.axes.as_ref().is_some_and(|i| i.test(host, &s))) && at(7).is_some_and(|s| k.shears.as_ref().is_some_and(|i| i.test(host, &s)))
 }
 
-/// usePower(want > 0) on the slice'n'splice: each tool takes a damage at toolDamageChance 0.01.
+/// usePower(want > 0) on the slice'n'splice: each tool takes a damage at `toolDamageChance` (0.01).
 pub(crate) fn power_used(host: &mut dyn ServerHost, e: &mut Fields, m: &Mach, want: i32) {
     if m.kind != Kind::Slice || want <= 0 {
         return;
     }
     for slot in [6, 7] {
-        if next_float(host) < 0.01 {
+        if next_float(host) < config::f32(config::k::SLICENSPLICE_TOOL_DAMAGE_CHANCE) {
             damage_tool(host, e, slot);
         }
     }
@@ -1419,8 +1429,18 @@ fn paint_valid(host: &dyn Host, paint: &ItemStack, kind: PaintKind) -> bool {
     }
 }
 
+/// PaintUtil.isValid for a painter card's paint: `solid` is the card's `painter_templates` flag (a template that takes
+/// only solid paints); otherwise any paint of the right kind.
+pub(crate) fn paint_ok_for_card(host: &dyn Host, paint: &ItemStack, solid: bool) -> bool {
+    paint_valid(host, paint, if solid { PaintKind::Solid } else { PaintKind::Any })
+}
+
 /// isPartialRecipe: some template takes the pair (either may be missing).
 fn painter_partial(host: &dyn Host, target: Option<&ItemStack>, paint: Option<&ItemStack>) -> bool {
+    // HelmetPainterTemplate.
+    if let Some(ok) = crate::layers::helmet_partial(host, target, paint) {
+        return ok;
+    }
     // FacadePainterRecipe, the conduit facades' template.
     if target.is_some_and(|t| facade_like(sid(t))) && paint.is_none_or(|p| crate::conduits::facades::paint_valid(host, p)) {
         return true;
@@ -1435,8 +1455,27 @@ fn painter_partial(host: &dyn Host, target: Option<&ItemStack>, paint: Option<&I
 
 /// BasicPainterTemplate.getCompletedResult: the painted block with the paint on it (the target's own data kept when it
 /// was painted already); painting with the painted block itself gives the plain block back.
+/// RecipeConfig.energyPerTask x energyFactorFor{Cobblestone, ReinforcedObsidian, Workbench} of the template a painting
+/// is by (its target or result block).
+pub(crate) fn painter_energy(target: &str, result: &str) -> f32 {
+    let is = |ids: &[&str]| ids.iter().any(|i| *i == target || *i == result);
+    let factor = if is(&["minecraft:cobblestone", "enderio:painted_cobblestone"]) {
+        config::f32(config::k::PAINTER_ENERGY_FACTOR_FOR_COBBLESTONE)
+    } else if is(&["enderio:reinforced_obsidian", "enderio:painted_reinforced_obsidian", "enderio:painted_reinforced_obsidian_nonsolid"]) {
+        config::f32(config::k::PAINTER_ENERGY_FACTOR_FOR_REINFORCED_OBSIDIAN)
+    } else if is(&["minecraft:crafting_table", "enderio:painted_crafting_table"]) {
+        config::f32(config::k::PAINTER_ENERGY_FACTOR_FOR_WORKBENCH)
+    } else {
+        1.0
+    };
+    (config::i32(config::k::PAINTER_ENERGY_PER_TASK) as f32 * factor).trunc()
+}
+
 fn paint_result(host: &dyn Host, target: &ItemStack, paint: &ItemStack) -> Option<ItemStack> {
     if let Some(r) = crate::conduits::facades::paint_facade(host, target, paint) {
+        return r;
+    }
+    if let Some(r) = crate::layers::helmet_result(host, target, paint) {
         return r;
     }
     let (t, p) = (sid(target), sid(paint));
@@ -1472,9 +1511,14 @@ fn paint_result(host: &dyn Host, target: &ItemStack, paint: &ItemStack) -> Optio
 fn ench_data(id: &str) -> Option<(i32, i32, u32)> {
     // Ender IO's own (data/enderio/enchantment, EnchantmentConfig's defaults).
     match id {
-        "enderio:repellent" => return Some((15, 5, 4)),
-        "enderio:soulbound" => return Some((16, 0, 1)),
-        "enderio:witherarrow" | "enderio:witherweapon" => return Some((20, 0, 1)),
+        // getMinEnchantability(level) = base + perLevel x level: `a + b x (level - 1)` with a = base + perLevel.
+        "enderio:repellent" => {
+            let per = config::i32(config::k::REPELLENT_MIN_ENCHANTABILITY_PER_LEVEL);
+            return Some((config::i32(config::k::REPELLENT_MIN_ENCHANTABILITY_BASE) + per, per, config::i32(config::k::REPELLENT_MAX_LEVEL).max(1) as u32));
+        }
+        "enderio:soulbound" => return Some((config::i32(config::k::SOULBOUND_MIN_ENCHANTABILITY), 0, 1)),
+        "enderio:witherarrow" => return Some((config::i32(config::k::WITHERARROW_WNIN_ENCHANTABILITY), 0, 1)),
+        "enderio:witherweapon" => return Some((config::i32(config::k::WITHERWEAPON_MIN_ENCHANTABILITY), 0, 1)),
         _ => {}
     }
     Some(match id.strip_prefix("minecraft:")? {
@@ -1541,14 +1585,15 @@ fn min_cost(id: &str, level: i32) -> i32 {
     })
 }
 
-/// getLapizForLevel: max(1, round((maxLevel == 1 ? 5 : level) x lapisCostFactor 3.0)).
+/// getLapizForLevel: max(1, round((maxLevel == 1 ? 5 : level) x lapisCostFactor)); the factor is 3.0 by default.
 pub(crate) fn lapis_for_level(level: i32, max: i32) -> u32 {
-    ((if max == 1 { 5 } else { level }) as f64 * 3.0).round().max(1.0) as u32
+    ((if max == 1 { 5 } else { level }) as f64 * config::f64(config::k::ENCHANTER_LAPIS_COST_FACTOR)).round().max(1.0) as u32
 }
 
 /// EnchanterRecipe.getXPCost: the levels a book of `level` costs.
 pub(crate) fn enchant_xp(ench: &str, level: i32, max: i32, cost_mult: f64) -> i32 {
-    let raw = |l: i32| -> i32 { ((f64::from(min_cost(ench, l).max(1)) * cost_mult * 0.75).round() as i32) + 2 };
+    let (factor, base) = (config::f64(config::k::ENCHANTER_LEVEL_COST_FACTOR), config::i32(config::k::ENCHANTER_BASE_LEVEL_COST));
+    let raw = |l: i32| -> i32 { ((f64::from(min_cost(ench, l).max(1)) * cost_mult * factor).round() as i32) + base };
     fn cost(l: i32, max: i32, raw: &dyn Fn(i32) -> i32) -> i32 {
         let l = l.min(max);
         let mut c = raw(l);
@@ -1647,12 +1692,25 @@ fn enchanter_tick(host: &mut dyn ServerHost, c: &Caches, level: LevelRef, pos: P
 
 /// VoidMode: 0 ALWAYS, 1 IF_NOT_CONTAINER, 2 NEVER (the default).
 fn void_mode(e: &Fields) -> i32 {
+    // getVoidMode: NEVER when TankConfig.allowVoiding is off.
+    if !config::bool(config::k::TANK_ALLOW_VOIDING) {
+        return 2;
+    }
     gi(&e.nbt, "voidMode", 2).clamp(0, 2)
 }
 
-/// canVoidItems: a fluid hotter than 973 K (allowVoiding is on by default).
+/// TankConfig.SmeltingType.smelt: `smeltTrashIntoLava` (BLOCKS_ONLY by default, ANY_ITEM, DISABLED).
+fn smelts_into_lava(host: &dyn Host, st: &ItemStack) -> bool {
+    match config::text(config::k::TANK_SMELT_TRASH_INTO_LAVA).to_ascii_uppercase().as_str() {
+        "ANY_ITEM" => true,
+        "DISABLED" => false,
+        _ => host.item_block(st.item()).is_some(),
+    }
+}
+
+/// canVoidItems: a fluid hotter than 973 K, with TankConfig.allowVoiding (on by default).
 fn can_void(e: &Fields, m: &Mach) -> bool {
-    tanks(e, m)[0].fluid.as_deref().is_some_and(|f| temperature(f) > 973.0)
+    config::bool(config::k::TANK_ALLOW_VOIDING) && tanks(e, m)[0].fluid.as_deref().is_some_and(|f| temperature(f) > 973.0)
 }
 
 fn tank_recipe<'a>(host: &dyn Host, k: &'a Recipes, fill: bool, stack: &ItemStack, t: &Tank) -> Option<&'a TankRecipe> {
@@ -1696,7 +1754,7 @@ fn tank_valid(host: &dyn Host, k: &Recipes, e: &Fields, m: &Mach, slot: usize, s
 }
 
 fn mendable(stack: &ItemStack) -> bool {
-    stack.damage() > 0 && enchant_level(stack, "minecraft:mending") > 0
+    config::bool(config::k::TANK_ALLOW_MENDING) && stack.damage() > 0 && enchant_level(stack, "minecraft:mending") > 0
 }
 
 /// TankMachineRecipe.Logic.convertFluidResult: the mB a recipe moves (a fresh roll for bottles).
@@ -1735,7 +1793,7 @@ fn tank_tick(host: &mut dyn ServerHost, c: &Caches, level: LevelRef, pos: Pos, e
     if passed && work(e, if m.level > 1 { 10 } else { 20 }) {
         // voidItems
         if let Some(st) = e.items[2].clone().filter(|_| can_void(e, m)) {
-            if t.amount < t.capacity && t.fluid.as_deref() == Some("minecraft:lava") && host.item_block(st.item()).is_some() {
+            if t.amount < t.capacity && t.fluid.as_deref() == Some("minecraft:lava") && smelts_into_lava(host, &st) {
                 let g = level_random(host, level, |r| r.next_gaussian()).unwrap_or(0.0);
                 let add = (g * 0.75 + 3.5).clamp(1.0, 10.0) as i32;
                 t.amount = (t.amount + add).min(t.capacity);
@@ -1914,7 +1972,8 @@ pub(crate) fn fluid_pull(host: &mut dyn ServerHost, level: LevelRef, pos: Pos, e
     };
     if m.kind == Kind::Soul {
         let need = xp_required(&*host, k, &e.nbt, &e.items);
-        let max = (XP_RATIO * need).min(50) as i32;
+        // SoulBinderConfig.soulFluidInputRate.
+        let max = (XP_RATIO * need).min(i64::from(config::i32(config::k::SOULBINDER_SOUL_FLUID_INPUT_RATE))) as i32;
         if need <= 0 || fluid != XP {
             return false;
         }
@@ -1957,7 +2016,8 @@ pub(crate) fn fluid_push(host: &mut dyn ServerHost, level: LevelRef, pos: Pos, e
     let Some(cap) = level.capability(host, &FLUIDS, there, Some(FACES[opposite(f)])) else { return false };
     if m.kind == Kind::Soul {
         let Some(c) = crate::recipes::cached() else { return false };
-        let max = (XP_RATIO * xp_excess(&*host, &c.more, &e.nbt, &e.items)).min(50) as i32;
+        // SoulBinderConfig.soulFluidOutputRate.
+        let max = (XP_RATIO * xp_excess(&*host, &c.more, &e.nbt, &e.items)).min(i64::from(config::i32(config::k::SOULBINDER_SOUL_FLUID_OUTPUT_RATE))) as i32;
         let max = max - max % XP_RATIO as i32;
         if max <= 0 {
             return false;
@@ -3081,5 +3141,31 @@ pub(crate) fn click(_host: &dyn ClientHost, m: &Mach, data: &[i32], at: [f32; 2]
             Some(B_VOID_MODE + if right { (cur + 2) % 3 } else { (cur + 1) % 3 })
         }
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod config_tests {
+    use super::*;
+
+    #[test]
+    fn painter_energy_defaults() {
+        // RecipeConfig.energyPerTask 2000 times the template's factor.
+        assert_eq!(painter_energy("minecraft:oak_fence", "enderio:painted_fence"), 2000.0);
+        assert_eq!(painter_energy("minecraft:cobblestone", "enderio:painted_cobblestone"), 6000.0);
+        assert_eq!(painter_energy("enderio:reinforced_obsidian", "enderio:painted_reinforced_obsidian"), 20000.0);
+        assert_eq!(painter_energy("minecraft:crafting_table", "enderio:painted_crafting_table"), 100_000.0);
+    }
+
+    #[test]
+    fn enchanter_defaults() {
+        // lapisCostFactor 3.0: level 2 needs 6; a one-level enchantment 15.
+        assert_eq!(lapis_for_level(2, 5), 6);
+        assert_eq!(lapis_for_level(1, 1), 15);
+        // The Ender IO enchantments' own cost data follow EnchantmentConfig's defaults.
+        assert_eq!(ench_data("enderio:repellent"), Some((15, 5, 4)));
+        assert_eq!(ench_data("enderio:soulbound"), Some((16, 0, 1)));
+        assert_eq!(ench_data("enderio:witherarrow"), Some((20, 0, 1)));
+        assert_eq!(ench_data("enderio:witherweapon"), Some((20, 0, 1)));
     }
 }

@@ -38,14 +38,18 @@ pub(crate) fn range_staff() -> i32 { config::i32(config::k::TELEPORT_DEFAULT_TEL
 pub(crate) fn range_blink() -> i32 { config::i32(config::k::TELEPORT_DEFAULT_TELEPORT_RANGE_ITEM) }
 pub(crate) fn cost_staff() -> f32 { config::f32(config::k::TELEPORT_DEFAULT_TELEPORT_ENERGY_COST_ITEM_TO_BLOCK) }
 pub(crate) fn cost_blink() -> f32 { config::f32(config::k::TELEPORT_DEFAULT_TELEPORT_ENERGY_COST_ITEM) }
-/// blink.cooldown: ticks between blinks.
-pub(crate) const BLINK_DELAY: i64 = 10;
+/// blink.cooldown: ticks between blinks (10).
+pub(crate) fn blink_delay() -> i64 { config::int(config::k::BLINK_COOLDOWN) }
+/// blink.enableBlink: travel items may blink at all.
+pub(crate) fn enable_blink() -> bool { config::bool(config::k::BLINK_ENABLE_BLINK) }
 pub(crate) fn visual_scale() -> f32 { config::f32(config::k::TELEPORT_VISUAL_SCALE) }
-pub(crate) const ENABLE_OFFHAND_TRAVEL: bool = true;
-pub(crate) const ENABLE_OFFHAND_BLINK: bool = true;
-pub(crate) const BLINK_THROUGH_SOLID: bool = true;
-pub(crate) const BLINK_THROUGH_NON_SOLID: bool = true;
-pub(crate) const BLINK_THROUGH_UNBREAKABLE: bool = false;
+/// blink.enableOffHandTravel / enableOffHandBlink.
+pub(crate) fn enable_offhand_travel() -> bool { config::bool(config::k::BLINK_ENABLE_OFF_HAND_TRAVEL) }
+pub(crate) fn enable_offhand_blink() -> bool { config::bool(config::k::BLINK_ENABLE_OFF_HAND_BLINK) }
+/// blink.enableBlinkThroughSolidBlocks / NonSolidBlocks / UnbreakableBlocks.
+pub(crate) fn blink_through_solid() -> bool { config::bool(config::k::BLINK_ENABLE_BLINK_THROUGH_SOLID_BLOCKS) }
+pub(crate) fn blink_through_non_solid() -> bool { config::bool(config::k::BLINK_ENABLE_BLINK_THROUGH_NON_SOLID_BLOCKS) }
+pub(crate) fn blink_through_unbreakable() -> bool { config::bool(config::k::BLINK_ENABLE_BLINK_THROUGH_UNBREAKABLE_BLOCKS) }
 pub(crate) fn activate_jump() -> bool { config::bool(config::k::TELEPORT_ACTIVATE_JUMP) }
 pub(crate) fn activate_sneak() -> bool { config::bool(config::k::TELEPORT_ACTIVATE_SNEAK) }
 
@@ -54,7 +58,8 @@ pub(crate) fn telepad_power_interdim() -> i32 { config::i32(config::k::TELEPAD_T
 /// telepadFluidUse (the tank holds ten).
 pub(crate) fn telepad_fluid_use() -> i32 { config::i32(config::k::TELEPAD_TELEPAD_FLUID_USE) }
 pub(crate) fn telepad_tank() -> i32 { telepad_fluid_use() * 10 }
-pub(crate) const TELEPAD_FLUID: &str = "enderio:ender_distillation";
+/// telepadFluidType (Ender Distillation by default).
+pub(crate) fn telepad_fluid() -> String { config::fluid(config::k::TELEPAD_TELEPAD_FLUID_TYPE) }
 /// telepadLockDimension / telepadLockCoords: the coordinates come from a printout, not the screen's fields.
 pub(crate) fn telepad_lock_dim() -> bool { config::bool(config::k::TELEPAD_TELEPAD_LOCK_DIMENSION) }
 pub(crate) fn telepad_lock_coords() -> bool { config::bool(config::k::TELEPAD_TELEPAD_LOCK_COORDS) }
@@ -83,7 +88,10 @@ pub(crate) fn levity_fluid_use() -> i32 { config::i32(config::k::STAFFOFLEVITY_F
 pub(crate) fn levity_fluid_storage() -> i32 { config::i32(config::k::STAFFOFLEVITY_FLUID_STORAGE) }
 pub(crate) fn levity_ticks_between() -> i64 { config::int(config::k::STAFFOFLEVITY_TICKS_BETWEEN_ACTIVATIONS) }
 pub(crate) fn levity_seconds() -> i32 { config::i32(config::k::STAFFOFLEVITY_DURATION_SECONDS) }
-pub(crate) const LEVITY_FLUID: &str = "enderio:vapor_of_levity";
+/// staffOfLevity.fluidType (Vapor of Levity by default).
+pub(crate) fn levity_fluid() -> String { config::fluid(config::k::STAFFOFLEVITY_FLUID_TYPE) }
+/// rodOfReturn.fluidType (Ender Distillation by default).
+pub(crate) fn rod_fluid() -> String { config::fluid(config::k::RODOFRETURN_FLUID_TYPE) }
 
 pub(crate) const ANCHOR: &str = "enderio:travel_anchor";
 pub(crate) const TELEPAD: &str = "enderio:telepad";
@@ -134,12 +142,12 @@ impl Source {
     }
 }
 
-/// The inhibitor's hook: whether a teleport into (or out of) `pos` is refused (Java's TeleportEntityEvent cancelled).
-// TODO(world group): the Inhibitor Obelisk (machines/machine/obelisk/inhibitor, BlockInhibitorObelisk.onTeleport)
-// cancels teleports into its range; the world group's inhibitor answers here. Until then nothing is blocked.
+/// The inhibitor's hook: whether a teleport into (or out of) `pos` is refused (Java's TeleportEntityEvent cancelled by
+/// BlockInhibitorObelisk.onTeleport). The staff, the blink and the telepad all go through `teleport_entity`, which asks
+/// for each end; an active inhibitor whose range holds the block refuses it.
 pub(crate) fn travel_blocked(level: LevelRef, pos: Pos) -> bool {
-    let _ = (level, pos);
-    false
+    let p = [f64::from(pos[0]), f64::from(pos[1]), f64::from(pos[2])];
+    crate::obelisk::inhibited(Some(level.dimension_id()), p, p)
 }
 
 // ---- The server's state

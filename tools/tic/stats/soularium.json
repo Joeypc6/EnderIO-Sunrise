@@ -13,7 +13,7 @@
       "mining_speed": 0.0
     },
     "tconstruct:head": {
-      "durability": 1555,
+      "durability": 900,
       "melee_attack": 1.0,
       "mining_speed": 1.0,
       "mining_tier": "minecraft:wood"
@@ -21,7 +21,7 @@
     "tconstruct:limb": {
       "accuracy": 0.0,
       "draw_speed": -0.09,
-      "durability": 1555,
+      "durability": 900,
       "velocity": -0.03
     }
   }

@@ -32,7 +32,10 @@ const POWDER_INFINITY: &str = "enderio:grains_of_infinity";
 /// The scoreboard tag on creatures an infinity fog spawned (NbtValue.INFINITY).
 pub(crate) const INFINITY_TAG: &str = "enderio:infinity";
 /// BlockConfig.holyQuanta.
-pub(crate) const HOLIER_QUANTA: i32 = 128;
+/// BlockConfig.holyQuanta (`maxQuanty`, 128): the quanta of a holier fog block without its own.
+pub(crate) fn holier_quanta() -> i32 {
+    config::i32(config::k::DARK_STEEL_ANVIL_MAX_QUANTY)
+}
 const HOLY_MAX: i32 = 16;
 const HOLIER_MAX: i32 = 1_073_741_823;
 /// InfinityConfig.dropChanceFogCreatures.
@@ -208,7 +211,7 @@ fn quanta(host: &dyn ServerHost, level: LevelRef, pos: Pos, kind: Kind, text: &s
     match kind {
         Kind::Holy if crate::redstone::block_of(text) == HOLY => crate::redstone::prop(text, "amount").and_then(|a| a.parse::<i32>().ok()).map_or(0, |a| a + 1),
         Kind::Holier if crate::redstone::block_of(text) == HOLIER => {
-            host.block_entity(level, pos).and_then(|e| e.data(host)).map_or(HOLIER_QUANTA, |d| gi(&d, "q", HOLIER_QUANTA))
+            host.block_entity(level, pos).and_then(|e| e.data(host)).map_or(holier_quanta(), |d| gi(&d, "q", holier_quanta()))
         }
         _ => 0,
     }
@@ -280,7 +283,7 @@ fn holy_update(host: &mut dyn ServerHost, level: LevelRef, pos: Pos, f: &mut Fie
     let count = |n: i32| st(|s| s.budget[slot].1 += n);
     let our = match kind {
         Kind::Holy => quanta(&*host, level, pos, kind, text),
-        _ => gi(&f.nbt, "q", HOLIER_QUANTA),
+        _ => gi(&f.nbt, "q", holier_quanta()),
     };
     let down_pos = step(pos, 0);
     let down = state_text(&*host, level, down_pos);
@@ -539,7 +542,7 @@ fn fog_tick(host: &mut dyn ServerHost, pos: Pos, f: &mut Fields) {
     if holy && rnd_int(4096) < 3 && level.is_raining_at(&*host, pos).unwrap_or(false) && rnd() < 0.1 {
         let q = match kind {
             Kind::Holy => quanta(&*host, level, pos, kind, &text),
-            _ => gi(&f.nbt, "q", HOLIER_QUANTA),
+            _ => gi(&f.nbt, "q", holier_quanta()),
         };
         let left = (q as f32 * rnd()) as i32;
         set_quanta(host, level, pos, pos, f, kind, left, 0);

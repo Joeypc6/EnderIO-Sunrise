@@ -8,28 +8,79 @@
 //! the fluid through `ITEM_FLUIDS` (a tank's container slots), its tier's fluid only, never drained out.
 
 use super::PANEL;
+use crate::config::{self, k};
 use crate::util::*;
 use mod_api::*;
 use std::collections::HashMap;
 use std::sync::Mutex;
 
-/// InvpanelConfig's per-tier defaults: (item, range (-1 none), interdimensional, mB per open, µI per tick, mB capacity,
-/// µI capacity, fluid).
+/// InvpanelConfig's per-tier values: the item, the range (-1 none), interdimensional, and the keys of mB per open, RF
+/// per tick, mB capacity, RF capacity and the fluid. The numbers are read when used (`config`).
 pub(crate) struct Tier {
     pub id: &'static str,
     pub range: i32,
     pub interdimensional: bool,
-    pub mb_per_open: i32,
-    pub rf_per_tick: i32,
-    pub mb_capacity: i32,
-    pub rf_capacity: i32,
-    pub fluid: &'static str,
+    mb_per_open: &'static str,
+    rf_per_tick: &'static str,
+    mb_capacity: &'static str,
+    rf_capacity: &'static str,
+    fluid: &'static str,
+}
+
+impl Tier {
+    /// remoteInventoryMBPerOpen.
+    pub(crate) fn mb_per_open(&self) -> i32 {
+        config::i32(self.mb_per_open)
+    }
+    /// remoteInventoryRFPerTick.
+    pub(crate) fn rf_per_tick(&self) -> i32 {
+        config::i32(self.rf_per_tick)
+    }
+    /// remoteInventoryMBCapacity.
+    pub(crate) fn mb_capacity(&self) -> i32 {
+        config::i32(self.mb_capacity).max(0)
+    }
+    /// remoteInventoryRFCapacity.
+    pub(crate) fn rf_capacity(&self) -> i32 {
+        config::i32(self.rf_capacity).max(0)
+    }
+    /// remoteInventoryFluidTypes: a registry id (a bare name is this mod's).
+    pub(crate) fn fluid(&self) -> String {
+        config::fluid(self.fluid)
+    }
 }
 
 pub(crate) static TIERS: [Tier; 3] = [
-    Tier { id: "enderio:inventory_panel_remote", range: 80, interdimensional: false, mb_per_open: 100, rf_per_tick: 4, mb_capacity: 2000, rf_capacity: 60_000, fluid: "enderio:nutrient_distillation" },
-    Tier { id: "enderio:advanced_inventory_panel_remote", range: -1, interdimensional: false, mb_per_open: 25, rf_per_tick: 6, mb_capacity: 1000, rf_capacity: 120_000, fluid: "enderio:ender_distillation" },
-    Tier { id: "enderio:ender_inventory_panel_remote", range: -1, interdimensional: true, mb_per_open: 15, rf_per_tick: 8, mb_capacity: 1500, rf_capacity: 150_000, fluid: "enderio:vapor_of_levity" },
+    Tier {
+        id: "enderio:inventory_panel_remote",
+        range: 80,
+        interdimensional: false,
+        mb_per_open: k::INVPANEL_REMOTE_INVENTORY_MBPER_OPEN_TIER0,
+        rf_per_tick: k::INVPANEL_REMOTE_INVENTORY_RFPER_TICK_TIER0,
+        mb_capacity: k::INVPANEL_REMOTE_INVENTORY_MBCAPACITY_TIER0,
+        rf_capacity: k::INVPANEL_REMOTE_INVENTORY_RFCAPACITY_TIER0,
+        fluid: k::INVPANEL_REMOTE_INVENTORY_FLUID_TYPES_TIER0,
+    },
+    Tier {
+        id: "enderio:advanced_inventory_panel_remote",
+        range: -1,
+        interdimensional: false,
+        mb_per_open: k::INVPANEL_REMOTE_INVENTORY_MBPER_OPEN_TIER1,
+        rf_per_tick: k::INVPANEL_REMOTE_INVENTORY_RFPER_TICK_TIER1,
+        mb_capacity: k::INVPANEL_REMOTE_INVENTORY_MBCAPACITY_TIER1,
+        rf_capacity: k::INVPANEL_REMOTE_INVENTORY_RFCAPACITY_TIER1,
+        fluid: k::INVPANEL_REMOTE_INVENTORY_FLUID_TYPES_TIER1,
+    },
+    Tier {
+        id: "enderio:ender_inventory_panel_remote",
+        range: -1,
+        interdimensional: true,
+        mb_per_open: k::INVPANEL_REMOTE_INVENTORY_MBPER_OPEN_TIER2,
+        rf_per_tick: k::INVPANEL_REMOTE_INVENTORY_RFPER_TICK_TIER2,
+        mb_capacity: k::INVPANEL_REMOTE_INVENTORY_MBCAPACITY_TIER2,
+        rf_capacity: k::INVPANEL_REMOTE_INVENTORY_RFCAPACITY_TIER2,
+        fluid: k::INVPANEL_REMOTE_INVENTORY_FLUID_TYPES_TIER2,
+    },
 ];
 
 pub(crate) fn tier(id: &str) -> Option<&'static Tier> {
@@ -118,7 +169,7 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
                 if now % 10 == 0 {
                     // extractInternal: the whole use, or empty.
                     let have = energy_of(&s);
-                    let use_ = t.rf_per_tick * 10;
+                    let use_ = t.rf_per_tick() * 10;
                     let next = if have >= use_ { have - use_ } else { 0 };
                     if next != have {
                         let new = with_data(&s, |c| si(c, "Energy", next));
@@ -212,14 +263,15 @@ fn use_remote(host: &mut dyn ServerHost, player: u128, hand: Hand, s: &ItemStack
         chat(host, player, "enderio.remoteinv.chat.invalidtarget", "ERROR: Target does not exist");
         return done;
     }
-    if energy_of(s) < t.rf_per_tick * 10 {
+    if energy_of(s) < t.rf_per_tick() * 10 {
         chat(host, player, "enderio.remoteinv.chat.outofpower", "ERROR: Out of power");
         return done;
     }
     let fluid = fluid_of(s);
-    if t.mb_per_open > fluid {
+    if t.mb_per_open() > fluid {
         // "ERROR: Out of {FLUIDNAME}": the fluid's own name (English on the server).
-        let (_, path) = t.fluid.split_once(':').unwrap_or(("", t.fluid));
+        let fluid_id = t.fluid();
+        let path = fluid_id.split_once(':').map_or(fluid_id.as_str(), |(_, p)| p);
         let name: String = path.split('_').map(|w| { let mut c = w.chars(); c.next().map(|f| f.to_uppercase().collect::<String>() + c.as_str()).unwrap_or_default() }).collect::<Vec<_>>().join(" ");
         chat(host, player, "enderio.remoteinv.chat.outoffluid", &format!("ERROR: Out of {name}"));
         return done;
@@ -229,7 +281,7 @@ fn use_remote(host: &mut dyn ServerHost, player: u128, hand: Hand, s: &ItemStack
         return done;
     };
     // drain: the opening's fluid.
-    let new = with_data(s, |c| si(c, "fluidAmount", fluid - t.mb_per_open));
+    let new = with_data(s, |c| si(c, "fluidAmount", fluid - t.mb_per_open()));
     let _ = LivingRef::new(p.entity()).set_hand_item(host, hand, Some(new));
     open_map(|m| m.insert(player, Open { dim: dim.clone(), pos, keep: true }));
     if entity.data_slots(&*host).is_none_or(|d| d.len() < crate::machine::DATA_SLOTS) {
@@ -269,17 +321,18 @@ impl ItemPart for Remote {
     /// PowerBarOverlayRenderHelper: the energy as the item's bar.
     fn item_bar(&self, _host: &dyn ClientHost, event: &mut ItemBarEvent<'_>) {
         let Some(t) = tier(sid(event.stack)) else { return };
-        let e = energy_of(event.stack).min(t.rf_capacity);
-        *event.bar = Some(((e as i64 * 13 + i64::from(t.rf_capacity) / 2) / i64::from(t.rf_capacity)) as i32).map(|w| (w, 0xFF_0000));
+        let cap = t.rf_capacity().max(1);
+        let e = energy_of(event.stack).min(cap);
+        *event.bar = Some(((e as i64 * 13 + i64::from(cap) / 2) / i64::from(cap)) as i32).map(|w| (w, 0xFF_0000));
     }
 }
 
 /// The tooltip's energy and fluid lines (LangPower.RF, LangFluid.MB).
 pub(crate) fn tooltip(host: &dyn ClientHost, stack: &ItemStack, lines: &mut Vec<(Text, u32)>) {
     let Some(t) = tier(sid(stack)) else { return };
-    let rf = format!("{} / {}", crate::machine::commas(i64::from(energy_of(stack))), crate::machine::lang_power(host, i64::from(t.rf_capacity)));
+    let rf = format!("{} / {}", crate::machine::commas(i64::from(energy_of(stack))), crate::machine::lang_power(host, i64::from(t.rf_capacity())));
     lines.push((Text::literal(&rf), u32::MAX));
-    let mb = format!("{} mB {}", crate::machine::commas(i64::from(fluid_of(stack))), host.fluid_name(t.fluid));
+    let mb = format!("{} mB {}", crate::machine::commas(i64::from(fluid_of(stack))), host.fluid_name(&t.fluid()));
     lines.push((Text::literal(&mb), u32::MAX));
 }
 
@@ -292,13 +345,13 @@ impl EnergyHandler for RemoteEnergy {
     }
 
     fn capacity(&self, _host: &mut dyn ServerHost) -> u32 {
-        self.1.rf_capacity as u32
+        self.1.rf_capacity() as u32
     }
 
     fn insert(&self, host: &mut dyn ServerHost, tx: &TransactionContext, amount: u32) -> Result<u32, TransactionError<Overanswered>> {
         let Some(s) = self.0.with_stack(host, |s| s.project()).flatten() else { return Ok(0) };
         let have = energy_of(&s);
-        let n = (amount.min(i32::MAX as u32) as i32).min(self.1.rf_capacity / 100).min(self.1.rf_capacity - have).max(0);
+        let n = (amount.min(i32::MAX as u32) as i32).min(self.1.rf_capacity() / 100).min(self.1.rf_capacity() - have).max(0);
         if n == 0 {
             return Ok(0);
         }
@@ -320,21 +373,21 @@ impl ResourceHandler<FluidResource> for RemoteFluids {
     }
     fn resource(&self, host: &mut dyn ServerHost, _index: usize) -> Option<FluidResource> {
         let n = self.0.with_stack(host, |s| s.project()).flatten().map_or(0, |s| fluid_of(&s));
-        (n > 0).then(|| crate::machines2::fluid_res(&*host, self.1.fluid, n as u32)).flatten()
+        (n > 0).then(|| crate::machines2::fluid_res(&*host, &self.1.fluid(), n as u32)).flatten()
     }
     fn amount(&self, host: &mut dyn ServerHost, _index: usize) -> u32 {
         self.0.with_stack(host, |s| s.project()).flatten().map_or(0, |s| fluid_of(&s) as u32)
     }
     fn capacity(&self, _host: &mut dyn ServerHost, _index: usize, _resource: Option<&FluidResource>) -> u32 {
-        self.1.mb_capacity as u32
+        self.1.mb_capacity() as u32
     }
     fn insert_at(&self, host: &mut dyn ServerHost, tx: &TransactionContext, _index: usize, resource: &FluidResource, amount: u32) -> Result<u32, TransactionError<Overanswered>> {
         let Some(s) = self.0.with_stack(host, |s| s.project()).flatten() else { return Ok(0) };
-        if crate::machines2::fluid_id(&*host, resource).as_deref() != Some(self.1.fluid) {
+        if crate::machines2::fluid_id(&*host, resource).as_deref() != Some(self.1.fluid().as_str()) {
             return Ok(0);
         }
         let have = fluid_of(&s);
-        let n = (amount.min(i32::MAX as u32) as i32).min(self.1.mb_capacity - have).max(0);
+        let n = (amount.min(i32::MAX as u32) as i32).min(self.1.mb_capacity() - have).max(0);
         if n == 0 {
             return Ok(0);
         }
@@ -365,9 +418,9 @@ mod tests {
 
     #[test]
     fn tiers_as_config() {
-        assert_eq!(TIERS.iter().map(|t| t.mb_per_open).collect::<Vec<_>>(), [100, 25, 15]);
-        assert_eq!(TIERS.iter().map(|t| t.rf_per_tick).collect::<Vec<_>>(), [4, 6, 8]);
-        assert_eq!(TIERS.iter().map(|t| t.mb_capacity).collect::<Vec<_>>(), [2000, 1000, 1500]);
-        assert_eq!(TIERS.iter().map(|t| t.rf_capacity).collect::<Vec<_>>(), [60_000, 120_000, 150_000]);
+        assert_eq!(TIERS.iter().map(|t| t.mb_per_open()).collect::<Vec<_>>(), [100, 25, 15]);
+        assert_eq!(TIERS.iter().map(|t| t.rf_per_tick()).collect::<Vec<_>>(), [4, 6, 8]);
+        assert_eq!(TIERS.iter().map(|t| t.mb_capacity()).collect::<Vec<_>>(), [2000, 1000, 1500]);
+        assert_eq!(TIERS.iter().map(|t| t.rf_capacity()).collect::<Vec<_>>(), [60_000, 120_000, 150_000]);
     }
 }

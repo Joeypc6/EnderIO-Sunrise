@@ -239,6 +239,7 @@ pub(crate) enum U {
     Solar,
 }
 
+#[derive(Clone)]
 pub(crate) struct Upgrade {
     /// This port's item for the upgrade (Java: ItemUpgrades with `dsu` naming it).
     pub item: &'static str,
@@ -301,7 +302,28 @@ pub(crate) const UPGRADES: [Upgrade; 39] = [
 
 /// The registered upgrades (the Thaumcraft, Forestry and The One Probe ones have no 26.3 equivalent: GAPS 1.16).
 pub(crate) fn upgrades() -> &'static [Upgrade] {
-    &UPGRADES
+    // DarkSteelConfig.disabledUpgrades: registry ids (`enderio:energyUpgrade1`, `enderiomachines:solar2`; a bare id
+    // is `minecraft:`'s, as Java's ResourceLocation) taken out of the list. Kept per value of the setting.
+    static CACHE: std::sync::Mutex<Option<(String, &'static [Upgrade])>> = std::sync::Mutex::new(None);
+    let text = crate::config::text(crate::config::k::UPGRADES_DISABLED);
+    if text.trim().is_empty() {
+        return &UPGRADES;
+    }
+    let mut c = CACHE.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some((t, list)) = c.as_ref()
+        && *t == text
+    {
+        return list;
+    }
+    let off: Vec<String> = text
+        .split([',', ';'])
+        .map(|s| s.trim().to_ascii_lowercase())
+        .filter(|s| !s.is_empty())
+        .map(|s| if s.contains(':') { s } else { format!("minecraft:{s}") })
+        .collect();
+    let list: &'static [Upgrade] = Vec::leak(UPGRADES.iter().filter(|u| !off.contains(&u.registry_name())).cloned().collect());
+    *c = Some((text, list));
+    list
 }
 
 pub(crate) fn upgrade_by_item(id: &str) -> Option<&'static Upgrade> {
@@ -313,6 +335,44 @@ pub(crate) fn find(kind: U, variant: i32) -> Option<&'static Upgrade> {
 }
 
 impl Upgrade {
+    /// AbstractUpgrade's registry name: `<domain>:<id><variant, when not 0>`, lower case (ResourceLocation).
+    fn registry_name(&self) -> String {
+        let domain = if self.kind == U::Solar { "enderiomachines" } else { "enderio" };
+        let v = if self.variant != 0 { self.variant.to_string() } else { String::new() };
+        format!("{domain}:{}{v}", self.id).to_ascii_lowercase()
+    }
+    /// getLevelCost: the config's upgradeCost for this upgrade (DarkSteelConfig, SolarConfig), read at each use; the
+    /// `cost` field is Java's default. An upgrade with no key of its own (explosive depth) keeps the default.
+    pub(crate) fn level_cost(&self) -> i32 {
+        use crate::config::k;
+        let v = self.variant.max(0) as usize;
+        let key = match self.kind {
+            U::Anvil => [k::ANVIL_UPGRADE_COST1, k::ANVIL_UPGRADE_COST2, k::ANVIL_UPGRADE_COST3].get(v).copied(),
+            U::Carpet | U::Depth => Some(k::CARPET_UPGRADE_COST),
+            U::Direct => Some(k::DIRECT_UPGRADE_COST),
+            U::Elytra => Some(k::ELYTRA_UPGRADE_COST),
+            U::Energy => {
+                [k::EMPOWERED_UPGRADE_COST1, k::EMPOWERED_UPGRADE_COST2, k::EMPOWERED_UPGRADE_COST3, k::EMPOWERED_UPGRADE_COST4, k::EMPOWERED_UPGRADE_COST5].get(v).copied()
+            }
+            U::Glider => Some(k::GLIDER_UPGRADE_COST),
+            U::Hoe => Some(k::HOE_DARK_STEEL_HOE_COST),
+            U::Inv => [k::INVENTORY_UPGRADE_COST1, k::INVENTORY_UPGRADE_COST2, k::INVENTORY_UPGRADE_COST3].get(v).copied(),
+            // Jump and speed variants count from 1.
+            U::Jump => [k::JUMP_UPGRADE_COST1, k::JUMP_UPGRADE_COST2, k::JUMP_UPGRADE_COST3].get(v.wrapping_sub(1)).copied(),
+            U::NightVision => Some(k::NIGHT_VISION_UPGRADE_COST),
+            U::Padding => Some(k::PADDING_UPGRADE_COST),
+            U::Solar => [k::SOLAR_DARK_STEEL_SOLAR0_COST, k::SOLAR_DARK_STEEL_SOLAR1_COST, k::SOLAR_DARK_STEEL_SOLAR2_COST, k::SOLAR_DARK_STEEL_SOLAR3_COST].get(v).copied(),
+            U::Sound => Some(k::SOUND_LOCATOR_UPGRADE_COST),
+            U::Speed => [k::SPEED_UPGRADE_COST1, k::SPEED_UPGRADE_COST2, k::SPEED_UPGRADE_COST3].get(v.wrapping_sub(1)).copied(),
+            U::Spoon => Some(k::SPOON_UPGRADE_COST),
+            U::StepAssist => Some(k::STEP_ASSIST_UPGRADE_COST),
+            U::Swim => Some(k::SWIM_UPGRADE_COST),
+            U::Tnt => [k::EXPLOSIVE_UPGRADE_COST1, k::EXPLOSIVE_UPGRADE_COST2, k::EXPLOSIVE_UPGRADE_COST3, k::EXPLOSIVE_UPGRADE_COST4, k::EXPLOSIVE_UPGRADE_COST5].get(v).copied(),
+            U::Travel => Some(k::TRAVEL_UPGRADE_COST),
+            _ => None,
+        };
+        key.map_or(self.cost, crate::config::i32)
+    }
     /// The state key (getKeybindingID: `enderio.darksteel.upgrade.<id>`).
     pub(crate) fn state_key(&self) -> String {
         format!("{}{}", energy::PREFIX, self.id)
@@ -547,12 +607,12 @@ impl ItemPart for UpgradeItem {
                 }
                 let creative = p.is_creative(&*h).unwrap_or(false);
                 let levels = p.experience(&*h).map_or(0, |e| e.level);
-                if levels < u.cost && !creative {
-                    let _ = p.action_bar(h, Text::translate("enderio.darksteel.upgrades.gui.not_levels", vec![Text::literal(u.cost.to_string())]));
+                if levels < u.level_cost() && !creative {
+                    let _ = p.action_bar(h, Text::translate("enderio.darksteel.upgrades.gui.not_levels", vec![Text::literal(u.level_cost().to_string())]));
                     return Some(InteractionResult::Success);
                 }
                 if !creative {
-                    let _ = p.give_levels(h, -u.cost);
+                    let _ = p.give_levels(h, -u.level_cost());
                 }
                 let mut s = event.stack.clone();
                 set_upgrade_enabled(&mut s, true);
@@ -596,7 +656,7 @@ pub(crate) fn upgrade_item_tooltip(host: &dyn ClientHost, s: &ItemStack, lines: 
         lines.push((legacy_text(&item_line(line(k, e))), u32::MAX));
     }
     if !upgrade_enabled(s) {
-        let l1 = line("enderio.darksteel.upgrades.tooltip.levels.line1", "%s levels needed to activate this upgrade").replace("%s", &u.cost.to_string());
+        let l1 = line("enderio.darksteel.upgrades.tooltip.levels.line1", "%s levels needed to activate this upgrade").replace("%s", &u.level_cost().to_string());
         lines.push((legacy_text(&format!("§d{l1}")), u32::MAX));
         lines.push((Text::literal(line("enderio.darksteel.upgrades.tooltip.levels.line2", "(Activate this upgrade by right-clicking)")), u32::MAX));
     } else {
@@ -793,6 +853,8 @@ pub(crate) const C_JUMP: u8 = 2;
 pub(crate) const C_DSU_NAME: u8 = 3;
 /// Client to server: the armour inventory's tab.
 pub(crate) const C_INV_TAB: u8 = 4;
+/// Client to server: the magnet key (PacketMagnetState).
+pub(crate) const C_MAGNET: u8 = 5;
 /// Server to client: upgrade states (PacketUpgradeState).
 pub(crate) const S_STATE: u8 = 1;
 /// Server to client: a player's multi-jump effect for the others (PacketDarkSteelSFX).
@@ -854,6 +916,7 @@ impl IPayloadHandler for FromClient {
                 }
             }
             Some(C_JUMP) => armor::jump_from_client(host, player),
+            Some(C_MAGNET) => crate::magnet::toggle_from_client(host, player),
             Some(C_DSU_NAME) => {
                 if let Some(n) = r.str() {
                     screen::name_from_client(host, player, n);
@@ -1009,18 +1072,59 @@ impl ItemPart for DsPart {
         armor::use_item(host, event)
     }
 
-    /// PowerBarOverlayRenderHelper.instance_upgradeable: the energy bar (Java draws it vertical beside the
-    /// durability; the vanilla bar shows the energy while the item is whole, its wear otherwise).
-    fn item_bar(&self, _host: &dyn ClientHost, event: &mut ItemBarEvent<'_>) {
+    /// PowerBarOverlayRenderHelper.instance_upgradeable: Java draws the energy bar as its own bar beside vanilla's
+    /// durability bar (the wear stays the vanilla one, `item_bar` is not replaced).
+    fn item_decorations(&self, _host: &dyn ClientHost, event: &mut ItemDecorationsEvent<'_>) {
         let Some(h) = holder(event.stack) else { return };
-        if h.capacity <= 0 || event.stack.damage() > 0 {
+        if h.capacity <= 0 {
             return;
         }
-        let f = (h.energy as f32 / h.capacity as f32).clamp(0.0, 1.0);
-        let r = ((1.0 - f) * 255.0) as u32;
-        let g = (f * 255.0) as u32;
-        *event.bar = Some((((13.0 * f64::from(h.energy) / f64::from(h.capacity)).round() as i32).clamp(0, 13), 0xFF00_0000 | (r << 16) | (g << 8)));
+        let offset = bar_offset(event.stack.count() != 1, event.stack.damage() > 0);
+        let _ = draw_energy_bar(event.draw, event.x, event.y, f64::from(h.energy) / f64::from(h.capacity), offset);
     }
+}
+
+/// PowerBarOverlayRenderHelper.render's offset: 12 for a stack of more than one, else 2 above a shown durability bar,
+/// else 0.
+pub(crate) fn bar_offset(stacked: bool, durability_shown: bool) -> i32 {
+    if stacked {
+        12
+    } else if durability_shown {
+        2
+    } else {
+        0
+    }
+}
+
+/// The bar's pieces in item-icon pixels, as `(x, w, [r, g, b])` strips one pixel high (`render(level, ...)`): the
+/// gradient (25,3,40) to (185,109,237) over the first (12 + width) / 2 pixels, the background (14,1,22) to the right.
+pub(crate) fn energy_bar_strips(level: f64) -> Vec<(f64, f64, [u8; 3])> {
+    let level = level.clamp(0.0, 1.0);
+    let width = level * 12.0;
+    let grad_w = (12.0 + width) / 2.0;
+    let (l, r) = ([25.0, 3.0, 40.0], [185.0, 109.0, 237.0]);
+    let mut out = Vec::new();
+    let cols = grad_w.ceil() as i32;
+    for i in 0..cols {
+        let w = (grad_w - f64::from(i)).min(1.0);
+        let t = ((f64::from(i) + w / 2.0) / grad_w).clamp(0.0, 1.0);
+        let c = |k: usize| (l[k] + (r[k] - l[k]) * t).round() as u8;
+        out.push((2.0 + f64::from(i), w, [c(0), c(1), c(2)]));
+    }
+    out.push((14.0 - (12.0 - width), 12.0 - width, [14, 1, 22]));
+    out
+}
+
+fn draw_energy_bar(draw: &mut dyn GuiCanvas, x: f32, y: f32, level: f64, offset: i32) -> Result<(), GuiDrawError> {
+    let top = y + 13.0 - offset as f32;
+    // colorShadow, 13 wide and 2 high (the shadow flag is true).
+    draw.fill([x + 2.0, top, 13.0, 2.0], 0xFF00_0000)?;
+    for (sx, w, [r, g, b]) in energy_bar_strips(level) {
+        if w > 0.0 {
+            draw.fill([x + sx as f32, top, w as f32, 1.0], 0xFF00_0000 | (u32::from(r) << 16) | (u32::from(g) << 8) | u32::from(b))?;
+        }
+    }
+    Ok(())
 }
 
 // ---- Tooltips (DarkSteelTooltipManager, the items' addDetailedEntries)
@@ -1310,6 +1414,14 @@ pub(crate) fn player_joined(host: &mut dyn ServerHost, player: PlayerRef) {
 mod tests {
     use super::*;
 
+    /// Every upgrade's config cost default is the cost it was compiled with.
+    #[test]
+    fn level_costs_default_to_the_compiled_costs() {
+        for u in UPGRADES.iter() {
+            assert_eq!(u.level_cost(), u.cost, "{}", u.item);
+        }
+    }
+
     fn root_with(us: &[(&str, i32)]) -> Compound {
         let mut r = Compound::new();
         for (id, v) in us {
@@ -1389,5 +1501,24 @@ mod tests {
             let r = rand();
             assert!((0.0..1.0).contains(&r));
         }
+    }
+}
+
+#[cfg(test)]
+mod bar_tests {
+    use super::*;
+
+    #[test]
+    fn bar_numbers() {
+        assert_eq!(bar_offset(false, false), 0);
+        assert_eq!(bar_offset(false, true), 2);
+        assert_eq!(bar_offset(true, true), 12);
+        // Empty: the gradient is 6 pixels, the background the other 12 - 0 wide, ending at x 14.
+        let e = energy_bar_strips(0.0);
+        assert_eq!(e.last().unwrap(), &(2.0, 12.0, [14, 1, 22]));
+        // Full: the gradient is 12 pixels, no background.
+        let f = energy_bar_strips(1.0);
+        assert_eq!(f.len(), 13);
+        assert_eq!(f.last().unwrap().1, 0.0);
     }
 }

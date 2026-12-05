@@ -50,4 +50,3 @@
 - [Ladder, Obsidian, Insulation](special_blocks.md)
 - [Enderios, Owl Egg, Potions](oddities.md)
 - [Configuration, Commands and Keys](config.md)
-- [Not Active Yet](inactive.md)

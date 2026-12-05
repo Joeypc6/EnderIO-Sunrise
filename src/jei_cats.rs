@@ -27,7 +27,7 @@ const CATEGORIES: &[(&str, &str, &str, [i32; 2])] = &[
     ("enderio:alloy_smelting", "tile.block_alloy_smelter.name", "enderio:alloy_smelter", [82, 78]),
 ];
 
-const TRANSFERS: [(&[&str], &str); 8] = [
+const TRANSFERS: [(&[&str], &str); 14] = [
     (&["enderio:simple_alloy_smelter", "enderio:alloy_smelter", "enderio:enhanced_alloy_smelter"], "enderio:alloy_smelting"),
     (&["enderio:simple_powered_furnace", "enderio:alloy_smelter", "enderio:enhanced_alloy_smelter"], "minecraft:smelting"),
     (&["enderio:simple_sag_mill", "enderio:sag_mill", "enderio:enhanced_sag_mill"], "enderio:sag_milling"),
@@ -37,6 +37,14 @@ const TRANSFERS: [(&[&str], &str); 8] = [
     (&["enderio:enchanter"], "enderio:enchanting"),
     // CrafterRecipeTransferHandler: the recipe into the crafters' ghost grid.
     (&["enderio:crafter", "enderio:simple_crafter"], "minecraft:crafting"),
+    // InventoryPanelRecipeTransferHandler, StirlingRecipeCategory (normal and simple), PainterRecipeCategory,
+    // WiredChargerRecipeCategory (all three chargers), TankRecipeCategory (both tanks), WeatherObeliskRecipeCategory.
+    (&["enderio:inventory_panel"], "minecraft:crafting"),
+    (&["enderio:stirling_generator", "enderio:simple_stirling_generator"], "enderio:stirling_generator"),
+    (&["enderio:painting_machine"], "enderio:painter"),
+    (&["enderio:simple_wired_charger", "enderio:wired_charger", "enderio:enhanced_wired_charger"], "enderio:wired_charger"),
+    (&["enderio:fluid_tank", "enderio:pressurized_fluid_tank"], "enderio:tanking"),
+    (&["enderio:weather_obelisk"], "enderio:weather_obelisk"),
 ];
 
 pub(crate) struct Plugin {
@@ -138,6 +146,39 @@ impl RecipeTransferHandler for Transfer {
         let id = recipe.id.as_deref().ok_or(RecipeTransferError::Internal)?;
         host.transfer_recipe_id(id, max);
         Ok(())
+    }
+}
+
+/// The upgrades a Dark Steel item can take as far as its kind says (DescriptionRecipeCategory's static rules: its
+/// slot and kind; a rule the item's own state decides, a level below or the energy upgrade, answers with a reason,
+/// not a silent no, so it still counts).
+#[allow(dead_code)]
+fn fitting(item: &crate::darksteel::DsItem) -> Vec<&'static crate::darksteel::Upgrade> {
+    use crate::darksteel::{Check, rules, upgrades};
+    let blank = mod_api::Compound::new();
+    upgrades().iter().filter(|u| rules(u, &blank, item).iter().all(|c| *c != Check::Silent)).collect()
+}
+
+// DescriptionRecipeCategory.register (a page per Dark Steel item listing its upgrades) waits for an info-page call
+// in Sunrise's built-in JEI; `fitting` keeps the rules and their test.
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::darksteel::{item, upgrade_by_item};
+
+    fn takes(item_id: &str, upgrade: &str) -> bool {
+        let want = upgrade_by_item(upgrade).unwrap();
+        fitting(item(item_id).unwrap()).iter().any(|u| std::ptr::eq(*u, want))
+    }
+
+    #[test]
+    fn pages_list_the_upgrades_a_kind_takes() {
+        assert!(takes("enderio:dark_steel_helmet", "enderio:dark_steel_upgrade_night_vision"));
+        assert!(!takes("enderio:dark_steel_helmet", "enderio:dark_steel_upgrade_spoon"));
+        assert!(takes("enderio:dark_steel_pickaxe", "enderio:dark_steel_upgrade_spoon"));
+        assert!(takes("enderio:dark_steel_boots", "enderio:dark_steel_upgrade_jump_3"));
+        assert!(!takes("enderio:dark_steel_shield", "enderio:dark_steel_upgrade_anvil_1"));
     }
 }
 
@@ -611,12 +652,13 @@ fn more_recipes(host: &dyn Host) -> Vec<(String, RecipeDef)> {
     if let Some(m) = crate::machine::mach("enderio:weather_obelisk") {
         let per_mb = caches.default_float(&m.key("fluid_use")).max(1.0);
         let use_per_tick = caches.default_float(&m.key("use"));
-        for (task, (fluid, _, _)) in crate::obelisk::TASKS.iter().enumerate() {
+        for task in 0..crate::obelisk::TASKS.len() {
+            let fluid = crate::obelisk::task_fluid(task);
             let amount = crate::obelisk::task_amount(task);
             let picture = ["weather_sun", "weather_rain", "weather_thunder"][task];
             let mut d = RecipeDef::new(&format!("enderio:weather_obelisk/{picture}")).background(&gui("weather_obelisk"), [19.0, 6.0, 150.0, 73.0]);
             d = d.input(60.0, 4.0, &[("minecraft:firework_rocket", 1)]);
-            d = d.fluid([3.0, 5.0, 16.0, 63.0], SlotRole::Input, fluid, amount.max(0) as u32, 8000);
+            d = d.fluid([3.0, 5.0, 16.0, 63.0], SlotRole::Input, &fluid, amount.max(0) as u32, 8000);
             d = d.animated_dir(&gui("weather_obelisk"), [176.0, 0.0, 14.0, 33.0], 62.0, 21.0, 200, AnimStart::Bottom);
             d = d.text(27.0, 59.0, &energy((amount as f32 / per_mb * use_per_tick) as i64));
             d = d.sprite(&format!("enderio:gui/{picture}"), [0.0, 0.0, 64.0, 64.0], 83.0, 4.0);

@@ -876,10 +876,29 @@ fn known_kind(host: &dyn Host, id: &str) -> bool {
     set.contains(id)
 }
 
-/// The entity type's registered size, before any entity is constructed.
+/// Sizes learnt from a first spawn, only for a kind `entity_type_dimensions` (sunrise#6334) does not answer.
+static SIZES: Mutex<Option<HashMap<String, [f64; 2]>>> = Mutex::new(None);
+
+/// EntityType.spawnDimensionsScale: 4 for slimes and magma cubes, 2 for the sulfur cube, else 1.
+fn spawn_dimensions_scale(kind: &str) -> f64 {
+    match kind {
+        "minecraft:slime" | "minecraft:magma_cube" => 4.0,
+        "minecraft:sulfur_cube" => 2.0,
+        _ => 1.0,
+    }
+}
+
 fn size_of(host: &dyn Host, kind: &str) -> Option<[f64; 2]> {
-    let d = host.entity_type_dimensions(kind)?;
-    Some([f64::from(d.width), f64::from(d.height)])
+    if let Some(d) = host.entity_type_dimensions(kind) {
+        // EntityType.getSpawnAABB: the dimensions times spawnDimensionsScale (not in getDimensions).
+        let k = spawn_dimensions_scale(kind);
+        return Some([f64::from(d.width) * k, f64::from(d.height) * k]);
+    }
+    SIZES.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(kind).copied())
+}
+
+fn learn_size(kind: &str, s: [f64; 2]) {
+    SIZES.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(kind.to_owned(), s);
 }
 
 /// EntityLiving.isNotColliding (useVanillaSpawnChecks off): no liquid in its box, no block collision, no other entity
@@ -1196,6 +1215,7 @@ fn attack_now(host: &mut dyn ServerHost, level: LevelRef, pos: Pos) {
     let feet = [f64::from(pos[0]) + 0.5, f64::from(pos[1]) + 0.5, f64::from(pos[2]) + 0.5];
     let eye = [feet[0], feet[1] + 1.62, feet[2]];
     for t in targets {
+        let mut toggle_pvp = false;
         if t == me || host.living(t).is_none() || t.is_alive(&*host) != Some(true) {
             continue;
         }
@@ -1208,16 +1228,31 @@ fn attack_now(host: &mut dyn ServerHost, level: LevelRef, pos: Pos) {
             if creative {
                 continue;
             }
+            // PvP off (the `pvp` game rule): `killerPvPoffDisablesSwing` skips players; `killerPvPoffIsIgnored` swings
+            // anyway, the rule on for the blow.
+            if matches!(level.game_rule(&*host, "minecraft:pvp"), Ok(Some(GameRuleValue::Bool(false)))) {
+                if config::bool(config::k::KILLERJOE_KILLER_PV_POFF_DISABLES_SWING) {
+                    continue;
+                }
+                toggle_pvp = config::bool(config::k::KILLERJOE_KILLER_PV_POFF_IS_IGNORED);
+            }
         }
         if joe_must_see() && !joe_sees(&*host, level, pos, &facing, t) {
             continue;
         }
         let at = t.eye_position(&*host).unwrap_or(feet);
         let (yaw, pitch) = face_entity(eye, at);
+        if toggle_pvp {
+            level.set_game_rule(host, "minecraft:pvp", GameRuleValue::Bool(true));
+        }
         let mut setup = PlayerActionSetup::new(Some(weapon.clone()), eye, yaw, pitch, false);
         // The fake's own cooldown is the swing timer (`hz_swing`), over by now: a full charge.
         setup.full_attack_charge = true;
-        match fake.perform_action_scoped(host, PlayerAction::Attack { target: t }, setup) {
+        let outcome = fake.perform_action_scoped(host, PlayerAction::Attack { target: t }, setup);
+        if toggle_pvp {
+            level.set_game_rule(host, "minecraft:pvp", GameRuleValue::Bool(false));
+        }
+        match outcome {
             Ok(r) => {
                 let held = r.held;
                 if held.as_ref() != Some(&weapon) {
@@ -1344,15 +1379,21 @@ pub(crate) fn refuse_unbound(host: HostSide<'_>, stack: &ItemStack, player: u128
 }
 
 /// BlockPoweredSpawner.getSubBlocks: the spawner, and the samples bound to a mob (enderman, chicken, skeleton, wither
-/// skeleton, stray; poweredSpawnerAddAllMobsCreative is off).
-pub(crate) fn creative_tab(event: &mut BuildCreativeModeTabContentsEvent<'_>) {
+/// skeleton, stray); with poweredSpawnerAddAllMobsCreative every soul instead (CapturedMob.getAllSouls: here the
+/// vanilla mobs the soul binder knows) that isn't blacklisted for spawning.
+pub(crate) fn creative_tab(host: &dyn Host, event: &mut BuildCreativeModeTabContentsEvent<'_>) {
     if event.tab != "enderio:machines" {
         return;
     }
     let Some(anchor) = new_stack(SPAWNER, 1) else { return };
     let mut after = anchor;
-    for mob in ["enderman", "chicken", "skeleton", "wither_skeleton", "stray"] {
-        let Some(s) = generic_stack(SPAWNER, &format!("minecraft:{mob}")) else { continue };
+    let mobs: Vec<String> = if config::bool(config::k::SPAWNER_POWERED_SPAWNER_ADD_ALL_MOBS_CREATIVE) {
+        crate::machines2::all_souls().into_iter().filter(|id| !spawn_blacklisted(host, id)).collect()
+    } else {
+        ["enderman", "chicken", "skeleton", "wither_skeleton", "stray"].iter().map(|m| format!("minecraft:{m}")).collect()
+    };
+    for mob in mobs {
+        let Some(s) = generic_stack(SPAWNER, &mob) else { continue };
         if event.output.insert(CreativeTabPlacement::After(after.clone()), s.clone(), CreativeTabVisibility::Both).is_ok() {
             after = s;
         }
@@ -1730,7 +1771,9 @@ pub(crate) fn submit(host: &dyn ClientHost, event: &mut BlockEntitySubmitEvent<'
 /// walls), and the range boxes shown (RangeParticle: a red box at 0.4 alpha).
 pub(crate) fn draw_world(host: &dyn ClientHost, draw: &mut dyn WorldDrawContext) {
     let labels = client(|c| std::mem::take(&mut c.labels));
-    for (pos, lines) in labels {
+    // SpawnerConfig.disableNotification: the notifications over the spawner stay undrawn.
+    let hidden = config::bool(config::k::SPAWNER_DISABLE_NOTIFICATION);
+    for (pos, lines) in labels.into_iter().filter(|_| !hidden) {
         for (i, line) in lines.iter().enumerate() {
             let at = [f64::from(pos[0]) + 0.5, f64::from(pos[1]) + 1.5 + 0.375 * i as f64, f64::from(pos[2]) + 0.5];
             let _ = draw.name_tag(at, &Text::literal(line), NameTagOptions::new(true, true, 0xF0));
@@ -1789,6 +1832,13 @@ pub(crate) fn closed() {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn spawn_scale() {
+        assert_eq!(super::spawn_dimensions_scale("minecraft:slime"), 4.0);
+        assert_eq!(super::spawn_dimensions_scale("minecraft:sulfur_cube"), 2.0);
+        assert_eq!(super::spawn_dimensions_scale("minecraft:zombie"), 1.0);
+    }
+
     use super::*;
 
     #[test]

@@ -200,8 +200,8 @@ fn needs_of<'c>(host: &dyn Host, c: &'c Caches, m: &Mach, id: &str) -> Option<(V
         // AlloyRecipeCategory: the alloy recipe's inputs in order into slots 0..3; vanilla smelting's input into
         // slot 0 (both UIDs for the auto smelters, one each for the simple ones).
         Kind::Alloy => {
-            let alloys = !matches!(m.profile, crate::machine::Profile::SimpleFurnace);
-            let furnace = !matches!(m.profile, crate::machine::Profile::SimpleAlloy);
+            let alloys = !matches!(m.profile(), crate::machine::Profile::SimpleFurnace | crate::machine::Profile::FurnaceOnly);
+            let furnace = !matches!(m.profile(), crate::machine::Profile::SimpleAlloy | crate::machine::Profile::AlloyOnly);
             if alloys && let Some(r) = c.alloy.iter().find(|r| !r.synthetic && r.uid == id) {
                 return Some((r.inputs.iter().map(|(i, _)| Some(Need::Ing(i))).collect(), 3));
             }
@@ -222,6 +222,45 @@ fn needs_of<'c>(host: &dyn Host, c: &'c Caches, m: &Mach, id: &str) -> Option<(V
         Kind::Enchanter => c.more.ench.iter().find(|r| enchanting_card(&r.id, id)).map(|r| {
             (vec![Some(Need::Book), Some(Need::Ing(&r.input)), c.more.lapis.as_ref().map(Need::Ing)], 3)
         }),
+        // StirlingRecipeCategory (Normal and Simple): the card's fuels (one burn time) into the fuel slot; the slot's
+        // own rule keeps the container fuels out of the simple generator.
+        Kind::Stirling => {
+            let burn: i32 = id.strip_prefix("enderio:stirling/")?.parse().ok()?;
+            Some((vec![Some(Need::Burn(burn))], 1))
+        }
+        // PainterRecipeCategory: the target (slot 0) and the paint (slot 1; the card's guiItemStacks 0 and 1).
+        Kind::Painter => {
+            let name = id.strip_prefix("enderio:painter/")?;
+            let (_, targets, solid) = crate::machines2::painter_templates().into_iter().find(|(r, _, _)| r.trim_start_matches("enderio:") == name)?;
+            Some((vec![Some(Need::Ids(targets.iter().map(|t| (*t).to_owned()).collect())), Some(Need::Paint(solid))], 2))
+        }
+        // WiredChargerRecipeCategory: the chargeable item the card names.
+        Kind::Charger => {
+            let name = id.strip_prefix("enderio:wired_charger/")?;
+            Some((vec![Some(Need::Item(format!("enderio:{name}")))], 1))
+        }
+        // WeatherObeliskRecipeCategory: the firework (the card's three weathers all take one).
+        Kind::Weather => id.starts_with("enderio:weather_obelisk/").then(|| (vec![Some(Need::Item("minecraft:firework_rocket".to_owned()))], 1)),
+        // TankRecipeCategory: a draining card's container goes into slot 0, a filling card's into slot 1 (the card's
+        // guiItemStacks 0 and 1); the two recipe slots are cleared first.
+        Kind::Tank => {
+            if let Some(r) = c.more.tank.iter().find(|r| r.uid == id) {
+                let need = Some(Need::Ing(&r.input));
+                return Some((if r.fill { vec![None, need] } else { vec![need, None] }, 2));
+            }
+            // The bucket cards (enableTankFluidInOutJEIRecipes): a full bucket in, or an empty bucket to fill.
+            let rest = id.strip_prefix("enderio:tank/")?;
+            let (fill, name) = if let Some(n) = rest.strip_prefix("fill_") { (true, n) } else { (false, rest.strip_prefix("drain_")?) };
+            let fluid = crate::machines2::FLUID_IDS.iter().find(|f| {
+                let (ns, path) = f.split_once(':').unwrap_or(("minecraft", f));
+                format!("{ns}_{path}") == name
+            })?;
+            if fill {
+                Some((vec![None, Some(Need::Item("minecraft:bucket".to_owned()))], 2))
+            } else {
+                Some((vec![Some(Need::Item(crate::machines2::bucket_of(fluid)?)), None], 2))
+            }
+        }
         _ => None,
     }
 }
@@ -239,6 +278,14 @@ enum Need<'c> {
     Any(&'c [(Ing, f32)]),
     Soul(&'c crate::machines2::SoulRecipe),
     Book,
+    /// The item with this id.
+    Item(String),
+    /// Any of these item ids.
+    Ids(Vec<String>),
+    /// A fuel with this burn time (the Stirling cards group fuels by it).
+    Burn(i32),
+    /// A painter paint (PaintUtil.isValid); true when the template takes only solid paints.
+    Paint(bool),
 }
 
 impl Need<'_> {
@@ -249,6 +296,10 @@ impl Need<'_> {
             Need::Any(g) => g.iter().any(|(i, _)| i.test(host, s)),
             Need::Soul(r) => crate::machines2::vial_fits(r, s),
             Need::Book => sid(s) == "minecraft:book",
+            Need::Item(id) => sid(s) == id,
+            Need::Ids(ids) => ids.iter().any(|i| i == sid(s)),
+            Need::Burn(b) => crate::recipes::burn_time(host, s) == *b,
+            Need::Paint(solid) => crate::machines2::paint_ok_for_card(host, s, *solid),
         }
     }
 }

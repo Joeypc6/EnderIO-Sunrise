@@ -22,11 +22,34 @@
   },
   "active": {
    "type": "boolean"
+  },
+  "dye": {
+   "type": "enum",
+   "values": [
+    "none",
+    "black",
+    "red",
+    "green",
+    "brown",
+    "blue",
+    "purple",
+    "cyan",
+    "silver",
+    "gray",
+    "pink",
+    "lime",
+    "yellow",
+    "light_blue",
+    "magenta",
+    "orange",
+    "white"
+   ]
   }
  },
  "default_state": {
   "facing": "north",
-  "active": "false"
+  "active": "false",
+  "dye": "none"
  },
  "shapes": {
   "properties": [

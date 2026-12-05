@@ -52,6 +52,7 @@ mod wireless;
 mod world_fx;
 #[cfg(feature = "jei")]
 mod jei_cats;
+mod layers;
 mod tooltips;
 mod top;
 mod transfer;
@@ -178,6 +179,7 @@ impl Hooks for Mod {
         world_fx::register(r);
         infinity::register(r);
         magnet::register(r);
+        layers::register(r);
         skull::register(r);
         loot::register(r);
         glass::register(r);
@@ -346,6 +348,7 @@ impl Hooks for Mod {
         if let HostSide::Server(host) = host {
             wireless::player_tick(host, event.player);
             magnet::player_tick(host, event.player);
+            layers::player_tick(host, event.player);
             darksteel::player_tick_post(HostSide::Server(host), event.player);
         }
     }
@@ -381,6 +384,11 @@ impl Hooks for Mod {
         darksteel::armor::play_sound(host, event);
     }
 
+    /// The player layers: the glider wings, the helmet's solar panel and paint, the worn magnet (`layers.rs`).
+    fn register_entity_layers(&self, _context: &RegistrationContext, event: &mut RegisterEntityLayersEvent<'_>) {
+        layers::register_layers(event);
+    }
+
     /// The Dark Steel bows' `pull` on their own draw time.
     fn register_range_select_item_model_property(&self, _context: &RegistrationContext, event: &mut RegisterRangeSelectItemModelPropertyEvent<'_>) {
         if let Ok(id) = Identifier::parse("enderio:bow_pull") {
@@ -406,12 +414,14 @@ impl Hooks for Mod {
         config::logged_in(host, event);
         if let Some(p) = host.player(event.player) {
             darksteel::player_joined(host, p);
+            layers::player_joined(host, p);
         }
     }
 
     fn player_changed_dimension(&self, host: &mut dyn ServerHost, event: &mut PlayerChangedDimensionEvent<'_>) {
         if let Some(p) = host.player(event.player) {
             darksteel::player_joined(host, p);
+            layers::player_joined(host, p);
         }
     }
 
@@ -425,6 +435,8 @@ impl Hooks for Mod {
                 loot::creative_tab(&*h, event);
                 conduits::me::creative_tab(&*h, event);
                 tic::creative_tab(&*h, event);
+                // BlockPoweredSpawner.getSubBlocks: Java's sample spawners.
+                mobs::creative_tab(&*h, event);
             }
             HostSide::Client(h) => {
                 inv_charger::creative_tab(&*h, event);
@@ -433,16 +445,17 @@ impl Hooks for Mod {
                 loot::creative_tab(&*h, event);
                 conduits::me::creative_tab(&*h, event);
                 tic::creative_tab(&*h, event);
+                // BlockPoweredSpawner.getSubBlocks: Java's sample spawners.
+                mobs::creative_tab(&*h, event);
             }
         }
-        // BlockPoweredSpawner.getSubBlocks: Java's sample spawners.
-        mobs::creative_tab(event);
     }
 
     fn player_respawned(&self, host: &mut dyn ServerHost, event: &mut PlayerRespawnedEvent<'_>) {
         enchants::respawned(event.player);
         if let Some(p) = host.player(event.player) {
             darksteel::player_joined(host, p);
+            layers::player_joined(host, p);
         }
     }
 
@@ -454,6 +467,7 @@ impl Hooks for Mod {
     fn server_starting(&self, host: &mut dyn ServerHost, _event: &mut ServerStartingEvent) {
         config::load(&*host);
         top::register(&*host);
+        tic::register_api(&*host);
     }
 
     fn client_player_logging_out(&self, _host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingOutEvent) {
@@ -463,6 +477,7 @@ impl Hooks for Mod {
     /// The server's synced config values go to each player who joins.
     fn client_setup(&self, context: &mut dyn ClientSetupContext, _event: &mut ClientSetupEvent) {
         top::register_setup(&*context);
+        tic::register_api_setup(&*context);
     }
 
     fn client_player_logging_in(&self, host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingInEvent) {
@@ -713,10 +728,22 @@ impl Hooks for Mod {
         recipes::recipes_changed();
     }
 
+    fn player_harvest_check(&self, host: HostSide, event: &mut PlayerHarvestCheckEvent) {
+        darksteel::tools::harvest_check(host, event);
+    }
+
     fn player_break_speed(&self, mut host: HostSide, event: &mut PlayerBreakSpeedEvent) -> Flow {
         // The Dark Steel tools' getDestroySpeed and BreakSpeed handlers.
         darksteel::tools::break_speed(host.reborrow(), event);
         ch::player_break_speed(host, event)
+    }
+
+    fn register_block_tint_sources(&self, _context: &RegistrationContext, event: &mut RegisterBlockTintSourcesEvent<'_>) {
+        invpanel::panel::register_block_tints(event);
+    }
+
+    fn register_item_tint_sources(&self, _context: &RegistrationContext, event: &mut RegisterItemTintSourcesEvent<'_>) {
+        invpanel::panel::register_item_tints(event);
     }
 
     fn item_tooltip(&self, host: &dyn ClientHost, event: &mut ItemTooltipEvent<'_>) {
@@ -1305,6 +1332,9 @@ impl MenuPart for Menus {
         if automation::ours(m) {
             return automation::transfer(host, m, event.player, pos, event.recipe, event.dry_run);
         }
+        if m.kind == machine::Kind::InvPanel {
+            return invpanel::panel::transfer(host, m, event.player, pos, event.recipe, event.max, event.dry_run, event.missing_cells);
+        }
         transfer::machine(host, m, event.player, pos, event.recipe, event.max, event.dry_run)
     }
 }
@@ -1317,6 +1347,17 @@ impl ItemPart for MachineItem {
             return Some(InteractionResult::Fail);
         }
         server_use_on(host, |host| Self::use_on_server(host, event))
+    }
+
+    /// BlockItemCapBank: with `personal.capacitorBankRenderPowerOverlayOnItem` (off by default) the bank item gets a power
+    /// bar (the client's own option).
+    fn item_bar(&self, _host: &dyn ClientHost, event: &mut ItemBarEvent<'_>) {
+        if !config::bool(config::k::PERSONAL_CAPACITOR_BANK_RENDER_POWER_OVERLAY_ON_ITEM) {
+            return;
+        }
+        let Some(tier) = bank::bank(sid(event.stack)).filter(|t| !t.creative) else { return };
+        let (have, max) = (i64::from(bank::item_energy(event.stack)), i64::from(tier.storage().max(1)));
+        *event.bar = Some((((13 * have + max / 2) / max).clamp(0, 13) as i32, 0xFF_0000));
     }
 }
 

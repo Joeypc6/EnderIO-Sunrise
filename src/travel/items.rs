@@ -36,10 +36,10 @@ pub(crate) fn register(r: &mut dyn Registrar) {
     r.item_capability(&ITEM_ENERGY, STAFF, |_, place: &ItemPlace| Some(Box::new(ItemEnergy(place.clone(), STAFF))));
     r.item_capability(&ITEM_ENERGY, ROD, |_, place: &ItemPlace| Some(Box::new(ItemEnergy(place.clone(), ROD))));
     r.item_capability_before_game(&ITEM_FLUIDS, ROD, |_, place: &ItemPlace| {
-        Some(Box::new(ItemFluid { place: place.clone(), fluid: TELEPAD_FLUID, capacity: rod_fluid_storage() }) as Box<dyn ResourceHandler<FluidResource>>)
+        Some(Box::new(ItemFluid { place: place.clone(), fluid: rod_fluid, capacity: rod_fluid_storage() }) as Box<dyn ResourceHandler<FluidResource>>)
     });
     r.item_capability_before_game(&ITEM_FLUIDS, LEVITY, |_, place: &ItemPlace| {
-        Some(Box::new(ItemFluid { place: place.clone(), fluid: LEVITY_FLUID, capacity: levity_fluid_storage() }) as Box<dyn ResourceHandler<FluidResource>>)
+        Some(Box::new(ItemFluid { place: place.clone(), fluid: levity_fluid, capacity: levity_fluid_storage() }) as Box<dyn ResourceHandler<FluidResource>>)
     });
 }
 
@@ -149,7 +149,8 @@ impl EnergyHandler for ItemEnergy {
 /// FluidCapabilityProvider: one tank of the item's own fluid, filled only.
 pub(crate) struct ItemFluid {
     place: ItemPlace,
-    fluid: &'static str,
+    /// The tier's fluid type, read when used (`fluidType`).
+    fluid: fn() -> String,
     capacity: i32,
 }
 
@@ -169,7 +170,7 @@ impl ResourceHandler<FluidResource> for ItemFluid {
         if n <= 0 {
             return None;
         }
-        telepad::fluid_res(&*host, self.fluid, n as u32)
+        telepad::fluid_res(&*host, &(self.fluid)(), n as u32)
     }
 
     fn amount(&self, host: &mut dyn ServerHost, _index: usize) -> u32 {
@@ -177,7 +178,7 @@ impl ResourceHandler<FluidResource> for ItemFluid {
     }
 
     fn capacity(&self, host: &mut dyn ServerHost, _index: usize, resource: Option<&FluidResource>) -> u32 {
-        if resource.is_some_and(|r| telepad::fluid_id(&*host, r).as_deref() != Some(self.fluid)) {
+        if resource.is_some_and(|r| telepad::fluid_id(&*host, r).as_deref() != Some((self.fluid)().as_str())) {
             return 0;
         }
         self.capacity as u32
@@ -185,7 +186,7 @@ impl ResourceHandler<FluidResource> for ItemFluid {
 
     fn insert_at(&self, host: &mut dyn ServerHost, tx: &TransactionContext, _index: usize, resource: &FluidResource, amount: u32) -> Result<u32, TransactionError<Overanswered>> {
         let Some(s) = self.read(host) else { return Ok(0) };
-        if telepad::fluid_id(&*host, resource).as_deref() != Some(self.fluid) {
+        if telepad::fluid_id(&*host, resource).as_deref() != Some((self.fluid)().as_str()) {
             return Ok(0);
         }
         let have = fluid_of(&s);

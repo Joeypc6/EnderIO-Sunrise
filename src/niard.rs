@@ -303,6 +303,13 @@ fn set_source(host: &mut dyn ServerHost, level: LevelRef, p: Pos, f: &Fluid) {
         _ => Err(()),
     });
     if !level.fluid_state(&*host, p).is_some_and(|s| s.source && s.fluid == key) {
+        // NiardConfig.allowWaterInHell: water that hissed away (doesVaporize) is set as a source block anyway.
+        if f.block == "minecraft:water"
+            && crate::config::bool(crate::config::k::NIARD_ALLOW_WATER_IN_HELL)
+            && level.set_block(host, p, f.source, BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS) == Ok(true)
+        {
+            return;
+        }
         set_vertical(host, level, p, f);
     }
 }

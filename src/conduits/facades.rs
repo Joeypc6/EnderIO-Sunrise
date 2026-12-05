@@ -92,7 +92,10 @@ pub(crate) fn paint_valid(host: &dyn Host, paint: &ItemStack) -> bool {
     if paint_of(paint).is_some() || id.starts_with("enderio:painted_") || facade_type(id).is_some() || is_bundle_id(id) {
         return false;
     }
-    host.item_block(paint.item()).is_some()
+    let Some(block) = host.item_block(paint.item()) else { return false };
+    // RecipeConfig.allowTileEntitiesAsPaintSource: false refuses a block with a block entity (ITileEntityProvider).
+    crate::config::bool(crate::config::k::PAINTER_ALLOW_TILE_ENTITIES_AS_PAINT_SOURCE)
+        || !host.block_state_default(block).and_then(|s| host.block_states().has_block_entity(s)).unwrap_or(false)
 }
 
 /// FacadePainterRecipe (for the painter): a facade item with any valid paint becomes a copy with that paint. None for

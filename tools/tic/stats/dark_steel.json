@@ -16,13 +16,13 @@
       "durability": 550,
       "melee_attack": 3.5,
       "mining_speed": 7.0,
-      "mining_tier": "minecraft:netherite"
+      "mining_tier": "minecraft:diamond"
     },
     "tconstruct:limb": {
       "accuracy": 0.0,
       "draw_speed": -0.07,
       "durability": 550,
-      "velocity": 0.26
+      "velocity": 0.25
     }
   }
 }

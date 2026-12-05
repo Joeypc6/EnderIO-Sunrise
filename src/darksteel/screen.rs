@@ -17,6 +17,7 @@
 //! checks. A tab change reopens the menu in place (a menu's slot positions are fixed when it opens).
 
 use super::energy;
+use crate::config::{self, k};
 use super::*;
 use crate::util::*;
 use mod_api::*;
@@ -46,11 +47,21 @@ const F_LOCKED: i32 = 4;
 const F_BLOCKED: i32 = 8;
 const F_VISIBLE: i32 = 16;
 /// BlockConfig.dsaMaxCost, darkSteelAnvilDamageChance, dsaMaterialWorth, dsaMinDrop, dsaMaxDrop.
-const MAX_COST: i32 = 80;
-const DAMAGE_CHANCE: f32 = 0.024;
-const MATERIAL_WORTH: i32 = 279;
-const MIN_DROP: f32 = 0.25;
-const MAX_DROP: f32 = 1.0;
+fn max_cost() -> i32 {
+    config::i32(k::DARK_STEEL_ANVIL_MAX_COST)
+}
+fn damage_chance() -> f32 {
+    config::f32(k::DARK_STEEL_ANVIL_DAMAGE_CHANCE)
+}
+fn material_worth() -> i32 {
+    config::i32(k::DARK_STEEL_ANVIL_MATERIAL_WORTH)
+}
+fn min_drop() -> f32 {
+    config::f32(k::DARK_STEEL_ANVIL_MIN_DROP)
+}
+fn max_drop() -> f32 {
+    config::f32(k::DARK_STEEL_ANVIL_MAX_DROP)
+}
 const W: f32 = 176.0;
 const H: f32 = 206.0;
 /// ClickType's ordinals as `menu_clicked` gives them.
@@ -872,7 +883,7 @@ fn wear_anvil(host: &mut dyn ServerHost, p: PlayerRef, s: &Session, creative: bo
     if here == "minecraft:air" {
         return use_sound;
     }
-    let chance = if paper { 99_999.0 } else { DAMAGE_CHANCE / 0.12 } * 0.12;
+    let chance = if paper { 99_999.0 } else { damage_chance() / 0.12 } * 0.12;
     let _ = p;
     if (rand() as f32) >= chance {
         return use_sound;
@@ -920,7 +931,7 @@ fn anvil_result(host: &mut dyn ServerHost, p: PlayerRef, s: &mut Session) {
         StackResult::Set(v) => v,
     };
     let cost = edits.xp_cost.max(0);
-    if output.is_none() || (cost >= MAX_COST && !creative) {
+    if output.is_none() || (cost >= max_cost() && !creative) {
         return;
     }
     s.output = output;
@@ -1064,8 +1075,8 @@ fn vanilla_anvil(host: &dyn Host, left: &ItemStack, right: Option<&ItemStack>, n
         return None;
     }
     let mut total = base + cost + rename;
-    if cost == 0 && rename > 0 && total >= MAX_COST {
-        total = MAX_COST - 1;
+    if cost == 0 && rename > 0 && total >= max_cost() {
+        total = max_cost() - 1;
     }
     let mut repair_cost = tag_i(component(&out, "minecraft:repair_cost"));
     if let Some(r) = right {
@@ -1209,9 +1220,9 @@ pub(crate) fn block_drops(level: &dyn LevelHost, event: &mut BlockDropsEvent<'_>
 
 /// (blocks, ingots, nuggets) of a broken anvil's recycling.
 pub(crate) fn broken_drops(rand: &mut dyn FnMut() -> f64) -> (i32, i32, i32) {
-    let min = MIN_DROP.min(MAX_DROP).clamp(0.0, 1.0);
-    let max = MIN_DROP.max(MAX_DROP).clamp(0.0, 1.0);
-    let mut total = (MATERIAL_WORTH as f32 * (max - min) * rand() as f32 + MATERIAL_WORTH as f32 * min) as i32;
+    let min = min_drop().min(max_drop()).clamp(0.0, 1.0);
+    let max = min_drop().max(max_drop()).clamp(0.0, 1.0);
+    let mut total = (material_worth() as f32 * (max - min) * rand() as f32 + material_worth() as f32 * min) as i32;
     let (mut b, mut i, mut n) = (0, 0, 0);
     while total > 0 {
         if rand() < 0.5 {
@@ -1343,7 +1354,7 @@ fn draw(host: &dyn ClientHost, data: &[i32], d: &mut dyn DrawContext, o: [f32; 2
         if cost > 0 {
             let creative = host.local_player().and_then(|p| p.is_creative(host)).unwrap_or(false);
             let levels = host.local_player().and_then(|p| p.experience(host)).map_or(0, |x| x.level);
-            let (s, colour) = if cost >= MAX_COST && !creative {
+            let (s, colour) = if cost >= max_cost() && !creative {
                 (lang_s("container.repair.expensive", "Too Expensive!"), 0xFFFF_6060)
             } else {
                 let c = lang_s("container.repair.cost", "Enchantment Cost: %1$s").replace("%1$s", &cost.to_string()).replace("%s", &cost.to_string());
@@ -1575,6 +1586,6 @@ mod tests {
         let mut half = || 0.5;
         let (b, i, n) = broken_drops(&mut half);
         let worth = b * 81 + i * 9 + n;
-        assert!(worth >= (MATERIAL_WORTH as f32 * MIN_DROP) as i32 && worth <= MATERIAL_WORTH);
+        assert!(worth >= (material_worth() as f32 * min_drop()) as i32 && worth <= material_worth());
     }
 }

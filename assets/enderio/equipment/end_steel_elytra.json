@@ -1,0 +1,15 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "enderio:end_steel"
+   }
+  ],
+  "wings": [
+   {
+    "texture": "enderio:elytra",
+    "use_player_texture": true
+   }
+  ]
+ }
+}

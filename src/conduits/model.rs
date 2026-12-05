@@ -1,6 +1,7 @@
 //! The conduit types, one conduit as the bundle's block entity keeps it (Java's field names), the bundle's geometry
 //! (ConduitGeometryUtil, TileConduitBundle's components) and the Yeta wrench's display modes.
 
+use crate::config::{self, k};
 use crate::util::*;
 use mod_api::*;
 
@@ -422,12 +423,18 @@ pub(crate) fn find(b: &[Conduit], base: Base) -> Option<usize> {
 
 // ---- Geometry (ConduitGeometryUtil, conduitPixels = 3)
 
-pub(crate) const WIDTH: f32 = 0.1875;
-pub(crate) const HWIDTH: f32 = WIDTH / 2.0;
+/// ConduitGeometryUtil.WIDTH: `personal.conduitPixels` (3) sixteenths of a block; HWIDTH its half.
+pub(crate) fn width() -> f32 {
+    config::f32(k::PERSONAL_CONDUIT_PIXELS) / 16.0
+}
+pub(crate) fn hwidth() -> f32 {
+    width() / 2.0
+}
 pub(crate) type Bb = [f32; 6];
 
 pub(crate) fn core_bb() -> Bb {
-    [0.5 - HWIDTH, 0.5 - HWIDTH, 0.5 - HWIDTH, 0.5 + HWIDTH, 0.5 + HWIDTH, 0.5 + HWIDTH]
+    let h = hwidth();
+    [0.5 - h, 0.5 - h, 0.5 - h, 0.5 + h, 0.5 + h, 0.5 + h]
 }
 
 pub(crate) fn dir_vec(d: usize) -> [f32; 3] {
@@ -487,7 +494,8 @@ pub(crate) fn offset(b: &[Conduit], base: Base, d: Option<usize>) -> [f32; 3] {
         return [0.0; 3];
     }
     let o = base.offsets()[axis_of(d)];
-    [o[0] as f32 * WIDTH, o[1] as f32 * WIDTH, o[2] as f32 * WIDTH]
+    let w = width();
+    [o[0] as f32 * w, o[1] as f32 * w, o[2] as f32 * w]
 }
 
 /// createConduitBounds: the core stretched to the face in `d` (none: the core), moved by `off`, clamped to the block.
@@ -538,7 +546,7 @@ pub(crate) fn controller_bb(d: usize, off: [f32; 3]) -> Bb {
 
 /// The external connector's two plates (createExternalConnector, width min(0.125 + 3 x WIDTH, 1), depth 0.05).
 pub(crate) fn external_bbs(d: usize) -> [Bb; 2] {
-    let w = (0.125 + WIDTH * 3.0).min(1.0);
+    let w = (0.125 + width() * 3.0).min(1.0);
     let depth = 0.05;
     let part = |c_min: f32, c_max: f32, d_min: f32, d_max: f32| -> Bb {
         let v = step([0, 0, 0], d);

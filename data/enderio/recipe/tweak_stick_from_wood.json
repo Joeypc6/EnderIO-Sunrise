@@ -2,11 +2,11 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "pattern": [
-  "A",
-  "A"
+  "L",
+  "L"
  ],
  "key": {
-  "A": "#minecraft:logs"
+  "L": "#minecraft:logs"
  },
  "result": {
   "id": "minecraft:stick",

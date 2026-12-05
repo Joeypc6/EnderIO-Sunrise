@@ -262,7 +262,14 @@ fn update_view(host: &dyn ClientHost, card: Option<ItemStack>) {
 /// drawFakeItemStack's count: from 1,000 "1k", "1.5k", "2m" (one decimal, inventoryPanelScaleText); 2 to 999 as they
 /// are; 1 none.
 pub(crate) fn count_text(n: u32) -> Option<String> {
-    if n >= 1000 {
+    count_text_scaled(n, true)
+}
+
+/// drawFakeItemStack's count with inventoryPanelScaleText given: without it only whole thousands ("12k", "2000k").
+fn count_text_scaled(n: u32, small: bool) -> Option<String> {
+    if n >= 1000 && !small {
+        Some(format!("{}k", n / 1000))
+    } else if n >= 1000 {
         let mut unit = "k";
         let mut units = 1000u32;
         let mut value = n / units;
@@ -375,11 +382,13 @@ fn draw(host: &dyn ClientHost, data: &[i32], d: &mut dyn DrawContext, o: [f32; 2
             _ => icon(d, o, [r[0], r[1]], ICON_QUESTION, [16.0, 16.0], [16.0, 16.0]),
         }
     }
-    // The fuel tank.
-    spr(d, TEX, o, [11.0, 147.0], [232.0, 163.0, 18.0, 49.0]);
-    let tank = machines2::tank_data(data, D_TANK0);
-    if let Some(f) = &tank.fluid {
-        machines2::gui_tank(d, o, f, tank.capacity, tank.amount, [12.0, 148.0, 16.0, 47.0]);
+    // The fuel tank (not drawn when `inventoryPanelFree`).
+    if !super::db::free() {
+        spr(d, TEX, o, [11.0, 147.0], [232.0, 163.0, 18.0, 49.0]);
+        let tank = machines2::tank_data(data, D_TANK0);
+        if let Some(f) = &tank.fluid {
+            machines2::gui_tank(d, o, f, tank.capacity, tank.amount, [12.0, 148.0, 16.0, 47.0]);
+        }
     }
     // The return / storage area's button and header.
     let exdis = data[P_EXDIS] != 0;
@@ -485,11 +494,13 @@ fn draw(host: &dyn ClientHost, data: &[i32], d: &mut dyn DrawContext, o: [f32; 2
         let r = ghost_at(i);
         let at = [o[0] + r[0], o[1] + r[1]];
         d.item_stack(stack, at, 16.0);
-        if let Some(s) = count_text(*n) {
-            // At 2/3 scale, right-aligned in the slot's corner.
-            let scale = 0.666_666;
+        let small = crate::config::bool(crate::config::k::INVPANEL_INVENTORY_PANEL_SCALE_TEXT);
+        if let Some(s) = count_text_scaled(*n, small) {
+            // inventoryPanelScaleText: at 2/3 scale, right-aligned in the slot's corner; else full size.
+            let scale = if small { 0.666_666 } else { 1.0 };
+            let pad = if small { 1.0 } else { 0.0 };
             let w = d.text_width(&s);
-            d.text_scaled(&s, [at[0] + 16.0 - (w + 1.0) * scale, at[1] + 16.0 - 8.0 * scale], scale, 0xFFFF_FFFF, true);
+            d.text_scaled(&s, [at[0] + 16.0 - (w + pad) * scale, at[1] + 16.0 - 8.0 * scale], scale, 0xFFFF_FFFF, true);
         }
         if inside(r, mouse) {
             d.fill([at[0], at[1], 16.0, 16.0], 0x80FF_FFFF);
@@ -697,7 +708,7 @@ fn tooltip(host: &dyn ClientHost, data: &[i32], at: [f32; 2], out: &mut Vec<(Tex
         lines = lines_of(host, &format!("{p}refill.line"));
     } else if inside(CLEAR, at) {
         lines = lines_of(host, &format!("{p}clear.line"));
-    } else if inside(FUEL_TANK, at) {
+    } else if !super::db::free() && inside(FUEL_TANK, at) {
         let t = machines2::tank_data(data, D_TANK0);
         lines.push(lang(host, &format!("{p}fuelTank"), "Nutrient Tank"));
         let fluid = t.fluid.as_deref().map(|f| host.fluid_name(f)).unwrap_or_default();

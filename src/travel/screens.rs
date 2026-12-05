@@ -415,7 +415,7 @@ fn draw_telepad(host: &dyn ClientHost, data: &[i32], d: &mut dyn DrawContext, o:
     power_bar(d, o, [8.0, 9.0, 10.0, power_scale()], f64::from(get2(data, D_ENERGY)), f64::from(TELEPAD_BUFFER), true);
     let fluid = data.get(D_FLUID).copied().unwrap_or(0);
     if telepad_fluid_use() > 0 && fluid > 0 {
-        crate::machines2::gui_tank(d, o, TELEPAD_FLUID, telepad_tank(), fluid, [8.0, 71.0, 10.0, 58.0]);
+        crate::machines2::gui_tank(d, o, &telepad_fluid(), telepad_tank(), fluid, [8.0, 71.0, 10.0, 58.0]);
         spr(d, tex, o, [8.0, 71.0], [213.0, 0.0, 10.0, 58.0]);
     }
     let progress = data.get(D_PROGRESS).copied().unwrap_or(0) as f32 / 1000.0;

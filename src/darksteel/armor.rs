@@ -8,6 +8,7 @@
 //! night vision is the server's effect; the elytra upgrade is 26.3's `minecraft:glider` on the chestplate.
 
 use super::energy;
+use crate::config::{self, k};
 use super::*;
 use crate::util::*;
 use mod_api::*;
@@ -51,23 +52,37 @@ pub(crate) fn special_ratio(tier: i32, empowered: bool, kind: Kind) -> f32 {
 /// durability), the tools' DarkSteelConfig powerUsePerDamagePoint / energyPerDamage.
 pub(crate) fn power_per_damage(it: &DsItem, capacity: i32) -> i32 {
     match it.kind {
-        Kind::Pickaxe | Kind::Axe | Kind::Treetap => 750,
-        Kind::Shears | Kind::Hand => 250,
-        Kind::Crook => 150,
-        Kind::Bow => 1000,
+        Kind::Pickaxe => config::i32(k::PICKAXE_POWER_USE_PER_DAMAGE_POINT),
+        Kind::Axe => config::i32(k::AXE_POWER_USE_PER_DAMAGE_POINT),
+        Kind::Treetap => config::i32(k::TREETAP_ENERGY_PER_DAMAGE),
+        Kind::Shears => config::i32(k::SHEARS_POWER_USE_PER_DAMAGE_POINT),
+        Kind::Hand => config::i32(k::BACKHOE_ENERGY_PER_DAMAGE),
+        Kind::Crook => config::i32(k::CROOK_ENERGY_PER_DAMAGE),
+        Kind::Bow => config::i32(k::BOW_ENERGY_USE_PER_DAMAGE_POINT),
         _ => (capacity / it.max_damage()).max(1),
     }
 }
 
-// TODO(port: register_entity_layers): the player layers (GliderUpgradeLayer's wings while gliding, ElytraUpgradeLayer,
-// SolarUpgradeLayer's panel on the head, PaintedHelmetLayer, CapeFilterLayer) are an `EntityRenderLayer` each on the
-// player model, reading the worn chestplate / helmet; not drawn yet. HelmetPainterTemplate (the painter paints a
-// helmet: `DSPAINT`) waits on them, since the paint is only seen through PaintedHelmetLayer.
+// The player layers (GliderUpgradeLayer, SolarUpgradeLayer, PaintedHelmetLayer, MagnetLayer; ElytraUpgradeLayer and
+// CapeFilterLayer through the chestplate's equipment asset below) are in `crate::layers`.
+
+/// NbtValue's legacy helmet paint (`DSPAINT`: an item stack compound) that PaintedHelmetLayer still draws.
+pub(crate) const DSPAINT: &str = "DSPAINT";
+
+/// PaintUtil.getPaintSource on a helmet, else its legacy `DSPAINT` stack: the item id of the block it is painted with.
+pub(crate) fn helmet_paint(s: &ItemStack) -> Option<String> {
+    let root = custom_data(s)?;
+    gs(&root, "paintSource").filter(|p| !p.is_empty()).or_else(|| gc(&root, DSPAINT).and_then(|c| gs(c, "id")).filter(|p| !p.is_empty()))
+}
 
 // ---- Stack components that follow the upgrades
 
 /// The equipment model of a helmet with night vision or the sound locator is the full one (getArmorTexture: layer
-/// 1); a plain helmet draws the second layer's head. The elytra upgrade makes the chestplate a glider.
+/// 1); a plain helmet draws the second layer's head. A painted helmet draws no armour (getArmorModel's
+/// PaintedHelmetLayer.no_render): its equipment has no asset, and the paint is drawn by `crate::layers`. The elytra
+/// upgrade makes the chestplate a glider, and its equipment asset adds the `wings` layer (ElytraUpgradeLayer: the
+/// wearer's elytra or cape texture, else `textures/models/armor/elytra.png`; vanilla's WingsLayer draws it, with the
+/// glint when the chestplate is enchanted, and its CapeLayer leaves the cape out, as CapeFilterLayer did).
 pub(crate) fn upgrade_components(s: &mut ItemStack) {
     let Some(it) = item_of(s) else { return };
     let root = custom_data(s).unwrap_or_default();
@@ -75,21 +90,32 @@ pub(crate) fn upgrade_components(s: &mut ItemStack) {
         Kind::Helmet => {
             let goggles = upgrades().iter().any(|u| matches!(u.kind, U::NightVision | U::Sound) && u.on(&root));
             let asset = if it.tier >= 2 { "enderio:end_steel" } else { "enderio:dark_steel" };
-            let v = goggles.then(|| {
-                let mut c = Compound::new();
-                ss(&mut c, "slot", "head");
-                ss(&mut c, "equip_sound", "minecraft:item.armor.equip_diamond");
-                ss(&mut c, "asset_id", asset);
-                Tag::Compound(c)
-            });
+            let v = if helmet_paint(s).is_some() {
+                Some(equippable("head", None))
+            } else {
+                goggles.then(|| equippable("head", Some(asset)))
+            };
             set_component(s, "minecraft:equippable", v);
         }
         Kind::Chestplate => {
             let elytra = upgrades().iter().any(|u| u.kind == U::Elytra && u.on(&root));
             set_component(s, "minecraft:glider", elytra.then(|| Tag::Compound(Compound::new())));
+            let asset = if it.tier >= 2 { "enderio:end_steel_elytra" } else { "enderio:dark_steel_elytra" };
+            set_component(s, "minecraft:equippable", elytra.then(|| equippable("chest", Some(asset))));
         }
         _ => {}
     }
+}
+
+/// An `equippable` component for `slot` with the armour's equip sound and, if any, its equipment asset.
+fn equippable(slot: &str, asset: Option<&str>) -> Tag {
+    let mut c = Compound::new();
+    ss(&mut c, "slot", slot);
+    ss(&mut c, "equip_sound", "minecraft:item.armor.equip_diamond");
+    if let Some(a) = asset {
+        ss(&mut c, "asset_id", a);
+    }
+    Tag::Compound(c)
 }
 
 // ---- Attribute modifiers (getAttributeModifiers and the upgrades' addAttributeModifiers)
@@ -101,17 +127,18 @@ fn ident(s: &str) -> Option<Identifier> {
 const ARMOR_IDS: [&str; 4] = ["minecraft:armor.boots", "minecraft:armor.leggings", "minecraft:armor.chestplate", "minecraft:armor.helmet"];
 const SLOT_GROUPS: [EquipmentSlotGroup; 4] = [EquipmentSlotGroup::Feet, EquipmentSlotGroup::Legs, EquipmentSlotGroup::Chest, EquipmentSlotGroup::Head];
 
-/// DarkSteelConfig.darkSteelSpeedWalkModifier1..3.
-const WALK: [f64; 3] = [0.15, 0.3, 0.45];
-/// darkSteelSpeedBonusEmpowered1..5, by Empowered level.
-const WALK_BONUS: [f64; 5] = [1.0, 1.1, 1.5, 2.0, 2.5];
+/// DarkSteelConfig.darkSteelSpeedWalkModifier1..3 (by speed level 1..3) times darkSteelSpeedBonusEmpowered1..5 (by
+/// Empowered level 0..4), read at each use.
+fn walk_amount(level: i32, empowered: i32) -> f64 {
+    let walk = [k::SPEED_WALK_MODIFIER1, k::SPEED_WALK_MODIFIER2, k::SPEED_WALK_MODIFIER3][(level - 1).clamp(0, 2) as usize];
+    let bonus = [k::SPEED_EMPOWERED_BONUS1, k::SPEED_EMPOWERED_BONUS2, k::SPEED_EMPOWERED_BONUS3, k::SPEED_EMPOWERED_BONUS4, k::SPEED_EMPOWERED_BONUS5]
+        [empowered.clamp(0, 4) as usize];
+    config::f64(walk) * config::f64(bonus)
+}
 /// The speed modifier's id (Java's UUID of "Ender IO Speed Bonus").
 pub(crate) const SPEED_ID: &str = "enderio:speed_bonus";
 /// NbtValue.SPEED_DISABLED: the legs' speed is off (its state, kept on the stack so the modifiers follow it).
 pub(crate) const SPEED_DISABLED: &str = "spdst";
-/// DarkSteelConfig.swimSpeed / swimSpeedDepthStrider.
-const SWIM: f64 = 2.5;
-const SWIM_DEPTH_STRIDER: f64 = 0.05;
 
 /// The armour's modifiers: its material's armour and toughness (Empowered while it holds energy), the speed
 /// upgrade's walk bonus (with energy, not disabled), the flippers' swim bonus.
@@ -132,7 +159,7 @@ pub(crate) fn attribute_modifiers(s: &ItemStack, m: &mut ItemAttributeModifiers)
         && let Some(h) = h.filter(|h| h.energy > 0)
         && let (Some(attr), Some(id)) = (ident("minecraft:movement_speed"), ident(SPEED_ID))
     {
-        let amount = WALK[(level - 1).clamp(0, 2) as usize] * WALK_BONUS[h.level.clamp(0, 4) as usize];
+        let amount = walk_amount(level, h.level);
         m.replace(attr, AttributeModifier::new(id, amount, AttributeOperation::AddMultipliedBase), group);
     }
     if it.kind == Kind::Boots
@@ -142,7 +169,7 @@ pub(crate) fn attribute_modifiers(s: &ItemStack, m: &mut ItemAttributeModifiers)
         // Forge's SWIM_SPEED (+2.5 on a base of 1) has no 26.3 attribute: water_movement_efficiency (0 to 1, Depth
         // Strider's) is the nearest; the full bonus is 1, and with Depth Strider Java's small +0.05.
         let depth = component(s, "minecraft:enchantments").is_some_and(|t| format!("{t:?}").contains("depth_strider"));
-        let amount = if depth { SWIM_DEPTH_STRIDER } else { (SWIM / 2.5).min(1.0) };
+        let amount = if depth { config::f64(k::SWIM_SPEED_DEPTH_STRIDER) } else { (config::f64(k::SWIM_SPEED) / 2.5).min(1.0) };
         m.replace(attr, AttributeModifier::new(id, amount, AttributeOperation::AddValue), group);
     }
 }
@@ -209,9 +236,48 @@ pub(crate) fn use_energy(host: &mut dyn ServerHost, player: PlayerRef, slot: Equ
     taken
 }
 
-/// DarkSteelController.usePlayerEnergy (armorDrainPowerFromInventory is false: the armour piece alone).
+/// DarkSteelController.usePlayerEnergy: with armorDrainPowerFromInventory the main inventory's energy items pay
+/// first, in slot order; the armour piece pays the rest.
 pub(crate) fn use_player_energy(host: &mut dyn ServerHost, player: PlayerRef, slot: EquipmentSlot, cost: i32) {
-    use_energy(host, player, slot, cost);
+    if cost == 0 {
+        return;
+    }
+    let mut remaining = cost;
+    if config::bool(k::ARMOR_DRAIN_POWER_FROM_INVENTORY) {
+        let Some(uuid) = player.entity().uuid(host) else { return };
+        for i in 0..36 {
+            let place = ItemPlace::PlayerSlot { player: uuid, slot: i };
+            if let Some(cap) = place.capability(host, &ITEM_ENERGY) {
+                let used = host.transaction(|host, tx| cap.extract(host, tx, remaining as u32).map_err(|_| ())).unwrap_or(0);
+                remaining -= used as i32;
+                if remaining <= 0 {
+                    return;
+                }
+            }
+        }
+    }
+    use_energy(host, player, slot, remaining);
+}
+
+/// DarkSteelController.getPlayerEnergy: the piece's energy, plus (armorDrainPowerFromInventory) what the main
+/// inventory's energy items could give.
+pub(crate) fn player_energy(host: &mut dyn ServerHost, player: PlayerRef, piece: &ItemStack) -> i32 {
+    let mut result = energy_of(piece);
+    if config::bool(k::ARMOR_DRAIN_POWER_FROM_INVENTORY)
+        && let Some(uuid) = player.entity().uuid(host)
+    {
+        for i in 0..36 {
+            let place = ItemPlace::PlayerSlot { player: uuid, slot: i };
+            if let Some(cap) = place.capability(host, &ITEM_ENERGY) {
+                // extractEnergy(MAX, simulate): an extraction rolled back.
+                let can = host.transaction(|host, tx| Err::<(), u32>(cap.extract(host, tx, i32::MAX as u32).unwrap_or(0)));
+                if let Err(TransactionError::Aborted(v)) = can {
+                    result = result.saturating_add(v.min(i32::MAX as u32) as i32);
+                }
+            }
+        }
+    }
+    result
 }
 
 // ---- The armour's right click
@@ -396,7 +462,7 @@ pub(crate) fn server_player_tick(host: &mut dyn ServerHost, p: PlayerRef) {
             // distanceWalkedModified grows by 0.6 of the horizontal move a tick.
             let horz = ((pos[0] - last[0]).powi(2) + (pos[2] - last[2]).powi(2)).sqrt() * 0.6;
             let sprint = e.is_sprinting(&*host).unwrap_or(false);
-            let per = if sprint { 320.0 } else { 80.0 };
+            let per = f64::from(config::i32(if sprint { k::SPEED_SPRINT_ENERGY_COST } else { k::SPEED_WALK_ENERGY_COST }));
             let cost = (horz * per) as i32;
             if cost > 0 {
                 use_player_energy(host, p, EquipmentSlot::Legs, cost);
@@ -443,7 +509,11 @@ pub(crate) fn server_player_tick(host: &mut dyn ServerHost, p: PlayerRef) {
 }
 
 /// SolarConfig.upgradeGen: energy per second of Simple Solar, Solar I, II, III.
-const SOLAR_GEN: [i32; 4] = [10, 40, 80, 160];
+fn solar_gen(level: i32) -> i32 {
+    config::i32(
+        [k::SOLAR_DARK_STEEL_SOLAR0_GEN, k::SOLAR_DARK_STEEL_SOLAR1_GEN, k::SOLAR_DARK_STEEL_SOLAR2_GEN, k::SOLAR_DARK_STEEL_SOLAR3_GEN][level.clamp(0, 3) as usize],
+    )
+}
 
 /// SolarUpgrade.onPlayerTick: with the sky above the head, the panel's energy for the light, a 20th each tick, the
 /// remainder spread over the second; the armour pieces in turn take it (helmetChargeOthers: any energy item).
@@ -455,7 +525,7 @@ fn solar_tick(host: &mut dyn ServerHost, p: PlayerRef, uuid: u128, level: i32) {
     if !lv.can_see_sky(&*host, at).unwrap_or(false) {
         return;
     }
-    let per_second = (SOLAR_GEN[level.clamp(0, 3) as usize] as f32 * crate::solar::level_ratio(&*host, lv)).round() as i32;
+    let per_second = (solar_gen(level) as f32 * crate::solar::level_ratio(&*host, lv)).round() as i32;
     let leftover = per_second % 20;
     let extra = lv.game_time(&*host).unwrap_or(0) % 20 < i64::from(leftover);
     let mut to_add = per_second / 20 + i32::from(extra);
@@ -468,6 +538,13 @@ fn solar_tick(host: &mut dyn ServerHost, p: PlayerRef, uuid: u128, level: i32) {
             break;
         }
         let place = ItemPlace::PlayerSlot { player: uuid, slot: 100 + next as i32 };
+        // helmetChargeOthers false: only a piece with an Empowered upgrade (EnergyUpgradeManager.loadFromItem).
+        let others = config::bool(k::SOLAR_HELMET_CHARGE_OTHERS)
+            || LivingRef::new(p.entity()).with_equipment(&*host, ARMOR_SLOTS[next as usize], |s| s.project()).flatten().is_some_and(|s| has_kind(&s, U::Energy));
+        if !others {
+            next = (next + 1) % 4;
+            continue;
+        }
         if let Some(cap) = place.capability(host, &ITEM_ENERGY) {
             let added = host.transaction(|host, tx| cap.insert(host, tx, to_add as u32).map_err(|_| ())).unwrap_or(0);
             to_add -= added as i32;
@@ -480,7 +557,9 @@ fn solar_tick(host: &mut dyn ServerHost, p: PlayerRef, uuid: u128, level: i32) {
 // ---- Falls (DarkSteelController.onFall)
 
 /// DarkSteelConfig.fallDistanceCost: energy per block fallen past 3.
-const FALL_COST: i32 = 75;
+fn fall_cost() -> i32 {
+    config::i32(k::ARMOR_FALL_DISTANCE_COST)
+}
 
 /// onFall: past 3 blocks, powered boots take the fall for energy: the whole fall when they hold enough, else the
 /// part they pay for.
@@ -506,8 +585,8 @@ pub(crate) fn living_fall(context: &dyn LoopContext, event: &mut LivingFallEvent
 /// (energy spent, distance left; None when the whole fall is taken).
 pub(crate) fn fall_mitigation(distance: f64, stored: i32) -> (i32, Option<f64>) {
     let to_mitigate = distance - 3.0;
-    let cost = (f64::from(stored)).min((to_mitigate * f64::from(FALL_COST)).ceil()) as i32;
-    let mitigated = f64::from(cost) / f64::from(FALL_COST);
+    let cost = (f64::from(stored)).min((to_mitigate * f64::from(fall_cost())).ceil()) as i32;
+    let mitigated = f64::from(cost) / f64::from(fall_cost());
     if mitigated < to_mitigate { (cost, Some(distance - mitigated)) } else { (cost, None) }
 }
 
@@ -573,7 +652,7 @@ pub(crate) fn client_tick(host: &mut dyn ClientHost) {
                 let required = jump_cost(a.jump_count);
                 if energy > 0 && required <= energy && a.jump_count < level {
                     a.jump_count += 1;
-                    a.push_y += 0.15 * BOOTS_JUMP_MODIFIER * f64::from(a.jump_count);
+                    a.push_y += 0.15 * boots_jump_modifier() * f64::from(a.jump_count);
                     a.ticks_since_jump = 0;
                     jumped = true;
                 }
@@ -595,11 +674,13 @@ pub(crate) fn client_tick(host: &mut dyn ClientHost) {
 
 /// DarkSteelConfig.bootsJumpPowerCost times the jump's number to the 2.5 (`(int) Math.pow`).
 pub(crate) fn jump_cost(count: i32) -> i32 {
-    150 * f64::from(count + 1).powf(2.5) as i32
+    config::i32(k::ARMOR_BOOTS_JUMP_POWER_COST) * f64::from(count + 1).powf(2.5) as i32
 }
 
 /// DarkSteelConfig.darkSteelBootsJumpModifier.
-const BOOTS_JUMP_MODIFIER: f64 = 1.5;
+fn boots_jump_modifier() -> f64 {
+    config::f64(k::JUMP_MODIFIER)
+}
 
 /// The local player's tick start: the jump's push, the glider (GliderUpgrade.onPlayerTick on the client).
 pub(crate) fn client_player_tick(host: &mut dyn ClientHost, p: PlayerRef) {
@@ -638,14 +719,20 @@ pub(crate) fn client_player_tick(host: &mut dyn ClientHost, p: PlayerRef) {
 }
 
 /// DarkSteelConfig.gliderHorizontalSpeed, gliderVerticalSpeed, gliderVerticalSpeedSprinting.
-const GLIDE_H: f64 = 0.03;
-const GLIDE_V: f64 = -0.05;
-const GLIDE_V_SPRINT: f64 = -0.15;
+fn glide_h() -> f64 {
+    config::f64(k::GLIDER_HORIZONTAL_SPEED)
+}
+fn glide_v() -> f64 {
+    config::f64(k::GLIDER_VERTICAL_SPEED)
+}
+fn glide_v_sprint() -> f64 {
+    config::f64(k::GLIDER_VERTICAL_SPEED_SPRINTING)
+}
 
 /// The glide's new velocity: a push along the head's yaw, the fall slowed; slower forward travel drops faster.
 pub(crate) fn glide(mut v: [f64; 3], pos: [f64; 3], prev: [f64; 3], look: [f64; 3], yaw: f32, sprint: bool) -> [f64; 3] {
-    let mut h = GLIDE_H;
-    let mut vert = if sprint { GLIDE_V_SPRINT } else { GLIDE_V };
+    let mut h = glide_h();
+    let mut vert = if sprint { glide_v_sprint() } else { glide_v() };
     // The plane through the last position spanned by up and the look's side: its normal is the look's horizontal
     // part, so the distance is how far the player went forward.
     let n = (look[0] * look[0] + look[2] * look[2]).sqrt();
@@ -677,7 +764,7 @@ pub(crate) fn jump_from_client(host: &mut dyn ServerHost, p: PlayerRef) {
         return;
     }
     let cost = jump_cost(count);
-    if energy_of(&boots) < cost {
+    if player_energy(host, p, &boots) < cost {
         return;
     }
     sv(|s| s.jumps.insert(uuid, count + 1));
@@ -727,11 +814,19 @@ pub(crate) fn elytra_toggled(host: &mut dyn ServerHost, p: PlayerRef, on: bool) 
 // ---- Sounds: the sound locator (SoundDetector) and padding (PaddingHandler)
 
 /// DarkSteelConfig.soundLocatorRange and soundLocatorLifespan.
-const SOUND_RANGE: f64 = 40.0;
-const SOUND_LIFESPAN: i32 = 40;
+fn sound_range() -> f64 {
+    f64::from(config::i32(k::SOUND_LOCATOR_RANGE))
+}
+fn sound_lifespan() -> i32 {
+    config::i32(k::SOUND_LOCATOR_LIFESPAN).max(1)
+}
 /// DarkSteelConfig.cutoffDistance and pitchAdjust.
-const PADDING_CUTOFF: f64 = 15.0;
-const PADDING_PITCH: f32 = 0.8;
+fn padding_cutoff() -> f64 {
+    config::f64(k::PADDING_CUTOFF_DISTANCE)
+}
+fn padding_pitch() -> f32 {
+    config::f32(k::PADDING_PITCH_ADJUST)
+}
 
 /// PaddingHandler.onPlaySoundEvent (quieter near sounds, lower pitch) and SoundDetector.onSound (sources queued, up
 /// to 64).
@@ -745,9 +840,9 @@ pub(crate) fn play_sound(host: &mut dyn ClientHost, event: &mut PlaySoundEvent<'
     {
         let me = p.entity().block_position(&*host).unwrap_or([0; 3]);
         let d2 = (0..3).map(|i| (f64::from(me[i]) - snd.position[i]).powi(2)).sum::<f64>();
-        let volume = (d2 / (PADDING_CUTOFF * PADDING_CUTOFF)).clamp(0.1, 1.0) as f32;
+        let volume = (d2 / (padding_cutoff() * padding_cutoff())).clamp(0.1, 1.0) as f32;
         snd.volume *= volume;
-        snd.pitch *= PADDING_PITCH;
+        snd.pitch *= padding_pitch();
     }
     if !event.starting || !has_kind(&head, U::Sound) || !find(U::Sound, 0).is_some_and(|u| client_active(p.entity().id() as i32, u)) {
         return;
@@ -774,14 +869,14 @@ fn sound_tick(host: &mut dyn ClientHost, eid: i32) {
         let a = &mut c.armor;
         a.particles.retain_mut(|(_, _, age)| {
             *age += 1;
-            *age < SOUND_LIFESPAN
+            *age < sound_lifespan()
         });
         let queued = std::mem::take(&mut a.sounds);
         let (true, Some(eye)) = (enabled, eye) else { return };
         for (pos, volume, entity) in queued {
             let d2 = (0..3).map(|i| (pos[i] - eye[i]).powi(2)).sum::<f64>();
             let min = if entity { 4.0 } else { 49.0 };
-            if d2 > min && d2 <= SOUND_RANGE * SOUND_RANGE {
+            if d2 > min && d2 <= sound_range() * sound_range() {
                 a.particles.push((pos, volume, 0));
             }
         }
@@ -800,7 +895,7 @@ pub(crate) fn draw_sounds(host: &dyn ClientHost, event: &mut SubmitCustomGeometr
     let up = norm(cross(right, look));
     let mut quads = Vec::new();
     for (pos, volume, age) in parts {
-        let mut age_scale = age as f32 / SOUND_LIFESPAN as f32;
+        let mut age_scale = age as f32 / sound_lifespan() as f32;
         age_scale = (1.0 - age_scale * age_scale) * 1.03;
         if age_scale > 1.0 {
             age_scale = 2.0 - age_scale;
@@ -834,7 +929,7 @@ pub(crate) fn fov(host: &dyn ClientHost, event: &mut ComputeFovModifierEvent) {
     }
     let Some(h) = holder(&legs).filter(|h| h.energy > 0) else { return };
     let level = level_of(&legs, U::Speed).unwrap_or(1);
-    let m = WALK[(level - 1).clamp(0, 2) as usize] * WALK_BONUS[h.level.clamp(0, 4) as usize];
+    let m = walk_amount(level, h.level);
     let living = LivingRef::new(event.player.entity());
     let (Some(v), Some(base)) = (living.attribute_value(host, "minecraft:movement_speed"), living.attribute_base(host, "minecraft:movement_speed")) else {
         return;
@@ -874,6 +969,26 @@ mod tests {
         assert_eq!(power_per_damage(sword, 100_000), 50);
     }
 
+    /// The config defaults are the constants these numbers were before they were read from the config.
+    #[test]
+    fn config_defaults_match_the_old_constants() {
+        let walk = [0.15, 0.3, 0.45];
+        let bonus = [1.0, 1.1, 1.5, 2.0, 2.5];
+        for l in 1..=3 {
+            for e in 0..5 {
+                assert!((walk_amount(l, e) - walk[l as usize - 1] * bonus[e as usize]).abs() < 1e-12);
+            }
+        }
+        assert_eq!((glide_h(), glide_v(), glide_v_sprint()), (0.03, -0.05, -0.15));
+        assert_eq!((sound_range(), sound_lifespan(), padding_cutoff(), padding_pitch()), (40.0, 40, 15.0, 0.8));
+        assert_eq!((fall_cost(), boots_jump_modifier()), (75, 1.5));
+        assert_eq!((0..4).map(solar_gen).collect::<Vec<_>>(), [10, 40, 80, 160]);
+        let pick = item("enderio:dark_steel_pickaxe").unwrap();
+        assert_eq!(power_per_damage(pick, 100_000), 750);
+        let shears = item("enderio:dark_steel_shears").unwrap();
+        assert_eq!(power_per_damage(shears, 100_000), 250);
+    }
+
     #[test]
     fn falls() {
         // 10 blocks with plenty: the whole fall taken for ceil(7 * 75).
@@ -892,7 +1007,7 @@ mod tests {
     #[test]
     fn glide_slows_the_fall() {
         let v = glide([0.0, -0.5, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 0.0], [0.0, 0.0, 1.0], 0.0, false);
-        assert!((v[1] - GLIDE_V).abs() < 1e-9);
+        assert!((v[1] - glide_v()).abs() < 1e-9);
         // Yaw 0 faces +z: the push goes along +z.
         assert!(v[2] > 0.0 && v[0].abs() < 1e-9);
         // Standing still in the air drops much faster.

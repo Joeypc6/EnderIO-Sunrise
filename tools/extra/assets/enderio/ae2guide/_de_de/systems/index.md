@@ -50,4 +50,3 @@
 - [Leiter, Obsidian, Dämmung](special_blocks.md)
 - [Enderios, Eulenei, Tränke](oddities.md)
 - [Konfiguration, Befehle und Tasten](config.md)
-- [Noch nicht aktiv](inactive.md)

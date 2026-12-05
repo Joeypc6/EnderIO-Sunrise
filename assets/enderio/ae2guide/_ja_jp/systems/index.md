@@ -50,4 +50,3 @@
 - [はしご・黒曜石・断熱材](special_blocks.md)
 - [エンダーイオス・フクロウの卵・ポーション](oddities.md)
 - [設定・コマンド・キー](config.md)
-- [未稼働](inactive.md)

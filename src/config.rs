@@ -291,6 +291,12 @@ pub(crate) fn list(key: &str) -> Vec<String> {
     value(key, |v| if let Value::List(l) = v { Some(l.clone()) } else { None }, |_| Vec::new())
 }
 
+/// A fluid type value (`fluidType` keys): a registry id, a bare name being this mod's (Java's fluid names).
+pub(crate) fn fluid(key: &str) -> String {
+    let f = text(key);
+    if f.contains(':') { f } else { format!("enderio:{f}") }
+}
+
 /// Whether an enum value is the current one (case as the table has it).
 pub(crate) fn is(key: &str, name: &str) -> bool {
     text(key).eq_ignore_ascii_case(name)
@@ -555,6 +561,45 @@ mod tests {
         assert_eq!(i32(k::ENERGY_TIER2_MAX_IO), 5120);
         assert_eq!(i32(k::WIRELESS_WIRELESS_RANGE_ENHANCED_ANTENNA), 64);
         assert!(!bool(k::WIRELESS_SINGLE_CHARGER));
+    }
+
+    /// The numbers the modules held as constants before they read these keys: the table's defaults are Java's, so they
+    /// must be the same.
+    #[test]
+    fn defaults_match_the_old_constants() {
+        // Farm (farm.rs).
+        assert_eq!((i32(k::FARM_FARM_BONEMEAL_DELAY_SUCCESS), i32(k::FARM_FARM_BONEMEAL_DELAY_FAIL)), (16, 4));
+        assert_eq!((f32(k::FARM_FARM_BONEMEAL_CHANCE), f32(k::FARM_FARM_TOOL_DAMAGE_CHANCE)), (0.75, 1.0));
+        assert_eq!((i32(k::FARM_FARM_BONEMEAL_ENERGY_USE_SUCCESS), i32(k::FARM_FARM_BONEMEAL_ENERGY_USE_FAIL)), (160, 80));
+        assert_eq!((i32(k::FARM_FARM_HARVEST_AXE_ENERGY_USE), i32(k::FARM_FARM_HARVEST_ENERGY_USE)), (1000, 500));
+        assert_eq!((i32(k::FARM_FARM_PLANT_ENERGY_USE), i32(k::FARM_FARM_TILL_ENERGY_USE), i32(k::FARM_FARM_SAPLING_RESERVE_AMOUNT)), (0, 0, 8));
+        assert_eq!((i32(k::FARM_WATER_TANK_SIZE), i32(k::FARM_WATER_PER_FARMLAND), i32(k::FARM_WATER_CAREFUL_CARE)), (2000, 1, 0));
+        assert_eq!((f32(k::FARM_RAIN_WATER_CHANCE), i32(k::FARM_RAIN_WATER_AMOUNT)), (1.0, 100));
+        assert_eq!((i32(k::FARMING_HARVEST_RADIUS), i32(k::FARMING_HARVEST_HEIGHT)), (7, 30));
+        assert!(bool(k::FARM_USE_OUTPUT_QUEUE) && bool(k::FARM_FARM_STOP_ON_NO_OUTPUT_SLOTS) && bool(k::FARM_ENABLE_CAREFUL_CARE));
+        // Inventory panel (invpanel/db.rs, remote.rs).
+        assert_eq!((f32(k::INVPANEL_INVENTORY_PANEL_POWER_PER_MB), f32(k::INVPANEL_INVENTORY_PANEL_SCAN_COST_PER_SLOT)), (800.0, 0.1));
+        assert_eq!(f32(k::INVPANEL_INVENTORY_PANEL_EXTRACT_COST_PER_OPERATION), 32.0);
+        assert!(!bool(k::INVPANEL_INVENTORY_PANEL_FREE));
+        // Magnet, blink, conduits, painter, enchanter, machines.
+        assert_eq!((i32(k::MAGNET_ENERGY_CAPACITY), i32(k::MAGNET_ENERGY_USE_PER_SECOND), i32(k::MAGNET_RANGE), i32(k::MAGNET_ITEM_LIMIT)), (100_000, 1, 5, 20));
+        assert_eq!(int(k::BLINK_COOLDOWN), 10);
+        assert!(bool(k::BLINK_ENABLE_BLINK) && bool(k::BLINK_ENABLE_BLINK_THROUGH_SOLID_BLOCKS) && !bool(k::BLINK_ENABLE_BLINK_THROUGH_UNBREAKABLE_BLOCKS));
+        assert_eq!(i32(k::PERSONAL_CONDUIT_PIXELS), 3);
+        assert_eq!((i32(k::PAINTER_ENERGY_PER_TASK), f32(k::PAINTER_ENERGY_FACTOR_FOR_COBBLESTONE)), (2000, 3.0));
+        assert_eq!((i32(k::ENCHANTER_BASE_LEVEL_COST), f64(k::ENCHANTER_LEVEL_COST_FACTOR), f64(k::ENCHANTER_LAPIS_COST_FACTOR)), (2, 0.75, 3.0));
+        assert_eq!(i32(k::MACHINES_SLEEP_BETWEEN_FAILED_TRIES), 20);
+        assert_eq!(f32(k::SLICENSPLICE_TOOL_DAMAGE_CHANCE), 0.01);
+        assert_eq!((i32(k::SOULBINDER_SOUL_FLUID_INPUT_RATE), i32(k::SOULBINDER_SOUL_FLUID_OUTPUT_RATE)), (50, 50));
+        // Enchantments, fluids, blocks.
+        assert_eq!((f32(k::REPELLENT_CHANCE_BASE), f32(k::REPELLENT_CHANCE_PER_LEVEL), f32(k::REPELLENT_RANGE_BASE), f32(k::REPELLENT_RANGE_PER_LEVEL)), (0.35, 0.1, 8.0, 8.0));
+        assert_eq!(int(k::FLUID_NUTRIENT_FOOD_BOOST_DELAY), 400);
+        assert_eq!(f64(k::BLOCKS_DARK_STEEL_LADDER_SPEED_BOOST), 0.06);
+        assert!(bool(k::FLUID_ROCKET_FUEL_IS_EXPLOSIVE));
+        // Fluid types: a bare name is this mod's.
+        assert_eq!(fluid(k::TELEPAD_TELEPAD_FLUID_TYPE), "enderio:ender_distillation");
+        assert_eq!(fluid(k::STAFFOFLEVITY_FLUID_TYPE), "enderio:vapor_of_levity");
+        assert_eq!(text(k::TANK_SMELT_TRASH_INTO_LAVA), "BLOCKS_ONLY");
     }
 
     #[test]

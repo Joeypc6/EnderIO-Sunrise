@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "ILI",
+  "ILI",
+  " I "
+ ],
+ "key": {
+  "I": "#enderio:iron_alias",
+  "L": "#minecraft:logs"
+ },
+ "result": {
+  "id": "minecraft:hopper"
+ }
+}

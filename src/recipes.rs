@@ -317,8 +317,14 @@ impl Caches {
     pub(crate) fn ball(&self, item: &str) -> Option<&Ball> {
         self.balls.iter().find(|b| b.item == item)
     }
+    /// The alloy recipes in force: the synthetic ones (double and triple inputs) only while
+    /// `recipe.createSyntheticRecipes` is on (RecipeConfig; read when used, the cache keeps both).
+    pub(crate) fn alloys(&self) -> impl Iterator<Item = &AlloyRecipe> {
+        let synthetic = crate::config::bool(crate::config::k::ALLOY_CREATE_SYNTHETIC_RECIPES);
+        self.alloy.iter().filter(move |r| synthetic || !r.synthetic)
+    }
     pub(crate) fn alloy_by_uid(&self, uid: &str) -> Option<&AlloyRecipe> {
-        self.alloy.iter().find(|r| r.uid == uid)
+        self.alloys().find(|r| r.uid == uid)
     }
     pub(crate) fn sag_by_uid(&self, uid: &str) -> Option<&SagRecipe> {
         self.sag.iter().find(|r| r.uid == uid)

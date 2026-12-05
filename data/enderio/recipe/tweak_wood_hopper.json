@@ -1,17 +1,14 @@
 {
  "type": "minecraft:crafting_shaped",
- "category": "misc",
+ "category": "redstone",
  "pattern": [
-  "ABA",
-  "ABA",
-  " A "
+  "ILI",
+  "ILI",
+  " I "
  ],
  "key": {
-  "A": [
-   "#c:ingots/construction_alloy",
-   "#c:ingots/iron"
-  ],
-  "B": "#minecraft:logs"
+  "I": "#enderio:iron_alias",
+  "L": "#minecraft:logs"
  },
  "result": {
   "id": "minecraft:hopper"

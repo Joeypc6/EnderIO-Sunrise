@@ -1,0 +1,22 @@
+name = "Ender IO (Early Access)"
+summary = "Early Access: machines, conduits and capacitor banks from Ender IO 1.12, on Sunrise."
+description = """
+**Early Access.** What is listed here works, but this is a large mod on a young modding API, and part of Ender IO is not ported yet (see below). Please report what you find on the [issue tracker](https://github.com/Joeypc6/EnderIO-Sunrise/issues).
+
+A port of [Ender IO](https://github.com/SleepyTrousers/EnderIO) 5.3.72 for Minecraft 1.12.2 by the Ender IO team to [Sunrise](https://playsunrise.net) (Minecraft Java 26.3), as one native mod on Sunrise's mod API. Ender IO's code is public domain (CC0); its sounds are credited in `NOTICE`.
+
+What it does:
+
+- **Machines:** alloy smelters, SAG mills, the vat, slice'n'splice, soul binder, painter, enchanter, wired charger, powered furnace and fluid tanks, with Ender IO's side IO, redstone modes, capacitors and screens.
+- **Power:** Stirling, combustion and zombie generators, and capacitor banks that join into one bank.
+- **Conduits:** energy, item, fluid and redstone conduits sharing one bundle, with filters, signal filters, speed upgrades, facades (hardened ones resist explosions) and the Yeta wrench and conduit probe.
+- **Ender IO's fluids**, its enchantments (Repellent, Soulbound, Withering, Decay, Shimmer), the soul vial, materials and alloys.
+- Energy, items and fluids work with every other Sunrise mod through Sunrise's own capabilities.
+- Optional: JEI (Ender IO's recipe categories and "+" into the machines), Jade (machine and conduit details), and the `guideme` library for the W guide.
+
+Not ported yet: obelisks, telepad and travel, solar panels, the farming station, Killer Joe, the powered spawner, inventory panels, the crafter, lights and the Dark Steel upgrades. Those blocks and items exist but do nothing; the guide marks them.
+"""
+authors = ["Sunrise port: Joeypc6", "CrazyPants", "tterrag", "HenryLoenwind", "MatthiasM", "CyanideX", "EpicSquid"]
+homepage = "https://github.com/Joeypc6/EnderIO-Sunrise"
+issues = "https://github.com/Joeypc6/EnderIO-Sunrise/issues"
+categories = ["technology"]

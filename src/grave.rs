@@ -8,13 +8,16 @@
 //! click and the urn goes; others are told "This is not your stuff!". The grave can't be broken by hand nor placed
 //! from its item; it shows its owner's head and name (TESRGrave).
 
+use crate::config::{self, k};
 use crate::util::*;
 use mod_api::*;
 
 pub(crate) const URN: &str = "enderio:death_urn";
 const SLOTS: usize = 45;
-/// ItemConfig: dpUse (an urn is used), dpFree, dpDisabled, dpPrivate.
-const PROTECTED: bool = true;
+/// ItemConfig.dpPrivate (protectedGraves): only the owner or a creative player opens a grave.
+fn protected() -> bool {
+    config::bool(k::DEATHPOUCH_PROTECTED_GRAVES)
+}
 
 pub(crate) struct Grave;
 pub(crate) struct UrnItem;
@@ -75,7 +78,16 @@ pub(crate) fn drops(host: &mut dyn ServerHost, event: &mut LivingDropsEvent<'_>)
     if level.game_rule(&*host, "minecraft:keep_inventory").ok().flatten() == Some(GameRuleValue::Bool(true)) {
         return;
     }
-    let Some(urn_at) = event.drops.iter().position(|d| sid(&d.stack) == URN) else { return };
+    // ItemConfig.dpDisabled: no graves; dpFree: a grave without an urn (the urns carried stay drops).
+    if config::bool(k::DEATHPOUCH_DISABLE_DEATH_URN) {
+        return;
+    }
+    let urn_at = if config::bool(k::DEATHPOUCH_FREE_GRAVES) {
+        None
+    } else {
+        let Some(i) = event.drops.iter().position(|d| sid(&d.stack) == URN) else { return };
+        Some(i)
+    };
     let Some(at) = e.position(&*host) else { return };
     let start = [at[0].floor() as i32, at[1].floor() as i32, at[2].floor() as i32];
     let (min_y, max_y) = level.dimension_shape(&*host).map_or((-64, 319), |s| (s.min_y, s.min_y + s.height - 1));
@@ -85,9 +97,10 @@ pub(crate) fn drops(host: &mut dyn ServerHost, event: &mut LivingDropsEvent<'_>)
         return;
     }
     let Some(entity) = host.block_entity(level, pos) else { return };
-    let urn = event.drops.remove(urn_at);
     // A stack of urns: one is used, the rest go back first (into the grave with the rest).
-    if urn.stack.count() > 1 {
+    if let Some(urn) = urn_at.map(|i| event.drops.remove(i))
+        && urn.stack.count() > 1
+    {
         let mut rest = urn.clone();
         if let Some(s) = with_count(&urn.stack, urn.stack.count() - 1) {
             rest.stack = s;
@@ -167,7 +180,7 @@ fn activate(host: &mut dyn ServerHost, click: &BlockClick<'_>) -> Option<Interac
     let nbt = entity.data(&*host)?;
     let owner = ints_uuid(&gia(&nbt, "owner"));
     let creative = p.is_creative(&*host).unwrap_or(false);
-    if !(owner == Some(click.player) || creative || !PROTECTED) {
+    if !(owner == Some(click.player) || creative || !protected()) {
         let _ = p.action_bar(host, Text::literal("This is not your stuff!"));
         return Some(InteractionResult::Success);
     }

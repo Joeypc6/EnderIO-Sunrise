@@ -17,7 +17,7 @@
 //! - **Industrial Insulation** (BlockIndustrialInsulation.absorb): placed or touched, it removes the fluid blocks
 //!   around it, 6 steps deep, up to 64 (plus the last ring).
 //! - **Falling machines** (AbstractMachineBlock.checkFallable, `respectsGravitySimple`): the simple alloy smelter, SAG
-//!   mill, Stirling generator and crafter fall like sand when the block under them is air, a fire or a fluid.
+//!   mill, Stirling generator, crafter and the inventory panel (`respectsGravity`) fall like sand when the block under them is air, a fire or a fluid.
 //!
 //! Not 1:1 (no 26.3 equivalent or no Sunrise API):
 //! - A mod world fluid takes no random ticks in 26.3 (LiquidBlock ticks randomly only for lava), so Fire Water over
@@ -30,6 +30,7 @@
 //!   `living_travel`, so only the climb gets the extra 0.06. TODO(sunrise): a climbing-speed hook.
 //! - Liquid Sunshine's scaled render level (getScaledLevel) is a rendering detail of Forge's fluid model: not ported.
 
+use crate::config::{self, k};
 use crate::util::*;
 use mod_api::*;
 use std::collections::{HashMap, HashSet};
@@ -63,18 +64,40 @@ pub(crate) const FLUIDS: [(&str, u32); 10] = [
     (CLOUD_SEED_CONCENTRATED, 4_152_413),
 ];
 
-/// FluidConfig.nutrientFoodBoostDelay.
-pub(crate) const NUTRIENT_DELAY: i64 = 400;
-/// BlockConfig.darkSteelLadderSpeedBoost.
-pub(crate) const LADDER_BOOST: f64 = 0.06;
+/// FluidConfig.nutrientFoodBoostDelay (400 ticks).
+pub(crate) fn nutrient_delay() -> i64 {
+    config::int(k::FLUID_NUTRIENT_FOOD_BOOST_DELAY).max(1)
+}
+/// BlockConfig.darkSteelLadderSpeedBoost (0.06).
+pub(crate) fn ladder_speed_boost() -> f64 {
+    config::f64(k::BLOCKS_DARK_STEEL_LADDER_SPEED_BOOST)
+}
 /// VaporOfLevity.COLORS (its dust).
 const VAPOR_COLOURS: [u32; 5] = [819_920, 9_488_620, 5_338_349, 864_101, 4_902_126];
 /// BlockReinforcedObsidianBase.COLS.
 const OBSIDIAN_COLOURS: [u32; 5] = [3_944_534, 2_367_025, 1_972_267, 921_109, 460_555];
 /// The simple machines that respect gravity (AlloySmelterConfig, SagmillConfig, StirlingConfig, CrafterConfig
-/// `respectsGravitySimple`, all true).
-pub(crate) const FALLING_MACHINES: [&str; 4] =
-    ["enderio:simple_alloy_smelter", "enderio:simple_sag_mill", "enderio:simple_stirling_generator", "enderio:simple_crafter"];
+/// `respectsGravitySimple`, all true) and the inventory panel (InvpanelConfig `respectsGravity`, true).
+pub(crate) const FALLING_MACHINES: [&str; 5] = [
+    "enderio:simple_alloy_smelter",
+    "enderio:simple_sag_mill",
+    "enderio:simple_stirling_generator",
+    "enderio:simple_crafter",
+    "enderio:inventory_panel",
+];
+
+/// Whether a block in FALLING_MACHINES falls now: its config value (`respectsGravitySimple` / `respectsGravity`).
+pub(crate) fn falls(block: &str) -> bool {
+    let key = match block {
+        "enderio:simple_alloy_smelter" => k::ALLOYSMELTER_RESPECTS_GRAVITY_SIMPLE,
+        "enderio:simple_sag_mill" => k::SAGMILL_RESPECTS_GRAVITY_SIMPLE,
+        "enderio:simple_stirling_generator" => k::STIRLING_RESPECTS_GRAVITY_SIMPLE,
+        "enderio:simple_crafter" => k::CRAFTER_RESPECTS_GRAVITY_SIMPLE,
+        "enderio:inventory_panel" => k::INVPANEL_RESPECTS_GRAVITY,
+        _ => return false,
+    };
+    config::bool(key)
+}
 
 // ---- Randomness (Ender IO's own java.util.Random instances, not the level's)
 
@@ -349,7 +372,8 @@ impl BlockPart for FluidFx {
 
     /// RocketFuel.neighborChanged: checkForFire (on the server tick, where explosions can be made).
     fn neighbor_changed(&self, level: &mut dyn LevelWriteHost, event: &mut NeighborChangedEvent) {
-        if level.state_block(event.state) == Some(ROCKET_FUEL) {
+        // FluidConfig.rocketFuelIsExplosive: off, the fuel never blows up.
+        if level.state_block(event.state) == Some(ROCKET_FUEL) && config::bool(k::FLUID_ROCKET_FUEL_IS_EXPLOSIVE) {
             let key = (dim_of(&event.dimension), pa(event.pos));
             st(|s| s.fuel.insert(key));
         }
@@ -414,7 +438,7 @@ fn block_id(host: &dyn Host, level: LevelRef, pos: Pos) -> String {
 
 /// RocketFuel.checkForFire at `pos` (on the server tick).
 fn check_fuel(host: &mut dyn ServerHost, level: LevelRef, pos: Pos) {
-    if block_id(&*host, level, pos) != ROCKET_FUEL {
+    if !config::bool(k::FLUID_ROCKET_FUEL_IS_EXPLOSIVE) || block_id(&*host, level, pos) != ROCKET_FUEL {
         return;
     }
     for face in 0..6 {
@@ -538,7 +562,7 @@ pub(crate) fn server_tick(host: &mut dyn ServerHost) {
     for (id, dim) in fed {
         let Some(level) = host.level(&dim) else { continue };
         let time = level.game_time(&*host).unwrap_or(0);
-        if time % NUTRIENT_DELAY != 0 || st(|s| s.last_boost.get(&id) == Some(&time)) {
+        if time % nutrient_delay() != 0 || st(|s| s.last_boost.get(&id) == Some(&time)) {
             continue;
         }
         let Some(e) = u32::try_from(id).ok().and_then(|i| host.entity(i)) else { continue };
@@ -592,7 +616,8 @@ impl BlockPart for Ladder {
 /// The extra climb a dark steel ladder gives to a velocity (BlockDarkSteelLadder.onEntityCollidedWithBlock: a move of
 /// `darkSteelLadderSpeedBoost` in the direction the player climbs at 0.1 or more).
 pub(crate) fn ladder_boost(vy: f64) -> f64 {
-    if vy >= 0.1 { LADDER_BOOST } else if vy <= -0.1 { -LADDER_BOOST } else { 0.0 }
+    let boost = ladder_speed_boost();
+    if vy >= 0.1 { boost } else if vy <= -0.1 { -boost } else { 0.0 }
 }
 
 /// `living_travel`: a player climbing a dark steel ladder moves 0.06 more this tick (only up: see the module doc).
@@ -633,7 +658,7 @@ impl BlockPart for Obsidian {
 
     /// randomDisplayTick: a dark dust a quarter of the time (machineParticlesEnabled).
     fn animate_tick(&self, host: &mut dyn ClientHost, event: &mut AnimateTickEvent<'_>) {
-        if event.random.next_float() < 0.25 {
+        if config::bool(k::PERSONAL_MACHINE_PARTICLES_ENABLED) && event.random.next_float() < 0.25 {
             side_dust(host, pa(event.pos), &OBSIDIAN_COLOURS, &mut *event.random);
         }
     }
@@ -693,7 +718,7 @@ impl BlockPart for Insulation {
 /// A falling machine's block, placed or with a neighbour changed: its tick in 10 (onBlockAdded / neighborChanged
 /// scheduleUpdate with Block.tickRate 10).
 pub(crate) fn machine_touched(dim: &str, pos: Pos, block: &str, now: Option<i64>) {
-    if !FALLING_MACHINES.contains(&block) {
+    if !falls(block) {
         return;
     }
     let due = now.map_or(i64::MIN, |t| t + 10);
@@ -760,7 +785,7 @@ fn fall(host: &mut dyn ServerHost, level: LevelRef, dim: &str, pos: Pos) {
     let Some(state) = level.block_state(&*host, pos) else { return };
     let Some(text) = host.block_state_string(state) else { return };
     let block = crate::redstone::block_of(&text).to_owned();
-    if !FALLING_MACHINES.contains(&block.as_str()) {
+    if !falls(&block) {
         return;
     }
     let min_y = level.height(&*host).map_or(-64, |h| h.0);

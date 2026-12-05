@@ -1,6 +1,6 @@
 //! The energy gauge (powertools/machine/gauge: BlockGauge, TileGauge, TESRGauge, FillGaugeBakery): an invisible
 //! block that shows, on each horizontal neighbour holding energy (not a capacitor bank or a conduit), a fill gauge
-//! on the face towards it. The server reads the neighbours' `ENERGY` every 5 ticks (GaugeConfig.updateLimit) and
+//! on the face towards it. The server reads the neighbours' `ENERGY` every 6 ticks (GaugeConfig.updateLimit 5, plus one) and
 //! sends the levels in the update tag; the block entity draws the gauges. Its selection box hugs the gauges (no
 //! collision), as BlockGauge.getBoundingBox.
 
@@ -71,9 +71,10 @@ pub(crate) fn outline(sides: &[bool; 4]) -> [f64; 6] {
 
 fn tick(host: &mut dyn ServerHost, pos: Pos, e: &mut Fields) {
     let Some(level) = here(&*host) else { return };
-    let t = gi(&e.nbt, "hz_t", 0).wrapping_add(1);
-    si(&mut e.nbt, "hz_t", t);
-    if t % 5 != 0 && has(&e.nbt, "gauge") {
+    let t = gi(&e.nbt, "hz_t", 0); // the game time (tick_copy)
+    // TileGauge.collectData: a new reading once `lastResponse + updateLimit < now`, so every updateLimit + 1 ticks.
+    let every = crate::config::i32(crate::config::k::GAUGE_UPDATE_FREQUENCY_LIMIT).max(0) + 1;
+    if t % every != 0 && has(&e.nbt, "gauge") {
         return;
     }
     let d = displays(host, level, pos);

@@ -129,10 +129,48 @@ pub(crate) fn entity_place(host: &mut dyn ServerHost, event: &EntityPlaceEvent) 
     }
 }
 
+/// BlockPaintedGlowstone with BlockConfig.paintedGlowstoneRequireSilkTouch: broken without Silk Touch it drops as
+/// glowstone does (Block.getDrops: 2 to 4 dust, Fortune adding 0 to its level, at most 4); with Silk Touch, itself.
+fn glowstone_without_silk(block: &str, event: &mut BlockDropsEvent<'_>) -> bool {
+    if !matches!(block, "enderio:painted_glowstone" | "enderio:painted_glowstone_solid")
+        || !crate::config::bool(crate::config::k::GLASS_PAINTED_GLOWSTONE_REQUIRE_SILK_TOUCH)
+    {
+        return false;
+    }
+    let tool = event.tool.as_ref().and_then(|t| t.project());
+    let level_of = |id: &str| tool.as_ref().map_or(0, |t| crate::darksteel::tools::enchant_level(t, id));
+    if level_of("minecraft:silk_touch") > 0 {
+        return false;
+    }
+    let fortune = level_of("minecraft:fortune").max(0) as u64;
+    let mut x = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0x2545_F491, |d| d.as_nanos() as u64) | 1;
+    let mut next = |bound: u64| {
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        x % bound.max(1)
+    };
+    let count = (2 + next(3) + next(fortune + 1)).clamp(1, 4) as u32;
+    // The block's own drop (from its loot table) becomes the dust, keeping where it falls.
+    let first = event.drops.get(0).and_then(|d| d.to_item_drop());
+    event.drops.clear();
+    if let Some(mut d) = first
+        && let Some(dust) = new_stack("minecraft:glowstone_dust", count)
+    {
+        d.stack = dust;
+        let _ = event.drops.push(d);
+    }
+    true
+}
+
 /// `block_drops`: the painted block's own item keeps its paint (PaintUtil.setSourceBlock on the drop).
 pub(crate) fn block_drops(level: &dyn LevelHost, event: &mut BlockDropsEvent<'_>) {
     let Some(block) = level.state_block(event.state).map(str::to_owned) else { return };
     if !is_painted(&block) {
+        return;
+    }
+    if glowstone_without_silk(&block, event) {
+        let _ = st(|s| s.leaving.remove(&pa(event.pos)));
         return;
     }
     let Some(paint) = st(|s| s.leaving.remove(&pa(event.pos))) else { return };
@@ -216,7 +254,13 @@ pub(crate) fn submit(host: &dyn ClientHost, event: &mut BlockEntitySubmitEvent<'
 }
 
 #[mod_api::sunrise_part]
-impl BlockPart for Painted {}
+impl BlockPart for Painted {
+    /// MobilityFlagForPaintedBlocksMixin: every painted block (texture-, block-, solid- and non-solid-paintable) answers
+    /// getPushReaction with BLOCK, whatever its paint: pistons do not move it.
+    fn piston_push_reaction(&self, _event: &mut PistonPushReactionEvent) -> Option<PushReaction> {
+        Some(PushReaction::Immoveable)
+    }
+}
 
 #[mod_api::sunrise_part]
 impl BlockEntityPart for Painted {

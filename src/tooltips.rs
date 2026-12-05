@@ -155,20 +155,121 @@ pub(crate) fn resource_lines(host: &dyn ClientHost, stack: &ItemStack, out: &mut
     }
 }
 
-/// TooltipHandlerBurnTime (outside a generator's screen): "Fuel Details", "Burn time N ticks".
+/// What a Stirling generator's open screen tells the tooltips (`ContainerStirlingGenerator` is the
+/// `ISolidFuelHandler` that is "in the GUI"): when it was last drawn, the generation per tick, the burn efficiency
+/// (x 1000) and the generation at the basic capacitor (`getDefaultFloat`).
+static GENERATOR_GUI: Mutex<Option<(std::time::Instant, i32, i32, f32)>> = Mutex::new(None);
+
+/// Called by the Stirling screen each frame it is drawn.
+pub(crate) fn note_generator_gui(rate: i32, efficiency_x1000: i32, default_rate: f32) {
+    *GENERATOR_GUI.lock().unwrap_or_else(|e| e.into_inner()) = Some((std::time::Instant::now(), rate, efficiency_x1000, default_rate));
+}
+
+/// The open generator screen's numbers, while it is up (it draws every frame, so a quarter second is "now").
+fn generator_gui() -> Option<(i32, i32, f32)> {
+    let g = GENERATOR_GUI.lock().unwrap_or_else(|e| e.into_inner());
+    g.filter(|(t, ..)| t.elapsed() < std::time::Duration::from_millis(250)).map(|(_, r, e, d)| (r, e, d))
+}
+
+/// `TileStirlingGenerator.getBurnTime` for a fuel of vanilla burn time `vanilla`: over the generation's step up from
+/// the basic capacitor, times the efficiency, a fifth for fluid containers, over a fifteenth of the base generation.
+pub(crate) fn generator_burn_time(vanilla: i32, rate: i32, default_rate: f32, efficiency_x1000: i32, container: bool) -> i32 {
+    if default_rate <= 0.0 || rate <= 0 {
+        return 0;
+    }
+    let mut base = vanilla as f32 / (rate as f32 / default_rate) * (efficiency_x1000 as f32 / 1000.0);
+    if container {
+        base /= 5.0;
+    }
+    (base / (default_rate / 15.0)).round() as i32
+}
+
+/// TooltipHandlerBurnTime: "Fuel Details", "Burn time N ticks"; inside a generator's screen also the "Generates"
+/// line (burn time x rate at the rate) and the generator's own burn time.
 pub(crate) fn fuel_lines(host: &dyn ClientHost, stack: &ItemStack, out: &mut Vec<(Text, u32)>) {
-    if !config::bool(config::k::TOOLTIPS_ENABLE_FURNACE_FUEL_TOOLTIP) {
+    let vanilla = crate::recipes::burn_time(host, stack);
+    if vanilla <= 0 {
         return;
     }
-    let burn = crate::recipes::burn_time(host, stack);
-    if burn <= 0 {
+    let gui = generator_gui();
+    if gui.is_none() && !config::bool(config::k::TOOLTIPS_ENABLE_FURNACE_FUEL_TOOLTIP) {
         return;
     }
+    let mut burn = vanilla;
     out.push(plain(&lang(host, "enderio.fuel.tooltip.heading", "Fuel Details")));
+    if let Some((rate, eff, default)) = gui {
+        burn = generator_burn_time(vanilla, rate, default, eff, sid(stack).ends_with("_bucket"));
+        let total = i64::from(burn) * i64::from(rate);
+        let line = lang(host, "enderio.fuel.tooltip.generates", "Generates %s at %s")
+            .replacen("%s", &crate::machine::lang_power(host, total), 1)
+            .replacen("%s", &crate::ui::rft(i64::from(rate)), 1);
+        let mut style = TextStyle::default();
+        style.italic = Some(true);
+        out.push((Text::literal(&format!(" {line}")).with_style(style), u32::MAX));
+    }
     let line = lang(host, "enderio.fuel.tooltip.burnTime", "Burn time %s ticks").replacen("%s", &burn.to_string(), 1);
     let mut style = TextStyle::default();
     style.italic = Some(true);
     out.push((Text::literal(&format!(" {line}")).with_style(style), u32::MAX));
+}
+
+/// The fluid a bucket or a tank item holds, by item (the port's buckets are `<fluid>_bucket`).
+fn container_fluid(stack: &ItemStack) -> Option<String> {
+    let id = sid(stack);
+    match id {
+        "minecraft:water_bucket" => return Some("minecraft:water".to_owned()),
+        "minecraft:lava_bucket" => return Some("minecraft:lava".to_owned()),
+        "enderio:fluid_tank" | "enderio:pressurized_fluid_tank" => {
+            let c = custom_data(stack).and_then(|d| gc(&d, "horizon_fluid").cloned())?;
+            return gs(&c, "Fluid").filter(|f| !f.is_empty());
+        }
+        _ => {}
+    }
+    id.strip_prefix("enderio:").and_then(|p| p.strip_suffix("_bucket")).map(|p| format!("enderio:{p}"))
+}
+
+/// TooltipHandlerFluid (Shift): a fuel's power per tick and burn time, or a coolant's degrees per bucket, on the
+/// containers that hold it (`personal.tooltips.enableFluidContainerFuelTooltip`).
+pub(crate) fn fluid_lines(host: &dyn ClientHost, stack: &ItemStack, out: &mut Vec<(Text, u32)>) {
+    if !config::bool(config::k::TOOLTIPS_ENABLE_FLUID_CONTAINER_FUEL_TOOLTIP) {
+        return;
+    }
+    let shift = host.is_key_down("key.keyboard.left.shift") || host.is_key_down("key.keyboard.right.shift");
+    let Some(fluid) = container_fluid(stack).filter(|_| shift) else { return };
+    let mut italic = TextStyle::default();
+    italic.italic = Some(true);
+    let of = |kind: &str| host.recipes_of_type(kind).iter().find(|r| r.json.get("fluid").and_then(|f| f.as_str()) == Some(fluid.as_str())).map(|r| r.json.clone());
+    if let Some(j) = of("enderio:combustion_fuel") {
+        let per_tick = j.get("power_per_tick").and_then(|v| v.as_i64()).unwrap_or(0);
+        let ticks = j.get("ticks").and_then(|v| v.as_i64()).unwrap_or(0);
+        out.push(plain(&lang(host, "enderio.fuel.tooltip.heading", "Fuel Details")));
+        out.push((Text::literal(&format!(" {}", crate::ui::rft(per_tick))).with_style(italic.clone()), u32::MAX));
+        let line = lang(host, "enderio.fuel.tooltip.burnTime", "Burn time %s ticks").replacen("%s", &ticks.to_string(), 1);
+        out.push((Text::literal(&format!(" {line}")).with_style(italic), u32::MAX));
+    } else if let Some(j) = of("enderio:combustion_coolant") {
+        let degrees = (j.get("degrees_per_mb").and_then(|v| v.as_f64()).unwrap_or(0.0) * 1000.0) as i64;
+        out.push(plain(&lang(host, "enderio.coolant.tooltip.heading", "Coolant")));
+        let line = lang(host, "enderio.coolant.tooltip.degreesPerBucket", "%s°C per bucket").replacen("%s", &crate::machine::commas(degrees), 1);
+        out.push((Text::literal(&format!(" {line}")).with_style(italic), u32::MAX));
+    }
+}
+
+/// PaintTooltipUtil: "Painted with: X" on a painted block's item (or "Not painted"), by
+/// `personal.tooltips.enablePainterTooltip` (the painting machine is always there, so AUTO is ALWAYS).
+pub(crate) fn paint_lines(host: &dyn ClientHost, stack: &ItemStack, out: &mut Vec<(Text, u32)>) {
+    if !crate::paint::is_painted(sid(stack)) || config::is(config::k::TOOLTIPS_ENABLE_PAINTER_TOOLTIP, "NEVER") {
+        return;
+    }
+    let source = custom_data(stack).and_then(|d| gs(&d, "paintSource")).filter(|p| !p.is_empty());
+    let line = match source {
+        Some(block) => {
+            let (ns, path) = block.split_once(':').unwrap_or(("minecraft", &block));
+            let name = lang(host, &format!("block.{ns}.{path}"), path);
+            lang(host, "enderio.generic.tooltip.paintedWith", "Painted with: %s").replacen("%s", &name, 1)
+        }
+        None => lang(host, "enderio.generic.tooltip.unpainted", "Not painted"),
+    };
+    out.push(plain(&line));
 }
 
 /// A grinding ball's multipliers in percent: (main output, bonus output, power use) as TooltipHandlerGrinding shows.
@@ -206,7 +307,9 @@ pub(crate) fn grinding_lines(host: &dyn ClientHost, stack: &ItemStack, out: &mut
 /// Everything this module adds to a stack's tooltip.
 pub(crate) fn tooltip(host: &dyn ClientHost, stack: &ItemStack, out: &mut Vec<(Text, u32)>) {
     resource_lines(host, stack, out);
+    paint_lines(host, stack, out);
     fuel_lines(host, stack, out);
+    fluid_lines(host, stack, out);
     grinding_lines(host, stack, out);
 }
 
@@ -234,6 +337,14 @@ mod tests {
         for (p, _) in ALIASES {
             assert!(seen.insert(*p), "{p} twice");
         }
+    }
+
+    #[test]
+    fn generator_burn_time_scales_with_the_capacitor() {
+        assert_eq!(generator_burn_time(1600, 60, 60.0, 1000, false), 400);
+        assert_eq!(generator_burn_time(1600, 120, 60.0, 1000, false), 200);
+        assert_eq!(generator_burn_time(20000, 60, 60.0, 1000, true), 1000);
+        assert_eq!(generator_burn_time(1600, 0, 60.0, 1000, false), 0);
     }
 
     #[test]

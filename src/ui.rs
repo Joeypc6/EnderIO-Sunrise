@@ -136,6 +136,31 @@ pub(crate) fn ours(block: &str) -> bool {
     mach(block).is_some() || bank(block).is_some()
 }
 
+/// GuiContainerBaseEIO.getBlockingAreas of the open machine screen `block` (window-relative), which JEI's item list
+/// keeps clear of: the tabs (the transceiver's, the power monitors'), the IO configuration overlay while it is open,
+/// and the farming station's tank (GuiFarmStation). The inventory panel reports its own (`invpanel/client.rs`).
+pub(crate) fn blocking_areas(block: &str) -> Vec<[f32; 4]> {
+    let mut out = Vec::new();
+    if let Some(m) = mach(block) {
+        if crate::invpanel::ours(m) {
+            return out;
+        }
+        if crate::transceiver::is(m) {
+            out.extend(crate::transceiver::tab_areas());
+        }
+        if m.kind == Kind::Monitor {
+            out.extend(crate::power::tab_areas(m));
+        }
+        if m.kind == Kind::Farm {
+            out.push([-42.0, 3.0, 42.0, 69.0]);
+        }
+    }
+    if ours(block) && has_io_button(block) && with_ui(|u| u.io_open && u.block == block) {
+        out.push(overlay_rect(block));
+    }
+    out
+}
+
 fn has_redstone_button(m: &Mach) -> bool {
     if crate::transceiver::is(m) {
         return crate::transceiver::tab() == 0;
@@ -296,9 +321,11 @@ pub(crate) fn screen(block: &str) -> Option<MenuScreenLayout> {
 }
 
 fn texture(m: &Mach, mode: i32) -> &'static str {
-    match (m.profile, m.level) {
+    match (m.profile(), m.level) {
         (Profile::SimpleAlloy, _) => "enderio:gui/40/simple_alloy_smelter",
         (Profile::SimpleFurnace, _) => "enderio:gui/40/simple_furnace",
+        (Profile::AlloyOnly, _) => "enderio:gui/40/alloy_smelter_alloy",
+        (Profile::FurnaceOnly, _) => "enderio:gui/40/alloy_smelter_furnace",
         (Profile::Auto, _) => {
             ["enderio:gui/40/alloy_smelter_auto", "enderio:gui/40/alloy_smelter_alloy", "enderio:gui/40/alloy_smelter_furnace"][mode.clamp(0, 2) as usize]
         }
@@ -393,13 +420,13 @@ pub(crate) fn screen_draw(host: &dyn ClientHost, block: &str, data: &[i32], d: &
     if let Some(m) = mach(block) {
         if crate::transceiver::is(m) {
             crate::transceiver::draw(host, data, d, origin, mouse);
-        } else if m.profile == Profile::World {
+        } else if m.profile() == Profile::World {
             crate::obelisk::draw(host, m, data, d, origin, mouse);
             // A filter view (the vacuum chest's) has no side buttons.
             if crate::obelisk::filter_view(m, data) {
                 return;
             }
-        } else if m.profile == Profile::Other {
+        } else if m.profile() == Profile::Other {
             machines2::draw(host, m, data, d, origin, mouse);
         } else {
             draw_machine(host, m, data, d, origin);
@@ -414,7 +441,7 @@ pub(crate) fn screen_draw(host: &dyn ClientHost, block: &str, data: &[i32], d: &
             button(d, origin, iob, io_open, mouse);
             icon(d, origin, [iob[0], iob[1]], if io_open { ICON_IO_DOWN } else { ICON_IO_UP }, [16.0, 16.0], [16.0, 16.0]);
         }
-        if m.profile == Profile::Auto {
+        if m.profile() == Profile::Auto {
             button(d, origin, MODE_BUTTON, false, mouse);
             icon(d, origin, [MODE_BUTTON[0] + 2.0, MODE_BUTTON[1] + 2.0], ICON_ALLOY[data[D_MODE].clamp(0, 2) as usize], [16.0, 16.0], [12.0, 12.0]);
         }
@@ -466,6 +493,9 @@ fn draw_machine(host: &dyn ClientHost, m: &Mach, data: &[i32], d: &mut dyn DrawC
         }
         Kind::Stirling => {
             crate::machine_render::stirling_ghost(host, m, d, o, tex);
+            // The fuel tooltips' "Generates" line (ContainerStirlingGenerator is the ISolidFuelHandler in the GUI).
+            let default = crate::recipes::caches(host).default_float(&m.use_key());
+            crate::tooltips::note_generator_gui(get2(data, D_USE), data[D_EFFICIENCY], default);
             if let Some(p) = p {
                 let s = ((p * 12.0) as i32) as f32;
                 spr(d, tex, o, [80.0, 64.0 - s], [176.0, 12.0 - s, 14.0, s + 2.0]);
@@ -494,7 +524,7 @@ fn draw_machine(host: &dyn ClientHost, m: &Mach, data: &[i32], d: &mut dyn DrawC
 fn draw_io_tints(m: &Mach, data: &[i32], d: &mut dyn DrawContext, o: [f32; 2]) {
     let Some(f) = with_ui(|u| u.hover_face) else { return };
     let mode = data[D_FACES + f];
-    if m.profile == Profile::Other && !crate::transceiver::is(m) {
+    if m.profile() == Profile::Other && !crate::transceiver::is(m) {
         // The machines' own highlight rectangles (tanks, big output slots).
         for (r, pull) in machines2::tint_rects(m) {
             let on = if pull { mode == IO_PULL || mode == IO_PUSH_PULL } else { mode == IO_PUSH || mode == IO_PUSH_PULL };
@@ -747,7 +777,7 @@ pub(crate) fn screen_tooltip(host: &dyn ClientHost, block: &str, data: &[i32], a
         return;
     }
     if let Some(m) = mach(block) {
-        if matches!(m.profile, Profile::Other | Profile::World) {
+        if matches!(m.profile(), Profile::Other | Profile::World) {
             let filter = crate::obelisk::filter_view(m, data);
             if !filter && has_redstone_button(m) && inside(rs_button(block), at) {
                 lines.extend(rs_line(data[D_REDSTONE]));
@@ -755,7 +785,7 @@ pub(crate) fn screen_tooltip(host: &dyn ClientHost, block: &str, data: &[i32], a
                 lines.extend(io_lines());
             } else if crate::transceiver::is(m) {
                 crate::transceiver::tooltip_lines(host, data, at, lines);
-            } else if m.profile == Profile::World {
+            } else if m.profile() == Profile::World {
                 crate::obelisk::tooltip_lines(host, m, data, at, lines);
             } else {
                 machines2::tooltip_lines(host, m, data, at, lines);
@@ -769,7 +799,7 @@ pub(crate) fn screen_tooltip(host: &dyn ClientHost, block: &str, data: &[i32], a
             lines.extend(rs_line(data[D_REDSTONE]));
         } else if inside(IO_BUTTON, at) {
             lines.extend(io_lines());
-        } else if m.profile == Profile::Auto && inside(MODE_BUTTON, at) {
+        } else if m.profile() == Profile::Auto && inside(MODE_BUTTON, at) {
             let key = ["all", "alloy", "furnace"][data[D_MODE].clamp(0, 2) as usize];
             let english = ["All Smelting", "Alloys Only", "Furnace Only"][data[D_MODE].clamp(0, 2) as usize];
             lines.push(lang(host, "enderio.gui.alloy.mode.heading", "Furnace Mode"));
@@ -917,13 +947,13 @@ pub(crate) fn click(host: &dyn ClientHost, block: &str, data: &[i32], at: [f32; 
     if let Some(m) = mach(block) {
         if has_redstone_button(m) && inside(rs_button(block), at) && !right {
             with_ui(|u| u.picker = Some(0));
-        } else if m.profile == Profile::Auto && inside(MODE_BUTTON, at) {
+        } else if m.profile() == Profile::Auto && inside(MODE_BUTTON, at) {
             return Some(if right { B_MODE_PREV } else { B_MODE_NEXT });
         } else if crate::transceiver::is(m) {
             return crate::transceiver::click(host, data, at, right);
-        } else if m.profile == Profile::Other {
+        } else if m.profile() == Profile::Other {
             return machines2::click(host, m, data, at, right, shift);
-        } else if m.profile == Profile::World {
+        } else if m.profile() == Profile::World {
             return crate::obelisk::click(host, m, data, at, right, shift);
         }
         return None;

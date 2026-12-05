@@ -42,11 +42,17 @@ pub(crate) const DETECTORS: [&str; 2] = ["enderio:block_detector", "enderio:sile
 const EXIT_RAIL: &str = "enderio:exit_rail";
 const COLD_FIRE: &str = "enderio:cold_fire";
 pub(crate) const IGNITER: &str = "enderio:cold_fire_igniter";
-const VAPOR: &str = "enderio:vapor_of_levity";
 
-/// DarkSteelConfig.F_COLDFIRE: mbCapacity, mbPerUse.
-pub(crate) const IGNITER_CAPACITY: i32 = 1000;
-pub(crate) const IGNITER_PER_USE: i32 = 10;
+/// DarkSteelConfig.F_COLDFIRE: fluidType (Vapor of Levity), mbCapacity (1000), mbPerUse (10).
+fn igniter_fluid() -> String {
+    crate::config::fluid(crate::config::k::COLDFIRE_FLUID_TYPE)
+}
+pub(crate) fn igniter_capacity() -> i32 {
+    crate::config::i32(crate::config::k::COLDFIRE_MB_CAPACITY)
+}
+pub(crate) fn igniter_per_use() -> i32 {
+    crate::config::i32(crate::config::k::COLDFIRE_MB_PER_USE)
+}
 /// BlockExitRail.getRailMaxSpeed, blocks per tick.
 pub(crate) const EXIT_RAIL_SPEED: f64 = 0.05;
 
@@ -291,7 +297,7 @@ pub(crate) fn left_click(host: &mut dyn ServerHost, event: &LeftClickBlockEvent)
 pub(crate) struct Igniter;
 
 pub(crate) fn igniter_amount(stack: &ItemStack) -> i32 {
-    custom_data(stack).map_or(0, |d| gi(&d, "famount", 0)).clamp(0, IGNITER_CAPACITY)
+    custom_data(stack).map_or(0, |d| gi(&d, "famount", 0)).clamp(0, igniter_capacity())
 }
 
 fn with_igniter_amount(stack: &ItemStack, amount: i32) -> Option<ItemStack> {
@@ -318,15 +324,15 @@ fn ignite(host: &mut dyn ServerHost, event: &UseOnEvent<'_>) -> Option<Interacti
         return Some(InteractionResult::SuccessServer);
     }
     let held = event.stack.clone();
-    if IGNITER_PER_USE > 0 {
+    if igniter_per_use() > 0 {
         let have = igniter_amount(&held);
-        if have < IGNITER_PER_USE {
+        if have < igniter_per_use() {
             // Lang.COLD_FIRE_NO_FLUID with the fluid's name (server text is English).
             let _ = player.tell(host, Text::literal("ERROR: Out of Vapor of Levity"));
             return Some(InteractionResult::SuccessServer);
         }
         let place = ItemPlace::PlayerHand { player: event.player, hand: event.hand };
-        let Some(left) = with_igniter_amount(&held, have - IGNITER_PER_USE) else { return None };
+        let Some(left) = with_igniter_amount(&held, have - igniter_per_use()) else { return None };
         let ok = host.transaction(|host, tx| if place.exchange(host, tx, &ItemResource::of(&left), 1) == Ok(1) { Ok(()) } else { Err(()) }).is_ok();
         if !ok {
             return Some(InteractionResult::SuccessServer);
@@ -351,7 +357,8 @@ impl ItemPart for Igniter {
     /// PowerBarOverlayRenderHelper.instance_fluid: the tank as a bar under the item.
     fn item_bar(&self, _host: &dyn ClientHost, event: &mut ItemBarEvent<'_>) {
         let have = igniter_amount(event.stack);
-        *event.bar = Some(((have * 13 + IGNITER_CAPACITY / 2) / IGNITER_CAPACITY, 0x99_99FF));
+        let cap = igniter_capacity().max(1);
+        *event.bar = Some(((have * 13 + cap / 2) / cap, 0x99_99FF));
     }
 }
 
@@ -374,21 +381,21 @@ impl ResourceHandler<FluidResource> for IgniterFluids {
     }
     fn resource(&self, host: &mut dyn ServerHost, _index: usize) -> Option<FluidResource> {
         let (_, n) = self.read(host)?;
-        crate::machines2::fluid_res(&*host, VAPOR, n as u32)
+        crate::machines2::fluid_res(&*host, &igniter_fluid(), n as u32)
     }
     fn amount(&self, host: &mut dyn ServerHost, _index: usize) -> u32 {
         self.read(host).map_or(0, |(_, n)| n as u32)
     }
     fn capacity(&self, _host: &mut dyn ServerHost, _index: usize, _resource: Option<&FluidResource>) -> u32 {
-        IGNITER_CAPACITY as u32
+        igniter_capacity() as u32
     }
     fn insert_at(&self, host: &mut dyn ServerHost, tx: &TransactionContext, _index: usize, resource: &FluidResource, amount: u32) -> Result<u32, TransactionError<Overanswered>> {
         let taken = (|| -> u32 {
             let Some((s, n)) = self.read(host) else { return 0 };
-            if crate::machines2::fluid_id(&*host, resource).as_deref() != Some(VAPOR) {
+            if crate::machines2::fluid_id(&*host, resource).as_deref() != Some(igniter_fluid().as_str()) {
                 return 0;
             }
-            let k = (amount.min(i32::MAX as u32) as i32).min(IGNITER_CAPACITY - n);
+            let k = (amount.min(i32::MAX as u32) as i32).min(igniter_capacity() - n);
             if k <= 0 {
                 return 0;
             }

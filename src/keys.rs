@@ -6,11 +6,8 @@
 //! (`consume_click`, with no screen open) and does what Java's action did; anything that changes the world is a
 //! payload the server checks, as everywhere in this port (the Yeta wrench's mode change is `conduits::bundle`'s).
 //!
-//! Java's other keys belong to systems other groups port. Each adds its row to [`KEYS`] with its action:
-//! - Dark Steel (the armour group): `inventory` (I), `dsu`, `glidertoggle` (G), `soundlocator`, `nightvision` (P),
-//!   `gogglesofrevealing`, `stepassist`, `speed`, `jump`, `top`, `tnt`, all in `key.category.darksteelarmor`;
-//! - `magnet` (`key.category.tools`, the world group's electromagnet).
-//! A row without an action would be a key that does nothing, so none is registered for them yet.
+//! The Dark Steel keys are registered by `darksteel/mod.rs` (`KEYS`, category `key.category.darksteelarmor`); the
+//! server checks each. `gogglesofrevealing` and `top` are Thaumcraft and The One Probe only (not ported).
 
 use mod_api::*;
 use std::sync::Mutex;
@@ -29,9 +26,8 @@ const TOOLS: &str = "key.category.tools";
 const CAMERA: &str = "key.category.camera";
 
 pub(crate) static KEYS: &[Key] = &[
-    // TODO(armour group): the Dark Steel keys, here.
     Key { name: "yetawrenchmode", default: "key.keyboard.y", category: TOOLS, action: Some(yeta_wrench_mode) },
-    // TODO(world group): `magnet`, here.
+    Key { name: "magnet", default: "key.keyboard.unknown", category: TOOLS, action: Some(magnet_toggle) },
     Key { name: "fovreset", default: "key.keyboard.unknown", category: CAMERA, action: Some(fov_reset) },
     Key { name: "fovunreset", default: "key.keyboard.unknown", category: CAMERA, action: Some(fov_unreset) },
     Key { name: "fovstore", default: "key.keyboard.unknown", category: CAMERA, action: Some(fov_store) },
@@ -79,6 +75,13 @@ pub(crate) fn client_tick(host: &mut dyn ClientHost) {
 fn yeta_wrench_mode(host: &mut dyn ClientHost) {
     let sneak = host.is_key_down("key.keyboard.left.shift") || host.is_key_down("key.keyboard.right.shift");
     crate::conduits::hooks::tool_mode(host, !sneak);
+}
+
+// ---- The magnet (KeyTracker.MagnetAction)
+
+/// The electromagnet in the hotbar or off hand switches on or off: the server finds it and applies it.
+fn magnet_toggle(host: &mut dyn ClientHost) {
+    crate::darksteel::send(host, vec![crate::darksteel::C_MAGNET]);
 }
 
 // ---- The zoom (FovZoomHandler)

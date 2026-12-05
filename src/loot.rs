@@ -21,6 +21,7 @@
 //!   (`Registries.POTION`); until then they are vanilla potion items with the effects in `potion_contents` and Ender
 //!   IO's names, so `/give` by potion id and tipped arrows of them don't exist.
 
+use crate::config;
 use crate::util::*;
 use crate::world_fx::{rnd, rnd_gaussian, rnd_int};
 use mod_api::*;
@@ -44,13 +45,21 @@ pub(crate) const CHEST_TABLES: [(&str, &str); 10] = [
 const ENDERIOS: &str = "enderio:enderios";
 const OWL_EGG: &str = "enderio:owl_egg";
 const BROKEN_SPAWNER: &str = "enderio:broken_spawner";
-/// ItemConfig.enderiosTeleportChance / enderiosTeleportRange.
-pub(crate) const ENDERIOS_CHANCE: f32 = 0.3;
-pub(crate) const ENDERIOS_RANGE: f64 = 16.0;
+/// ItemConfig.enderiosTeleportChance (0.3).
+pub(crate) fn enderios_chance() -> f32 {
+    config::f32(config::k::FOOD_ENDERIOS_TELEPORT_CHANCE)
+}
+/// ItemConfig.enderiosTeleportRange (16).
+pub(crate) fn enderios_range() -> f64 {
+    config::f64(config::k::FOOD_ENDERIOS_TELEPORT_RANGE)
+}
 
 /// `loot_table_load`: the injected pool (LootManager.injectTables: rolls 1 to 3, one entry, the Ender IO table).
+/// PersonalConfig.lootGeneration: VANILLA injects; DISABLED and DEVELOPMENT (Java's test tables, not ported) don't.
 pub(crate) fn loot_table_load(event: &mut LootTableLoadEvent<'_>) {
-    inject(event.id, event.table);
+    if crate::config::is(crate::config::k::LOOT_GENERATION, "VANILLA") {
+        inject(event.id, event.table);
+    }
 }
 
 fn inject(id: &str, table: &mut serde_json::Value) {
@@ -104,6 +113,16 @@ pub(crate) fn spawner_break(host: &mut dyn ServerHost, event: &BreakBlockEvent<'
     let dim = host.dimension().to_owned();
     let pos = event.pos;
     let Some(data) = host.block_entity(level, pos).and_then(|b| b.data(&*host)) else { return };
+    // `Math.random() > brokenSpawnerDropChance`: no drop; a tool of `brokenSpawnerToolBlacklist` gives none either.
+    if crate::world_fx::rnd_f64() > config::f64(config::k::BROKENSPAWNER_BROKEN_SPAWNER_DROP_CHANCE) {
+        return;
+    }
+    let tool = LivingRef::new(p.entity()).with_equipment(&*host, EquipmentSlot::MainHand, |s| s.project()).flatten().map(|s| sid(&s).to_owned());
+    if let Some(tool) = tool
+        && crate::magnet::blacklisted(&tool, &config::list(config::k::BROKENSPAWNER_BROKEN_SPAWNER_TOOL_BLACKLIST))
+    {
+        return;
+    }
     let Some(mob) = spawner_mob(&data) else { return };
     if crate::mobs::spawn_blacklisted(&*host, &mob) {
         return;
@@ -195,7 +214,7 @@ pub(crate) fn random_teleport(host: &mut dyn ServerHost, who: LivingRef, range: 
 
 /// ItemEnderFood.onFoodEaten (from `living_entity_use_item_finish`): the chance of a teleport.
 pub(crate) fn eaten(host: &mut dyn ServerHost, entity: Option<i32>, stack: &ItemStack) {
-    if sid(stack) != ENDERIOS || rnd() >= ENDERIOS_CHANCE {
+    if sid(stack) != ENDERIOS || rnd() >= enderios_chance() {
         return;
     }
     let Some(e) = entity.and_then(|i| u32::try_from(i).ok()).and_then(|i| host.entity(i)) else { return };
@@ -206,7 +225,7 @@ pub(crate) fn eaten(host: &mut dyn ServerHost, entity: Option<i32>, stack: &Item
         return;
     }
     if let Some(l) = host.living(e) {
-        let _ = random_teleport(host, l, ENDERIOS_RANGE);
+        let _ = random_teleport(host, l, enderios_range());
     }
 }
 
@@ -300,6 +319,13 @@ pub(crate) fn creative_tab(host: &dyn Host, event: &mut BuildCreativeModeTabCont
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn enderios_defaults_are_the_old_constants() {
+        assert!((enderios_chance() - 0.3).abs() < 1e-6);
+        assert!((enderios_range() - 16.0).abs() < 1e-9);
+        assert!((config::f64(config::k::BROKENSPAWNER_BROKEN_SPAWNER_DROP_CHANCE) - 1.0).abs() < 1e-9);
+    }
 
     #[test]
     fn injection_pool() {

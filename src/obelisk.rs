@@ -603,6 +603,13 @@ pub(crate) fn ender_teleport(event: &mut EnderEntityTeleportEvent<'_>) -> Flow {
 
 // ---- The aversion and relocator obelisks (SpawningObeliskController)
 
+fn stops_slimes() -> bool {
+    crate::config::bool(crate::config::k::INHIBITOR_STOP_ALL_SLIMES)
+}
+fn stops_squid() -> bool {
+    crate::config::bool(crate::config::k::INHIBITOR_STOP_ALL_SQUID)
+}
+
 /// onEntitySpawn (CheckSpawn without a spawner): the first guard that denies stops the spawn; a relocator that takes
 /// it lets it spawn and queues it (DONE).
 pub(crate) fn spawn_check(host: &dyn Host, event: &mut MobSpawnPositionCheckEvent<'_>) {
@@ -615,6 +622,11 @@ pub(crate) fn spawn_check(host: &dyn Host, event: &mut MobSpawnPositionCheckEven
     let t = event.level.game_time(host).unwrap_or(0);
     let dim = event.dimension.to_owned();
     let (kind, at) = (event.kind.to_owned(), event.pos);
+    // InhibitorConfig.stopAllSlimes (EntitySlime, magma cubes too) and stopAllSquid (EntitySquid exactly).
+    if (stops_slimes() && matches!(kind.as_str(), "minecraft:slime" | "minecraft:magma_cube")) || (stops_squid() && kind == "minecraft:squid") {
+        *event.result = SpawnCheck::Fail;
+        return;
+    }
     let deny = st(|s| {
         for ((d, p), g) in s.guards.iter() {
             if *d != dim || g.seen < t - 2 || !g.active || !inside_box(&g.bounds, at) || !g.mobs.contains(&kind) {
@@ -760,12 +772,19 @@ pub(crate) fn task_amount(task: usize) -> i32 {
 
 fn weather_tank_size() -> i32 { config::i32(config::k::WEATHER_TANK_SIZE) }
 
+/// WeatherConfig.weatherObelisk{Clear, Rain, Thunder}FluidType: the config's fluid, the task's own (`TASKS`) while empty.
+pub(crate) fn task_fluid(task: usize) -> String {
+    let key = [config::k::WEATHER_WEATHER_OBELISK_CLEAR_FLUID_TYPE, config::k::WEATHER_WEATHER_OBELISK_RAIN_FLUID_TYPE, config::k::WEATHER_WEATHER_OBELISK_THUNDER_FLUID_TYPE][task.min(2)];
+    let own = config::text(key);
+    if own.is_empty() { TASKS[task.min(2)].0.to_owned() } else { config::fluid(key) }
+}
+
 pub(crate) fn weather_fluid(f: &str) -> bool {
-    TASKS.iter().any(|t| t.0 == f)
+    task_of_fluid(f).is_some()
 }
 
 fn task_of_fluid(f: &str) -> Option<usize> {
-    TASKS.iter().position(|t| t.0 == f)
+    (0..3).find(|t| task_fluid(*t) == f)
 }
 
 fn weather_tank(e: &Fields) -> (Option<String>, i32) {

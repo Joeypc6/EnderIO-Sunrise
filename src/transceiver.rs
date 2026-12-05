@@ -1515,6 +1515,11 @@ fn tab_rect(i: usize) -> [f32; 4] {
     [W - 3.0, 4.0 + 24.0 * i as f32, 24.0, 24.0]
 }
 
+/// GuiContainerBaseEIO.tabAreas of the transceiver's screen: its four tabs (window-relative).
+pub(crate) fn tab_areas() -> Vec<[f32; 4]> {
+    (0..4).map(tab_rect).collect()
+}
+
 /// GuiContainerBaseEIO.renderTab: the active tab drawn in full, the others 3 pixels in.
 fn draw_tab(d: &mut dyn DrawContext, o: [f32; 2], i: usize, on: bool) {
     let r = tab_rect(i);

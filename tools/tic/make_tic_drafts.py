@@ -30,13 +30,14 @@ JAVA = {
     "conductive_iron": (106, 6.75, 1.25, 2, 1.25, 100, 250, (1.5, 0.9, 1.25)),
     "pulsating_iron": (920, 6.0, 2.0, 1, 1.05, 250, 250, (0.25, 3.5, 6.0)),
     "dark_steel": (550, 7.0, 6.0, 4, 0.9, 150, 250, (0.3, 2.5, 9.0)),   # level: DarkSteelConfig miningLevel[0] = 4
-    "soularium": (1555, 1.0, 1.0, 0, 0.5, 1500, 1250, (0.1, 0.5, 0.0)),
+    "soularium": (900,   # Tinkers session: mid-tier, 800-1000 (Java 1555)
+                    1.0, 1.0, 0, 0.5, 1500, 1250, (0.1, 0.5, 0.0)),
     "end_steel": (400, 8.25, 5.0, 5, 0.9, 50, 150, (0.3, 2.5, 9.0)),    # level: miningLevel[1] = 5
     "construction_alloy": (50, 1.25, 1.0, 1, 0.5, 10, 10, (3.0, 0.5, 0.0)),
 }
-TIERS = {0: "minecraft:wood", 1: "minecraft:stone", 2: "minecraft:iron", 3: "minecraft:diamond"}
+TIERS = {0: "minecraft:wood", 1: "minecraft:stone", 2: "minecraft:iron", 3: "minecraft:diamond", 4: "minecraft:diamond"}  # Tinkers session: netherite only for the top tier (end steel)
 # (1.20 tier number of the definition: wood 0 .. netherite 4)
-DEF_TIER = {0: 1, 1: 1, 2: 2, 3: 3, 4: 4, 5: 4}
+DEF_TIER = {0: 1, 1: 1, 2: 2, 3: 3, 4: 3, 5: 4}
 
 
 def clamp(v, lo, hi):
@@ -57,9 +58,9 @@ def stats(name):
         "tconstruct:handle": {"durability": hd, "melee_damage": 0.0, "melee_speed": 0.0, "mining_speed": 0.0},
         "tconstruct:head": {"durability": dur, "melee_attack": atk, "mining_speed": speed,
                             "mining_tier": TIERS.get(lvl, "minecraft:netherite")},
-        "tconstruct:limb": {"accuracy": 0.0, "draw_speed": r(clamp((draw - 1) * 0.1, -0.3, 0.3)),
+        "tconstruct:limb": {"accuracy": 0.0, "draw_speed": r(clamp((draw - 1) * 0.1, -0.25, 0.25)),
                             "durability": dur,
-                            "velocity": r(clamp((rng - 1) * 0.05 + bonus * 0.02, -0.3, 0.3))},
+                            "velocity": r(clamp((rng - 1) * 0.05 + bonus * 0.02, -0.25, 0.25))},
     }}
 
 

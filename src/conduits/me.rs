@@ -188,7 +188,7 @@ mod tests {
         let me = conduit(ME_CONDUIT);
         let other = conduit("enderio:item_conduit");
         let b = vec![other, me];
-        let w = WIDTH;
+        let w = width();
         assert_eq!(offset(&b, Base::Me, None), [w, w, 0.0]);
         let mut both = b.clone();
         for c in both.iter_mut() {

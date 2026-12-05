@@ -1,6 +1,6 @@
 # Ender IO on Sunrise: parity with Java Ender IO 5.3.72
 
-Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595dff31), which is not yet in this repository: the source here is the earlier 814d486 line. Statuses come from the code and from 13 in-game test rounds (their log, `TESTS-INGAME.md`, comes with that branch): Same needs in-game evidence; code that is ported but not yet checked in game is Untested.
+Audited 2026-12-05. The source in this repository (5.3.73-alpha.1, Sunrise Dev 814d486) is the audited code. Statuses come from the code and from 13 in-game test rounds (`TESTS-INGAME.md`, run on Sunrise main 54595dff31): Same needs in-game evidence; code that is ported but not yet checked in game is Untested.
 
 **Parity: 16% (24 of 149 rows Same).**
 
@@ -35,9 +35,9 @@ Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595df
 | Machine | enchanter | Untested | screen opens in game; function not yet checked |
 | Machine | fluid tank | Untested | screen opens in game; function not yet checked |
 | Machine | pressurized fluid tank | Untested | screen opens in game; function not yet checked |
-| Machine | simple wired charger | Untested | code ported; armour and off-hand slots drawn from the player (real menu slots need sunrise#7130 on the pin) |
-| Machine | wired charger | Untested | code ported; armour and off-hand slots drawn from the player (real menu slots need sunrise#7130 on the pin) |
-| Machine | enhanced wired charger | Untested | code ported; armour and off-hand slots drawn from the player (real menu slots need sunrise#7130 on the pin) |
+| Machine | simple wired charger | Untested | code ported; real armour and off-hand menu slots (sunrise#7130) |
+| Machine | wired charger | Untested | code ported; real armour and off-hand menu slots (sunrise#7130) |
+| Machine | enhanced wired charger | Untested | code ported; real armour and off-hand menu slots (sunrise#7130) |
 | Machine | painting machine | Untested | screen opens in game; function not yet checked |
 | Machine | item buffer | Untested | screen opens in game; function not yet checked |
 | Machine | power buffer | Untested | screen opens in game; function not yet checked |
@@ -87,7 +87,7 @@ Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595df
 | Block | charges (concussion, confusion, ender) | Untested | code ported |
 | Block | enderman / tormented / reanimated heads | Untested | code ported |
 | Block | dark steel / end steel bars, ladder, door, trapdoor | Untested | code ported |
-| Block | dark steel anvils (3 states) | Untested | code ported; config values wired on port/config-keys |
+| Block | dark steel anvils (3 states) | Untested | code ported; its config values are read |
 | Block | dark paper anvils | Untested | code ported |
 | Block | fused glass / quartz families (16 colours each, holy/unholy/pasture) | Differs | dark variants don't block all light (no light-opacity API) |
 | Block | painted blocks (stairs, slabs, fences, walls, plates, sand, glowstone...) | Engine-blocked | paint drawn by the block, not as the paint's model: sunrise#5081, sunrise#1106 |
@@ -111,9 +111,9 @@ Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595df
 | Item | dark steel armour (4 pieces) | Same | equips with Java durability (round 10) |
 | Item | end steel tools and armour | Untested | code ported |
 | Item | dark steel bow, shears, crook, treetap, backhoe | Untested | code ported |
-| Item | dark and end steel shields | Untested | code ported, banner patterns on port/batch2 |
+| Item | dark and end steel shields | Untested | code ported, with banner patterns |
 | Item | Dark Steel upgrades (50, anvil applied) | Untested | code ported |
-| Item | player layers (glider, elytra, solar, cape) | Untested | code ported on port/batch2 |
+| Item | player layers (glider, elytra, solar, cape) | Untested | code ported |
 | Item | Staff of Travelling, travel and blink | Untested | code ported |
 | Item | electromagnet | Untested | code ported, with its key |
 | Item | inventory charger (4 tiers) | Untested | code ported |
@@ -139,7 +139,7 @@ Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595df
 | Recipe type | combustion fuels and coolants | Untested | data and code ported |
 | Recipe type | weather obelisk | Untested | data and code ported |
 | Recipe type | shield decoration | Same | fixed to 26.3's serializer; game loads (5e36330) |
-| Recipe type | misc.xml tweaks (sticks, chest, hopper from logs) | Untested | added on port/batch2 |
+| Recipe type | misc.xml tweaks (sticks, chest, hopper from logs) | Untested | data added |
 | Mechanic | power network (banks, conduits, machines) | Same | energy moves bank -> conduit -> machine (round 9) |
 | Mechanic | save and reload of machines | Same | items, recipe progress and energy kept (round 8) |
 | Mechanic | machine ticking, active state | Same | state changes after placing (rounds 1-2) |
@@ -150,7 +150,7 @@ Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595df
 | Mechanic | falling simple machines and inventory panel | Untested | code ported |
 | Mechanic | magnet pulling | Untested | code ported |
 | Mechanic | graves on death | Untested | code ported |
-| Config | 579 Java config values | Differs | 443 read on port/batch2, 34 more on port/config-keys; 102 have no 26.x meaning or need APIs (listed in the agent report) |
+| Config | 579 Java config values | Differs | 477 are read; the other 102 are debug switches, integrations with mods that don't exist on 26.x, or settings that are data or fixed item properties on 26.x |
 | Config | right-click place with a tool, slot-zero places eight | Untested | done with vanilla key mapping clicks (next hotbar slot, use, back); needs a real-input game test |
 | Command | /enderio config (list, get, set, save) | Untested | code ported |
 | Command | /enderio help pages | Untested | code ported |

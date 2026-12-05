@@ -85,11 +85,43 @@ pub(crate) enum Profile {
     SimpleAlloy,
     SimpleFurnace,
     Auto,
+    /// AlloySmelterConfig.Profile ALLOY_ONLY and FURNACE_ONLY: a fixed mode with the redstone control and the
+    /// normal screens' textures (the config picks them, never the table).
+    AlloyOnly,
+    FurnaceOnly,
     Sag,
     Stirling,
     Other,
     /// The obelisks' and vacuums' screens (`obelisk.rs`, `vacuum.rs`).
     World,
+}
+
+impl Mach {
+    /// The operating profile: an alloy smelter's is the `alloysmelter.profile*` config (AlloySmelterConfig), read when
+    /// used; the other machines' is fixed.
+    pub(crate) fn profile(&self) -> Profile {
+        use crate::config::{self, k};
+        let key = match self.id {
+            "enderio:simple_alloy_smelter" => k::ALLOYSMELTER_PROFILE_SIMPLE_ALLOY,
+            "enderio:simple_powered_furnace" => k::ALLOYSMELTER_PROFILE_SIMPLE_FURNACE,
+            "enderio:alloy_smelter" => k::ALLOYSMELTER_PROFILE_NORMAL,
+            "enderio:enhanced_alloy_smelter" => k::ALLOYSMELTER_PROFILE_ENHANCED_ALLOY,
+            _ => return self.profile,
+        };
+        profile_named(&config::text(key)).unwrap_or(self.profile)
+    }
+}
+
+/// AlloySmelterConfig.Profile by name (an unknown name keeps the machine's own).
+pub(crate) fn profile_named(name: &str) -> Option<Profile> {
+    Some(match name.to_ascii_uppercase().as_str() {
+        "SIMPLE_ALLOY" => Profile::SimpleAlloy,
+        "SIMPLE_FURNACE" => Profile::SimpleFurnace,
+        "ALLOY_ONLY" => Profile::AlloyOnly,
+        "FURNACE_ONLY" => Profile::FurnaceOnly,
+        "AUTO" => Profile::Auto,
+        _ => return None,
+    })
 }
 
 pub(crate) struct Mach {
@@ -108,7 +140,7 @@ pub(crate) struct Mach {
     pub slots: usize,
     pub inputs: &'static [usize],
     pub outputs: &'static [usize],
-    pub profile: Profile,
+    profile: Profile,
 }
 
 const ALLOY_IN: &[usize] = &[0, 1, 2];
@@ -527,7 +559,7 @@ fn alloy_consumed(host: &dyn Host, r: &AlloyRecipe, stacks: &[Option<ItemStack>]
 }
 
 pub(crate) fn alloy_recipe<'a>(host: &dyn Host, c: &'a Caches, stacks: &[Option<ItemStack>]) -> Option<&'a AlloyRecipe> {
-    c.alloy.iter().find(|r| alloy_matches(host, r, stacks))
+    c.alloys().find(|r| alloy_matches(host, r, stacks))
 }
 
 /// VanillaSmeltingRecipe.isRecipe: every stack smelts, all to the same result.
@@ -551,9 +583,9 @@ fn furnace_batch(host: &dyn Host, stacks: &[Option<ItemStack>]) -> u32 {
 
 /// OperatingMode (ALL, ALLOY, FURNACE) of an alloy smelter: its profile's, or `mode` when it may switch.
 pub(crate) fn alloy_mode(e: &Fields, m: &Mach) -> i32 {
-    match m.profile {
-        Profile::SimpleAlloy => 1,
-        Profile::SimpleFurnace => 2,
+    match m.profile() {
+        Profile::SimpleAlloy | Profile::AlloyOnly => 1,
+        Profile::SimpleFurnace | Profile::FurnaceOnly => 2,
         _ => gi(&e.nbt, "mode", 0).clamp(0, 2),
     }
 }
@@ -575,7 +607,7 @@ pub(crate) fn valid_for_slot(host: &dyn Host, c: &Caches, e: &Fields, m: &Mach, 
             if mode != 2 {
                 let mut st = slot_stacks(e, m.inputs);
                 st[slot] = Some(stack.clone());
-                if c.alloy.iter().any(|r| alloy_components(host, r, &st)) {
+                if c.alloys().any(|r| alloy_components(host, r, &st)) {
                     return true;
                 }
             }
@@ -834,8 +866,7 @@ pub(crate) fn tick(host: &mut dyn ServerHost, pos: Pos, m: &'static Mach, e: &mu
         read_item_data(&*host, &stack, m, e);
         crate::mobs::placed_yaw(e, m, yaw);
     }
-    let t = gi(&e.nbt, "hz_t", 0).wrapping_add(1);
-    si(&mut e.nbt, "hz_t", t);
+    let t = gi(&e.nbt, "hz_t", 0); // the game time (tick_copy)
     if !has(&e.nbt, "hz_off") {
         // checkOffset = (int)(Math.random() * 20)
         let off = (next_float(host) * 20.0) as i32;
@@ -1072,8 +1103,8 @@ pub(crate) fn process_tasks(host: &mut dyn ServerHost, c: &Caches, pos: Pos, e: 
     if gi(&e.nbt, "hz_failed", 0) != 0 {
         let n = gi(&e.nbt, "hz_since", 0) + 1;
         si(&mut e.nbt, "hz_since", n);
-        // MachineConfig.sleepBetweenFailedTries
-        if n < 20 {
+        // MachineConfig.sleepBetweenFailedTries (20)
+        if n < crate::config::i32(crate::config::k::MACHINES_SLEEP_BETWEEN_FAILED_TRIES) {
             return;
         }
     }
@@ -1208,7 +1239,7 @@ fn award_xp(host: &mut dyn ServerHost, c: &Caches, pos: Pos, e: &mut Fields) {
         new_stack(item, 1).and_then(|s| smelt(&*host, &s)).map_or(0.0, |(_, x)| x.min(1.0) * n as f32)
     } else if c.alloy_by_uid(&last).is_some() {
         // AlloyRecipeManager.getExperienceForOutput: the first recipe with that output, not times the count.
-        c.alloy.iter().find(|r| sid(&r.output) == taken_item).map_or(0.0, |r| r.exp)
+        c.alloys().find(|r| sid(&r.output) == taken_item).map_or(0.0, |r| r.exp)
     } else {
         0.0
     };
@@ -1760,7 +1791,7 @@ pub(crate) const B_MODE_NEXT: i32 = 300;
 pub(crate) const B_MODE_PREV: i32 = 301;
 
 pub(crate) fn has_redstone_control(m: &Mach) -> bool {
-    !matches!(m.profile, Profile::SimpleAlloy | Profile::SimpleFurnace) && !(m.level == 0 && m.kind != Kind::Alloy) && m.kind != Kind::Enchanter
+    !matches!(m.profile(), Profile::SimpleAlloy | Profile::SimpleFurnace) && !(m.level == 0 && m.kind != Kind::Alloy) && m.kind != Kind::Enchanter
 }
 
 pub(crate) fn button(host: &mut dyn ServerHost, player: u128, pos: Pos, m: &'static Mach, e: &mut Fields, id: i32, carried: &mut Option<ItemStack>) {
@@ -1777,7 +1808,7 @@ pub(crate) fn button(host: &mut dyn ServerHost, player: u128, pos: Pos, m: &'sta
         }
         200..=205 => toggle_face(&dim, pos, m, e, (id - B_FACE) as usize),
         B_RESET_IO => set_face_modes(&mut e.nbt, [IO_NONE; 6]),
-        B_MODE_NEXT | B_MODE_PREV if m.profile == Profile::Auto => {
+        B_MODE_NEXT | B_MODE_PREV if m.profile() == Profile::Auto => {
             let cur = gi(&e.nbt, "mode", 0).clamp(0, 2);
             let next = if id == B_MODE_NEXT { (cur + 1) % 3 } else { (cur + 2) % 3 };
             si(&mut e.nbt, "mode", next);
@@ -2045,7 +2076,7 @@ pub(crate) fn menu_valid(host: &dyn Host, m: &Mach, slot: usize, stack: &ItemSta
     }
     let Some(c) = crate::recipes::cached() else { return true };
     let mut e = Fields { items: (0..m.slots).map(|i| context.slot(MenuContainer::Main, i)).collect(), ..Fields::default() };
-    if m.kind == Kind::Alloy && m.profile == Profile::Auto
+    if m.kind == Kind::Alloy && m.profile() == Profile::Auto
         && let Some(mode) = context.pos.and_then(|pos| {
             let level = host.level(host.dimension())?;
             let data = host.block_entity(level, pos)?.data(host)?;
@@ -2070,9 +2101,9 @@ pub(crate) fn slot_rule(m: &Mach, slot: usize, stack: &ItemStack) -> (bool, Opti
     let k = stack.item();
     match m.kind {
         Kind::Alloy => {
-            let ok = match m.profile {
-                Profile::SimpleAlloy => c.alloy_items.contains(&k),
-                Profile::SimpleFurnace => c.smeltable.contains(&k),
+            let ok = match m.profile() {
+                Profile::SimpleAlloy | Profile::AlloyOnly => c.alloy_items.contains(&k),
+                Profile::SimpleFurnace | Profile::FurnaceOnly => c.smeltable.contains(&k),
                 _ => c.alloy_items.contains(&k) || c.smeltable.contains(&k),
             };
             (ok, None)

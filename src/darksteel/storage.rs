@@ -10,6 +10,7 @@
 //! button; the menu reopens on the new piece. The menu closes when a piece it shows is taken off.
 
 use super::energy;
+use crate::config::{self, k};
 use super::*;
 use crate::util::*;
 use mod_api::*;
@@ -21,7 +22,10 @@ pub(crate) const MENU: &str = "enderio:armor_inventory";
 pub(crate) const SLOTS: usize = 54;
 const INV: &str = "inv";
 /// DarkSteelConfig.slotLimitBytes.
-const SLOT_LIMIT_BYTES: usize = 1337;
+/// DarkSteelConfig.inventoryUpgradeSlotLimitBytes, read at each use.
+fn slot_limit_bytes() -> usize {
+    config::i32(k::INVENTORY_SLOT_LIMIT_BYTES).max(0) as usize
+}
 const PICKUP: i32 = 0;
 const QUICK_MOVE: i32 = 1;
 const W: f32 = 176.0;
@@ -31,18 +35,36 @@ const ARMOR: [EquipmentSlot; 4] = [EquipmentSlot::Head, EquipmentSlot::Chest, Eq
 
 /// StorageUpgrade.cols.
 pub(crate) fn cols(slot: EquipmentSlot) -> usize {
-    match slot {
-        EquipmentSlot::Feet => 3,
-        EquipmentSlot::Legs => 5,
-        EquipmentSlot::Chest => 9,
+    let key = match slot {
+        EquipmentSlot::Feet => k::INVENTORY_COLUMNS_FEET,
+        EquipmentSlot::Legs => k::INVENTORY_COLUMNS_LEGS,
+        EquipmentSlot::Chest => k::INVENTORY_COLUMNS_BODY,
+        _ => k::INVENTORY_COLUMNS_HEAD,
+    };
+    parse_cols(&config::text(key))
+}
+
+/// DarkSteelConfig's `ColumnsEnum` (COL1, COL3, COL5, COL7, COL9) as the number of columns; anything else is 1.
+fn parse_cols(name: &str) -> usize {
+    match name.trim().to_ascii_uppercase().as_str() {
+        "COL3" => 3,
+        "COL5" => 5,
+        "COL7" => 7,
+        "COL9" => 9,
         _ => 1,
     }
+}
+
+/// DarkSteelConfig.inventoryUpgradeRows1..3 by level.
+fn rows(level: i32) -> usize {
+    let key = [k::INVENTORY_ROWS1, k::INVENTORY_ROWS2, k::INVENTORY_ROWS3][level.clamp(0, 2) as usize];
+    config::i32(key).max(1) as usize
 }
 
 /// StorageUpgrade.slots: columns x DarkSteelConfig.inventoryUpgradeRows (2, 4, 6) by level; none without the upgrade.
 pub(crate) fn size(slot: EquipmentSlot, level: Option<i32>) -> usize {
     match level {
-        Some(l) => cols(slot) * [2, 4, 6][l.clamp(0, 2) as usize],
+        Some(l) => (cols(slot) * rows(l)).min(SLOTS),
         None => 0,
     }
 }
@@ -98,7 +120,7 @@ fn refused(host: &dyn Host, x: &ItemStack) -> Option<&'static str> {
     if component(x, "minecraft:container").is_some() || component(x, "minecraft:bundle_contents").is_some() || item_of(x).is_some_and(|_| has_kind(x, U::Inv)) {
         return Some("enderio.darksteel.upgrade.inv.container");
     }
-    if format!("{:?}", stack_to_nbt(host, x)).len() > SLOT_LIMIT_BYTES {
+    if format!("{:?}", stack_to_nbt(host, x)).len() > slot_limit_bytes() {
         return Some("enderio.darksteel.upgrade.inv.big");
     }
     None
@@ -483,5 +505,14 @@ mod tests {
         assert_eq!(slot_pos(0, 3), [8.0 + 18.0 * 3.0, 10.0]);
         assert_eq!(slot_pos(4, 3), [8.0 + 18.0 * 4.0, 28.0]);
         assert_eq!(slot_pos(0, 9), [8.0, 10.0]);
+    }
+
+    #[test]
+    fn config_defaults_match_java() {
+        assert_eq!([EquipmentSlot::Feet, EquipmentSlot::Legs, EquipmentSlot::Chest, EquipmentSlot::Head].map(cols), [3, 5, 9, 1]);
+        assert_eq!((rows(0), rows(1), rows(2)), (2, 4, 6));
+        assert_eq!(slot_limit_bytes(), 1337);
+        assert_eq!(parse_cols("COL7"), 7);
+        assert_eq!(parse_cols("nonsense"), 1);
     }
 }

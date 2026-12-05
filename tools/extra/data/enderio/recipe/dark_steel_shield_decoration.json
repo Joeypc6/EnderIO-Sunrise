@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:crafting_special_shielddecoration",
+ "banner": "#minecraft:banners",
+ "target": "enderio:dark_steel_shield",
+ "result": {
+  "id": "enderio:dark_steel_shield"
+ }
+}

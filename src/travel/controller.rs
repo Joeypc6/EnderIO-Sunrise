@@ -132,7 +132,7 @@ pub(crate) fn client_tick(host: &mut dyn ClientHost) {
     let spectator = p.is_spectator(&*host).unwrap_or(false);
     let staff_main = staff_in(&*host, p, Hand::Main);
     let staff_any = staff_main || staff_in(&*host, p, Hand::Off);
-    let staff_rendering = staff_main || (ENABLE_OFFHAND_TRAVEL && staff_any);
+    let staff_rendering = staff_main || (enable_offhand_travel() && staff_any);
     let under = under(&*host, e);
     let eye_look = eye_and_look(&*host, e);
     cl(|c| {
@@ -237,7 +237,7 @@ pub(crate) fn input(host: &dyn ClientHost, event: &mut MovementInputUpdateEvent<
 
 /// The staff's use on the client (activateTravelAccessable): the selected target, asked of the server.
 pub(crate) fn staff_use_client(hand: Hand) -> bool {
-    if hand == Hand::Off && !ENABLE_OFFHAND_TRAVEL {
+    if hand == Hand::Off && !enable_offhand_travel() {
         return false;
     }
     cl(|c| {
@@ -360,10 +360,35 @@ pub(crate) fn clear(host: &dyn Host, level: LevelRef, pos: Pos) -> bool {
 }
 
 /// isValidTarget: the two blocks a player would stand in are clear (above a travel block; at a blink's spot).
-fn valid_target(host: &dyn Host, level: LevelRef, pos: Pos, source: Source) -> bool {
+fn valid_target(host: &dyn Host, level: LevelRef, pos: Pos, source: Source, eye: [f64; 3]) -> bool {
     let base = if source == Source::Blink { pos } else { [pos[0], pos[1] + 1, pos[2]] };
     let up = [base[0], base[1] + 1, base[2]];
-    level.in_world_bounds(host, base).unwrap_or(true) && clear(host, level, base) && clear(host, level, up)
+    let reachable = |p: Pos| p[1] >= 1 && (source != Source::Blink || blink_through_solid() || can_blink_to(host, level, p, eye, centre_of(p)));
+    level.in_world_bounds(host, base).unwrap_or(true) && reachable(base) && reachable(up) && clear(host, level, base) && clear(host, level, up)
+}
+
+/// TravelController.canBlinkTo (with `enableBlinkThroughSolidBlocks` off): the ray from the eye to the spot passes only
+/// clear blocks, stepping a block at a time past each. A block that doesn't count as clear (isClear's light opacity is not
+/// asked here) stops it; with `enableBlinkThroughNonSolidBlocks` off any block does.
+fn can_blink_to(host: &dyn Host, level: LevelRef, bc: Pos, mut start: [f64; 3], target: [f64; 3]) -> bool {
+    let fluids = if blink_through_non_solid() { ClipFluid::None } else { ClipFluid::Any };
+    // Java recurses once per block step; the range is at most 512 blocks.
+    for _ in 0..600 {
+        let Some(hit) = level.clip(host, start, target, ClipBlock::Collider, fluids, CollisionContext::Empty).ok().and_then(|o| match o { ClipOutcome::Hit(h) if !h.miss => Some(h), _ => None }) else { return true };
+        if !blink_through_non_solid() || !clear(host, level, hit.block) {
+            return false;
+        }
+        if hit.block == bc {
+            return true;
+        }
+        let d = [target[0] - start[0], target[1] - start[1], target[2] - start[2]];
+        let len = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt();
+        if len < 1e-9 {
+            return true;
+        }
+        start = [start[0] + d[0] / len, start[1] + d[1] / len, start[2] + d[2] / len];
+    }
+    false
 }
 
 /// What the travel block at `pos` is to `player`: (its data, visible to them as a target, a source).
@@ -411,7 +436,7 @@ pub(crate) fn from_client(host: &mut dyn ServerHost, player: PlayerRef, r: &mut 
             }
         }
         _ => {
-            if hand == Hand::Off && !ENABLE_OFFHAND_TRAVEL {
+            if hand == Hand::Off && !enable_offhand_travel() {
                 return;
             }
             let Some(s) = staff(&*host, player, hand) else { return };
@@ -454,7 +479,7 @@ fn travel_to(host: &mut dyn ServerHost, player: PlayerRef, level: LevelRef, sour
         }
         return false;
     }
-    if !valid_target(&*host, level, pos, source) {
+    if !valid_target(&*host, level, pos, source, eye) {
         if source != Source::Blink {
             action_bar(host, player, "enderio.gui.travel_accessable.invalidtarget", Vec::new());
         }
@@ -510,11 +535,12 @@ pub(crate) fn teleport_entity(host: &mut dyn ServerHost, entity: EntityRef, leve
     true
 }
 
-/// Blocks a blink stops in front of (isBlackListedBlock): the unbreakable ones (blockBlacklist's Thaumcraft ward isn't
-/// in this pack).
+/// Blocks a blink stops in front of (isBlackListedBlock): `blockBlacklist`'s, and the unbreakable ones unless
+/// `enableBlinkThroughUnbreakableBlocks`.
 fn unbreakable(id: &str) -> bool {
-    !BLINK_THROUGH_UNBREAKABLE
-        && matches!(
+    crate::magnet::blacklisted(id, &config::list(config::k::BLINK_BLOCK_BLACKLIST))
+        || (!blink_through_unbreakable()
+            && matches!(
             id,
             "minecraft:bedrock"
                 | "minecraft:barrier"
@@ -530,7 +556,7 @@ fn unbreakable(id: &str) -> bool {
                 | "minecraft:light"
                 | "minecraft:test_block"
                 | "minecraft:test_instance_block"
-        )
+        ))
 }
 
 fn floor_pos(v: [f64; 3]) -> Pos {
@@ -539,13 +565,16 @@ fn floor_pos(v: [f64; 3]) -> Pos {
 
 /// ItemTravelStaff's sneak use (doBlink): a short hop along the look, stopping before what blocks the way.
 pub(crate) fn blink(host: &mut dyn ServerHost, player: PlayerRef, hand: Hand) -> bool {
-    if hand == Hand::Off && !ENABLE_OFFHAND_BLINK {
+    if !enable_blink() {
+        return false;
+    }
+    if hand == Hand::Off && !enable_offhand_blink() {
         return false;
     }
     let Some(level) = player.entity().level(&*host) else { return false };
     let now = game_time(&*host, level);
     let last = st(|s| s.blinked.get(&player.uuid()).copied());
-    if last.is_some_and(|l| now - l < BLINK_DELAY && now >= l) {
+    if last.is_some_and(|l| now - l < blink_delay() && now >= l) {
         return false;
     }
     let Some(item) = staff(&*host, player, hand) else { return false };
@@ -560,11 +589,8 @@ pub(crate) fn blink(host: &mut dyn ServerHost, player: PlayerRef, hand: Hand) ->
         let b = floor_pos(sample);
         [-1, 0, 1].iter().any(|dy| travel_to(host, player, level, Source::Blink, hand, [b[0], b[1] + dy, b[2]], Some(&item), conserve, None))
     };
-    let hit = match level.clip(&*host, eye, end, ClipBlock::Collider, ClipFluid::None, CollisionContext::Empty) {
-        Ok(ClipOutcome::Hit(hit)) => Some(hit),
-        Ok(ClipOutcome::Miss) => None,
-        _ => return false,
-    };
+    let fluids = if blink_through_non_solid() { ClipFluid::None } else { ClipFluid::Any };
+    let hit = level.clip(&*host, eye, end, ClipBlock::Collider, fluids, CollisionContext::Empty).ok().and_then(|o| match o { ClipOutcome::Hit(h) if !h.miss => Some(h), _ => None });
     let done = match hit {
         None => {
             let mut i = max;
