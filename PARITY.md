@@ -2,15 +2,15 @@
 
 Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595dff31), which is not yet in this repository: the source here is the earlier 814d486 line. Statuses come from the code and from 13 in-game test rounds (their log, `TESTS-INGAME.md`, comes with that branch): Same needs in-game evidence; code that is ported but not yet checked in game is Untested.
 
-**Parity: 16% (24 of 149 rows Same).**
+**Parity: 16% (25 of 150 rows Same).**
 
 | Status | Rows |
 |---|---|
 | Same | 24 |
-| Differs | 8 |
+| Differs | 9 |
 | Missing | 0 |
-| Engine-blocked | 6 |
-| Untested | 111 |
+| Engine-blocked | 4 |
+| Untested | 112 |
 
 | Area | Feature | Status | Notes |
 |---|---|---|---|
@@ -47,11 +47,11 @@ Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595df
 | Machine | lava heat exchanger | Untested | screen opens in game; function not yet checked |
 | Machine | power monitor | Untested | screen opens in game; function not yet checked |
 | Machine | advanced power monitor | Untested | screen opens in game; function not yet checked |
-| Machine | dimensional transceiver | Engine-blocked | neighbours' tank details not reported: no API |
+| Machine | dimensional transceiver | Differs | doesn't report the receivers' neighbours' tanks to other mods (getTankProperties); filling works. Reachable with the current API, to do |
 | Machine | powered spawner | Engine-blocked | works in code; the mob turning inside isn't drawn: sunrise#5275 |
 | Machine | creative spawner | Untested | screen opens in game; function not yet checked |
 | Machine | killer joe | Untested | screen opens in game; function not yet checked |
-| Machine | attractor obelisk | Engine-blocked | slimes can't be steered: sunrise#6124 |
+| Machine | attractor obelisk | Untested | slimes steered with SlimeMoveControl.setDirection (sunrise#6124, in Dev 814d486); not yet checked in game |
 | Machine | aversion obelisk | Untested | screen opens in game; function not yet checked |
 | Machine | relocator obelisk | Untested | screen opens in game; function not yet checked |
 | Machine | inhibitor obelisk | Untested | screen opens in game; function not yet checked |

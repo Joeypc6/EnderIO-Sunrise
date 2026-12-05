@@ -323,6 +323,7 @@ fn obelisk_tick(host: &mut dyn ServerHost, c: &Caches, level: LevelRef, pos: Pos
                 if work_off(e, 10, 0) {
                     tick_tracked(host, &dim, pos);
                 }
+                steer_slimes(host, &dim, pos);
                 let n = st(|s| s.attracted.values().filter(|v| v.0 == dim && v.1 == pos).count());
                 if n < max_attracted() && work_off(e, 20, 5) {
                     collect(host, level, &dim, pos, &b, &mobs);
@@ -518,11 +519,32 @@ impl EntityPart for Attractable {
     }
 }
 
+/// SlimeAttractTask.doUpdateTask, every tick: a slime's move control reads only its direction, so the slime is turned
+/// toward the obelisk's target by at most 10 degrees a tick (faceEntity(target, 10, 20)) and that yaw goes to
+/// SlimeMoveControl.setDirection(yaw, false) (sunrise#6124). Run from the obelisk's tick: a goal has no server host.
+fn steer_slimes(host: &mut dyn ServerHost, dim: &str, pos: Pos) {
+    for id in mine(dim, pos) {
+        let Some(e) = host.entity(id) else { continue };
+        if !matches!(kind_id(&*host, e).as_deref(), Some("minecraft:slime" | "minecraft:magma_cube")) {
+            continue;
+        }
+        let (Some(mob), Some(at), Some(rot)) = (host.mob(e), e.position(&*host), e.rotation(&*host)) else { continue };
+        let Some(t) = st(|s| s.attracted.get(&id).map(|v| v.2)) else { continue };
+        let (dx, dz) = (t[0] - at[0], t[2] - at[2]);
+        let want = (dz.atan2(dx).to_degrees() - 90.0) as f32;
+        let mut step = (want - rot[0]) % 360.0;
+        if step >= 180.0 {
+            step -= 360.0;
+        } else if step < -180.0 {
+            step += 360.0;
+        }
+        let _ = mob.set_slime_direction(host, rot[0] + step.clamp(-10.0, 10.0), false, 1.0);
+    }
+}
+
 /// AttractTask: while the mob's attractor holds it, a path to the obelisk's target every 20 ticks (and to a block
 /// beside it when none is found). Java's task claims mutex bit 2; here MOVE and LOOK, the flags its pathing takes in
-/// 26.3's selector. SlimeAttractTask turns a slime by its SlimeMoveControl; `MobRef` can't, so a slime is only
-/// looked at its target and its own hops move it.
-// TODO(sunrise#6124): steer a slime (SlimeMoveControl.setDirection / setWantedMovement)
+/// 26.3's selector. A slime is also steered by `steer_slimes` (SlimeAttractTask).
 pub(crate) struct AttractGoal {
     updates: i32,
 }
