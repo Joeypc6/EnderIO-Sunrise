@@ -1123,3 +1123,59 @@ mod tests {
         assert!(!explosive_target("minecraft:diamond_ore", true));
     }
 }
+
+// ---- Right-click place (ItemDarkSteelPickaxe / Axe / Crook onItemUse, client side)
+
+/// Ticks left of a right-click place in progress: 2 when started, the original hotbar slot to go back to.
+static PLACING: std::sync::Mutex<Option<(u8, usize)>> = std::sync::Mutex::new(None);
+
+fn click_mapping(host: &mut dyn ClientHost, name: &str) -> bool {
+    match host.vanilla_key_mapping(name) {
+        Ok(m) => m.click(host).is_ok(),
+        Err(_) => false,
+    }
+}
+
+/// onItemUse on a block with the main hand: the item in the next hotbar slot (slot 8 from slot 0 with
+/// slotZeroPlacesEight) is used on that block instead, as Java did by switching the selected slot, sending the
+/// client's own right click and switching back. Here the hotbar and use mappings are clicked (they work whatever
+/// keys are bound); the keybind step selects the slot then uses it on the next tick, and the slot goes back the
+/// tick after. While that use runs, a Dark Steel tool in the next slot answers as itself (Java skipped such slots).
+pub(crate) fn right_click_place(host: &mut dyn ClientHost, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
+    if event.hand != Hand::Main || PLACING.lock().ok()?.is_some() {
+        return None;
+    }
+    let key = match item_of(event.stack)?.kind {
+        Kind::Pickaxe => crate::config::k::PICKAXE_RIGHT_CLICK_PLACE_ENABLED,
+        Kind::Axe => crate::config::k::AXE_RIGHT_CLICK_PLACE_ENABLED,
+        Kind::Crook => crate::config::k::CROOK_RIGHT_CLICK_PLACE_ENABLED,
+        _ => return None,
+    };
+    if !crate::config::bool(key) {
+        return None;
+    }
+    let current = host.local_player()?.selected_slot(&*host)?;
+    let slot = if current == 0 && crate::config::bool(crate::config::k::DARKSTEEL_SLOT_ZERO_PLACES_EIGHT) { 8 } else { current + 1 };
+    if slot >= 9 {
+        return None;
+    }
+    if !click_mapping(host, &format!("key.hotbar.{}", slot + 1)) || !click_mapping(host, "key.use") {
+        return None;
+    }
+    *PLACING.lock().ok()? = Some((2, current));
+    Some(InteractionResult::Success)
+}
+
+/// client_tick_post: after the placing use has run, the original hotbar slot is selected again.
+pub(crate) fn right_click_place_tick(host: &mut dyn ClientHost) {
+    let Ok(mut g) = PLACING.lock() else { return };
+    match *g {
+        Some((2, s)) => *g = Some((1, s)),
+        Some((_, s)) => {
+            *g = None;
+            drop(g);
+            let _ = click_mapping(host, &format!("key.hotbar.{}", s + 1));
+        }
+        None => {}
+    }
+}

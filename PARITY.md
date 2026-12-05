@@ -9,8 +9,8 @@ Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595df
 | Same | 24 |
 | Differs | 9 |
 | Missing | 0 |
-| Engine-blocked | 4 |
-| Untested | 112 |
+| Engine-blocked | 3 |
+| Untested | 113 |
 
 | Area | Feature | Status | Notes |
 |---|---|---|---|
@@ -151,7 +151,7 @@ Audited 2026-12-05 on the development branch `port/batch2` (Sunrise main 54595df
 | Mechanic | magnet pulling | Untested | code ported |
 | Mechanic | graves on death | Untested | code ported |
 | Config | 579 Java config values | Differs | 443 read on port/batch2, 34 more on port/config-keys; 102 have no 26.x meaning or need APIs (listed in the agent report) |
-| Config | right-click place with a tool, slot-zero places eight | Engine-blocked | no API to use another hotbar item from a tool |
+| Config | right-click place with a tool, slot-zero places eight | Untested | done with vanilla key mapping clicks (next hotbar slot, use, back); needs a real-input game test |
 | Command | /enderio config (list, get, set, save) | Untested | code ported |
 | Command | /enderio help pages | Untested | code ported |
 | Integration | JEI categories and recipe '+' | Untested | code ported; JEI moves to Sunrise's built-in JEI on the newer base |

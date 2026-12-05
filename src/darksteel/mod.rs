@@ -965,7 +965,7 @@ impl ItemPart for DsPart {
                 ensure_ids(&*h);
                 tools::use_on(h, event)
             }
-            HostSide::Client(_) => None,
+            HostSide::Client(h) => tools::right_click_place(h, event),
         }
     }
 
@@ -1288,6 +1288,7 @@ pub(crate) fn player_tick_post(host: HostSide, player: PlayerRef) {
 
 pub(crate) fn client_tick_post(host: &mut dyn ClientHost) {
     ensure_ids(&*host);
+    tools::right_click_place_tick(host);
     poll_keys(host);
     armor::client_tick(host);
     screen::client_tick(host);
